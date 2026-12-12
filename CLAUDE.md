@@ -106,5 +106,5 @@ All 16 picked:
 
 ## GitHub (12 Dec 2026)
 - Repo https://github.com/umeshp1999/surge-syndicate (main), made PUBLIC by the owner on 12 Dec 2026. Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
-- Friend collaborator: ayush-gif invited with write access (12 Dec 2026); pending until they accept.
+- Friend collaborator: eyeush-gif invited with write access (12 Dec 2026); pending until they accept.
 - Live preview (GitHub Pages, Actions workflow .github/workflows/pages.yml publishes website/ without _render on every push to main): https://umeshp1999.github.io/surge-syndicate/. Public; netlify.toml is unused.
