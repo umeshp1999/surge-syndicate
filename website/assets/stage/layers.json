@@ -1,0 +1,115 @@
+{
+  "source": "reference/stage_hero_ref.jpg",
+  "size": [
+    1600,
+    900
+  ],
+  "units": "metres from viewer (estimated)",
+  "layers": [
+    {
+      "layer": "L0_backdrop",
+      "file": "L0_backdrop.png",
+      "plate": null,
+      "depth_m": 30.0,
+      "parallax_order": 0,
+      "opaque": true,
+      "note": "smoke + back wall, people/truss/fixtures removed"
+    },
+    {
+      "layer": "L1_truss",
+      "file": "L1_truss.png",
+      "plate": "plates/plate_behind_L1_truss.png",
+      "depth_m": 12.0,
+      "parallax_order": 1,
+      "opaque": false,
+      "bbox": [
+        0,
+        0,
+        1600,
+        428
+      ]
+    },
+    {
+      "layer": "L2_backrow",
+      "file": "L2_backrow.png",
+      "plate": "plates/plate_behind_L2_backrow.png",
+      "depth_m": 9.0,
+      "parallax_order": 2,
+      "opaque": false,
+      "bbox": [
+        187,
+        178,
+        1182,
+        386
+      ]
+    },
+    {
+      "layer": "L3_dj",
+      "file": "L3_dj.png",
+      "plate": "plates/plate_behind_L3_dj.png",
+      "depth_m": 7.5,
+      "parallax_order": 3,
+      "opaque": false,
+      "bbox": [
+        537,
+        314,
+        559,
+        320
+      ]
+    },
+    {
+      "layer": "L4_front",
+      "file": "L4_front.png",
+      "plate": "plates/plate_behind_L4_front.png",
+      "depth_m": 6.2,
+      "parallax_order": 4,
+      "opaque": false,
+      "bbox": [
+        114,
+        297,
+        1355,
+        398
+      ]
+    },
+    {
+      "layer": "L5a_aud_far",
+      "file": "L5a_aud_far.png",
+      "plate": "plates/plate_behind_L5a_aud_far.png",
+      "depth_m": 4.2,
+      "parallax_order": 5,
+      "opaque": false,
+      "bbox": [
+        0,
+        601,
+        1600,
+        273
+      ]
+    },
+    {
+      "layer": "L5b_aud_near",
+      "file": "L5b_aud_near.png",
+      "plate": "plates/plate_behind_L5b_aud_near.png",
+      "depth_m": 2.6,
+      "parallax_order": 6,
+      "opaque": false,
+      "bbox": [
+        0,
+        711,
+        1600,
+        189
+      ]
+    }
+  ],
+  "plate_source": {
+    "L0_backdrop": "chatgpt",
+    "behind_L1_truss": "chatgpt",
+    "behind_L2_backrow": "chatgpt",
+    "behind_L3_dj": "chatgpt",
+    "behind_L4_front": "chatgpt",
+    "behind_L5a_aud_far": "chatgpt",
+    "behind_L5b_aud_near": "chatgpt"
+  },
+  "recombine_psnr_db": 42.47,
+  "recombine_psnr_with_shipped_L0_db": 22.81,
+  "mask_method": "people L2/L3/L4 = BiRefNet-general matte (rembg, 2x upscaled input) limited to grown hand regions; booth, audience bands = hand polygons; truss = luminance key"
+}

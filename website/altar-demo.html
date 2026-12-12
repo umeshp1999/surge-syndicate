@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE altar + passport (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Tektur:wght@400..700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#050506;color:#ebe8e1;font-family:'IBM Plex Mono',monospace;overflow-x:hidden}
+h2{font-family:'Tektur',sans-serif;font-weight:500;letter-spacing:.16em;font-size:13px;text-transform:uppercase;margin:0 0 12px}
+section{padding:28px 16px}.altar-wrap{height:min(82vh,760px);background:radial-gradient(60% 55% at 50% 45%,#16171b,#050506)}
+.note{font-size:10px;letter-spacing:.16em;color:#7d7b76;text-align:center;padding:0 16px 12px}
+</style><style id="mods"></style></head><body>
+<section><h2>Drop countdown altar</h2><div id="altar" class="altar-wrap"></div><p class="note">MOCKUP. Date is a placeholder. Chrome sculpture assembles over the 14 days before the drop.</p></section>
+<section><div id="passport"></div></section>
+<script type="module">
+import { createAltar, altarCSS } from './assets/altar/altar.js';
+import { createPassport, passportCSS } from './assets/passport/passport.js';
+document.getElementById('mods').textContent = altarCSS + passportCSS;
+const q = new URLSearchParams(location.search);
+createPassport(document.getElementById('passport'));
+createAltar(document.getElementById('altar'), { dropAt: q.get('dropAt') || new Date(Date.now() + (4*24+11)*36e5 + 32*6e4).toISOString(), windowDays: 14, dropNo: 2 })
+  .then(() => document.body.dataset.ready = '1').catch(e => { console.error(e); document.body.dataset.ready = 'err'; });
+</script></body></html>

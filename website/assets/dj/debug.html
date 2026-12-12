@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE DJ — engine debug console</title>
+<style>
+:root{--bg:#07080a;--bone:#ebe8e1;--blood:#e3141f;--steel:#8a929c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bone);font:12px/1.35 ui-monospace,Consolas,monospace;padding:10px}
+h1{font-size:14px;letter-spacing:.2em;margin:0 0 8px}h1 b{color:var(--blood)}
+button,select,input{font:inherit;color:var(--bone);background:#14161a;border:1px solid #2b2f36;border-radius:3px}
+button{padding:3px 6px;cursor:pointer;min-height:24px}button.on{background:var(--blood);border-color:var(--blood)}button:active{background:#3a1015}
+#start{padding:8px 16px;background:var(--blood);border-color:var(--blood);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.deck{flex:1 1 420px;border:1px solid #23262c;padding:6px;border-radius:4px}
+canvas{width:100%;height:84px;background:#0c0e11;display:block;border-radius:3px}
+.grp{border:1px solid #23262c;border-radius:4px;padding:6px;margin:6px 0}.grp h2{font-size:11px;margin:0 0 4px;color:var(--steel);letter-spacing:.15em}
+.ctl{display:inline-flex;flex-direction:column;margin:2px 4px 2px 0;vertical-align:top;max-width:150px}.ctl label{font-size:9px;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl input[type=range]{width:96px}.meters{display:flex;gap:3px;align-items:flex-end;height:40px}.meters i{display:block;width:10px;background:var(--bone);height:2px}
+#status{white-space:pre-wrap;color:var(--steel)}#drop{border:1px dashed var(--steel);padding:8px;text-align:center;border-radius:4px}
+@media(max-width:600px){.ctl{max-width:100px}.ctl input[type=range]{width:80px}}
+</style></head><body>
+<h1><b>SURGE</b> DJ — engine debug <span id="ver" style="color:var(--steel)"></span></h1>
+<button id="start">START AUDIO</button> <button id="rec">REC 60 s</button> <button id="dl">save recording</button> <button id="midi">WebMIDI</button>
+<span id="status"></span>
+<div class="row" id="decks"></div>
+<div class="row"><div id="drop">drop an audio file here (decoded locally, never uploaded) — or <input type="file" id="file" accept="audio/*"></div>
+<div class="meters" id="meters"></div><div id="lib"></div></div>
+<div id="controls"></div>
+<script type="module">
+import { SurgeDJ, CONTROLS } from './engine.js';
+import { synthTrack } from './dsp.js';
+const $ = (s) => document.querySelector(s), dj = window.__dj = new SurgeDJ(), log = (m) => { $('#status').textContent = m; };
+// ---------- control surface generated from the registry (every control of research 08)
+const groups = {};
+for (const c of CONTROLS) (groups[c.id.startsWith('d1.') ? 'DECK 1' : c.id.startsWith('d2.') ? 'DECK 2' : c.group.toUpperCase()] ||= []).push(c);
+const host = $('#controls');
+for (const [g, list] of Object.entries(groups)) {
+  const box = document.createElement('div'); box.className = 'grp'; box.innerHTML = `<h2>${g} (${list.length})</h2>`;
+  for (const c of list) {
+    const w = document.createElement('div'); w.className = 'ctl'; w.dataset.id = c.id; w.innerHTML = `<label title="${c.id}">${c.label}</label>`;
+    let el;
+    if (c.type === 'B') { el = document.createElement('button'); el.textContent = c.id.split('.').pop(); el.dataset.id = c.id; el.onpointerdown = (e) => { el.setPointerCapture(e.pointerId); dj.press(c.id); }; el.onpointerup = () => dj.release(c.id); }
+    else if (c.type === 'E') { el = document.createElement('span'); for (const d of [-0.05, 0.05]) { const b = document.createElement('button'); b.textContent = d < 0 ? '◄' : '►'; b.onclick = () => dj.turn(c.id, d); el.append(b); } }
+    else if (c.type === 'S') { el = document.createElement('select'); const n = /bfx.select/.test(c.id) ? 14 : 3; for (let i = 0; i < n; i++) el.add(new Option(i, i)); el.onchange = () => dj.set(c.id, +el.value); }
+    else { el = document.createElement('input'); el.type = 'range'; const bi = /\.tempo$/.test(c.id); el.min = bi ? -1 : 0; el.max = 1; el.step = 0.001; el.value = c.type === 'K' ? (/fader|crossfader/.test(c.id) ? 1 : 0.5) : (c.id.endsWith('crossfader') ? 0.5 : bi ? 0 : 1); el.oninput = () => dj.set(c.id, +el.value); }
+    w.append(el); box.append(w);
+  }
+  host.append(box);
+}
+// ---------- decks: waveform + readout
+const decksEl = $('#decks'), cv = {};
+for (const n of [1, 2]) { const d = document.createElement('div'); d.className = 'deck'; d.innerHTML = `<div id="rd${n}">DECK ${n}</div><canvas id="wf${n}" width="800" height="168"></canvas>`; decksEl.append(d); cv[n] = $('#wf' + n); }
+function draw(n, st) {
+  const c = cv[n], g = c.getContext('2d'), w = c.width, h = c.height, d = st.decks[n - 1], lib = dj.library.find((t) => t.name === d.name);
+  g.fillStyle = '#0c0e11'; g.fillRect(0, 0, w, h); if (!lib || !d.len) return;
+  const sr = dj.ctx.sampleRate, P = lib.peaks, span = 12 * sr, x0 = d.pos - span / 2; // 12 s window centred on the playhead
+  g.fillStyle = '#586069'; for (let x = 0; x < w; x++) { const s = x0 + x / w * span, i = Math.floor(s / d.len * P.length); if (i < 0 || i >= P.length) continue; const a = P[i] * h * 0.46; g.fillRect(x, h / 2 - a, 1, a * 2); }
+  const bl = 60 / (lib.bpm || 120) * sr, fb = (lib.firstBeat || 0) * sr; g.fillStyle = 'rgba(235,232,225,.25)';
+  for (let b = Math.ceil((x0 - fb) / bl); fb + b * bl < x0 + span; b++) g.fillRect((fb + b * bl - x0) / span * w, 0, 1, h);
+  if (d.loop.on) { g.fillStyle = 'rgba(255,160,0,.25)'; g.fillRect((d.loop.in - x0) / span * w, 0, (d.loop.out - d.loop.in) / span * w, h); }
+  g.fillStyle = '#e3141f'; (d.hotcues || []).forEach((hc, i) => { if (hc) { const x = (hc.pos - x0) / span * w; g.fillRect(x, 0, 2, h); g.fillText('ABCDEFGH'[i], x + 3, 12); } });
+  g.fillStyle = '#4da3ff'; g.fillRect((d.cue - x0) / span * w, 0, 2, h); g.fillStyle = '#fff'; g.fillRect(w / 2, 0, 2, h);
+}
+dj.on('state', (st) => {
+  for (const n of [1, 2]) {
+    const d = st.decks[n - 1]; $('#rd' + n).textContent = `DECK ${n}  ${d.name || '—'}  ${d.bpmNow.toFixed(2)} BPM  ${(d.ratio * 100 - 100).toFixed(2)}%  ${(d.pos / dj.ctx.sampleRate).toFixed(2)} s  ${d.playing ? '▶' : '❚❚'}${d.sync ? ' SYNC' : ''}${st.master === n ? ' MASTER' : ''}${d.keylock ? ' KEY-LOCK' : ''}${d.loop.on ? ' LOOP' : ''}${d.slip ? ' SLIP' : ''}`;
+    draw(n, st);
+  }
+  document.querySelectorAll('button[data-id]').forEach((b) => { const id = b.dataset.id; const m = id.match(/^d([12])\.(sync|master_tempo|quantize|slip|reverse|jog_mode)$/); if (m) { const d = st.decks[m[1] - 1]; b.classList.toggle('on', m[2] === 'sync' ? d.sync : m[2] === 'master_tempo' ? d.keylock : m[2] === 'quantize' ? d.quantize : m[2] === 'slip' ? d.slip : m[2] === 'reverse' ? d.reverse : d.vinyl); } });
+});
+const mt = $('#meters'); for (let i = 0; i < 4; i++) mt.append(document.createElement('i'));
+dj.on('frame', (f) => { const v = [f.meters.ch1, f.meters.ch2, f.meters.master[0], f.meters.master[1]]; [...mt.children].forEach((e, i) => { e.style.height = Math.min(40, 2 + v[i] * 38) + 'px'; e.style.background = i > 1 && f.meters.clip ? '#e3141f' : '#ebe8e1'; }); });
+// ---------- library: synthetic tracks until crew tracks / genres.js exist
+async function fillLibrary() {
+  const crew = await dj.loadManifest(); if (crew.length) return;
+  for (const [bpm, off, name] of [[128, 0.3, 'synth 128 groove'], [124, 0.11, 'synth 124 drive'], [140, 0.2, 'synth 140 hard']]) await dj.addTrack(synthTrack({ bpm, offset: off, seconds: 150, sr: dj.ctx.sampleRate, name }));
+}
+function listLib() { $('#lib').innerHTML = dj.library.map((t, i) => `<div>${i}. ${t.name} — ${t.bpm} BPM <button data-load="1:${i}">→1</button><button data-load="2:${i}">→2</button></div>`).join(''); }
+$('#lib').onclick = (e) => { const v = e.target.dataset.load; if (v) { const [d, i] = v.split(':').map(Number); dj.loadToDeck(d, i); } };
+dj.on('library', listLib);
+$('#start').onclick = async () => { await dj.start(); await fillLibrary(); dj.loadToDeck(1, 0); dj.loadToDeck(2, 1); $('#start').textContent = 'AUDIO ' + dj.ctx.state.toUpperCase() + ' @' + dj.ctx.sampleRate; window.__ready = true; };
+$('#rec').onclick = async () => { if (dj.rec) { const r = await dj.stopRecording(); log(`recorded ${r.seconds.toFixed(1)} s, ${r.bytes} bytes`); } else { dj.startRecording(); log('recording…'); } };
+$('#dl').onclick = () => dj.downloadRecording();
+$('#midi').onclick = async () => log(JSON.stringify(await dj.initMidi()));
+dj.on('midi', (e) => log('MIDI ' + JSON.stringify(e.msg) + ' ' + JSON.stringify(e.result)));
+const drop = $('#drop'); drop.ondragover = (e) => e.preventDefault(); drop.ondrop = async (e) => { e.preventDefault(); for (const f of e.dataTransfer.files) await dj.loadFile(f, 1); };
+$('#file').onchange = async (e) => { for (const f of e.target.files) await dj.loadFile(f, 1); };
+$('#ver').textContent = CONTROLS.length + ' controls';
+</script></body></html>

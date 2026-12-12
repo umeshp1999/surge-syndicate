@@ -1,0 +1,568 @@
+{
+ "mockup": true,
+ "notice": "MOCKUP DATA. Names, dates and nights are placeholders for design review, not a real production record.",
+ "drop": "Drop 01, SURGE × BAVA tank",
+ "edition": 40,
+ "pieces": [
+  {
+   "serial": 1,
+   "printDate": "2026-11-11",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 2,
+   "printDate": "2026-11-10",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 3,
+   "printDate": "2026-11-10",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Tara",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 4,
+   "printDate": "2026-11-10",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 5,
+   "printDate": "2026-11-11",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 6,
+   "printDate": "2026-11-10",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 7,
+   "printDate": "2026-11-10",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 8,
+   "printDate": "2026-11-10",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Tara",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 9,
+   "printDate": "2026-11-13",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Tara",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 10,
+   "printDate": "2026-11-12",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 11,
+   "printDate": "2026-11-12",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 12,
+   "printDate": "2026-11-13",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 13,
+   "printDate": "2026-11-12",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 14,
+   "printDate": "2026-11-12",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 15,
+   "printDate": "2026-11-12",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 16,
+   "printDate": "2026-11-13",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 17,
+   "printDate": "2026-11-14",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 18,
+   "printDate": "2026-11-15",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 19,
+   "printDate": "2026-11-15",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 20,
+   "printDate": "2026-11-15",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 21,
+   "printDate": "2026-11-14",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 22,
+   "printDate": "2026-11-15",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 23,
+   "printDate": "2026-11-14",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 24,
+   "printDate": "2026-11-15",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 25,
+   "printDate": "2026-11-17",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Tara",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 26,
+   "printDate": "2026-11-16",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 27,
+   "printDate": "2026-11-17",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 28,
+   "printDate": "2026-11-16",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 29,
+   "printDate": "2026-11-16",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 30,
+   "printDate": "2026-11-16",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 31,
+   "printDate": "2026-11-17",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 32,
+   "printDate": "2026-11-16",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 33,
+   "printDate": "2026-11-19",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Tara",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 34,
+   "printDate": "2026-11-19",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Dev",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 35,
+   "printDate": "2026-11-19",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 004",
+    "date": "2026-12-06",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  },
+  {
+   "serial": 36,
+   "printDate": "2026-11-18",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Kabir",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-05-front-full.webp",
+   "photoCaption": "v4 hanger clip: front, as pulled",
+   "verified": true
+  },
+  {
+   "serial": 37,
+   "printDate": "2026-11-18",
+   "screen": "Screen D, eye sigil, 77T mesh",
+   "puller": "Zoya",
+   "night": {
+    "name": "SURGE 003",
+    "date": "2026-11-28",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-03-front-lockup.webp",
+   "photoCaption": "v4 hanger clip: surge × BAVA lockup",
+   "verified": true
+  },
+  {
+   "serial": 38,
+   "printDate": "2026-11-19",
+   "screen": "Screen C, silver layer, 43T mesh",
+   "puller": "Kabir",
+   "night": {
+    "name": "UNLISTED 333",
+    "date": "2026-12-05",
+    "place": "Mumbai, community night"
+   },
+   "photo": "../real/real-02-eye-back.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, back",
+   "verified": true
+  },
+  {
+   "serial": 39,
+   "printDate": "2026-11-18",
+   "screen": "Screen B, thorn lattice, 43T mesh",
+   "puller": "Imran",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-01-eye-macro.webp",
+   "photoCaption": "v4 hanger clip: eye sigil, macro",
+   "verified": true
+  },
+  {
+   "serial": 40,
+   "printDate": "2026-11-18",
+   "screen": "Screen A, front lockup, 77T mesh",
+   "puller": "Rhea",
+   "night": {
+    "name": "SURGE 005",
+    "date": "2026-12-10",
+    "place": "Mumbai, venue undisclosed"
+   },
+   "photo": "../real/real-04-hem-hand.webp",
+   "photoCaption": "v4 hanger clip: hem, in hand",
+   "verified": true
+  }
+ ]
+}

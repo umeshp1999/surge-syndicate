@@ -1,0 +1,1481 @@
+{
+ "labels": 294,
+ "median_mm_before": 1.55,
+ "median_mm_after": 4.29,
+ "under_2mm_before": 240,
+ "under_2mm_after": 6,
+ "at_least_3mm_after": 246,
+ "overlaps": 0,
+ "rows": [
+  {
+   "text": "MIC",
+   "mm_before": 2.4,
+   "mm_after": 4.72
+  },
+  {
+   "text": "EQ",
+   "mm_before": 2.0,
+   "mm_after": 4.24
+  },
+  {
+   "text": "LEVEL",
+   "mm_before": 2.0,
+   "mm_after": 3.44
+  },
+  {
+   "text": "PAD MODE",
+   "mm_before": 1.9,
+   "mm_after": 3.66
+  },
+  {
+   "text": "HOT CUE  [DELETE]",
+   "mm_before": 1.7,
+   "mm_after": 3.06
+  },
+  {
+   "text": "- REV",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "FWD +",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "DECK 1",
+   "mm_before": 2.4,
+   "mm_after": 5.36
+  },
+  {
+   "text": "CALL",
+   "mm_before": 1.6,
+   "mm_after": 2.88
+  },
+  {
+   "text": "LOOP",
+   "mm_before": 1.6,
+   "mm_after": 2.8
+  },
+  {
+   "text": "PAD MODE",
+   "mm_before": 1.9,
+   "mm_after": 3.66
+  },
+  {
+   "text": "HOT CUE  [DELETE]",
+   "mm_before": 1.7,
+   "mm_after": 3.06
+  },
+  {
+   "text": "- REV",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "FWD +",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "DECK 2",
+   "mm_before": 2.4,
+   "mm_after": 5.36
+  },
+  {
+   "text": "CALL",
+   "mm_before": 1.6,
+   "mm_after": 2.8
+  },
+  {
+   "text": "LOOP",
+   "mm_before": 1.6,
+   "mm_after": 2.72
+  },
+  {
+   "text": "OFF",
+   "mm_before": 1.35,
+   "mm_after": 3.27
+  },
+  {
+   "text": "ON",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "TALK OVER",
+   "mm_before": 1.35,
+   "mm_after": 3.11
+  },
+  {
+   "text": "MIC",
+   "mm_before": 1.7,
+   "mm_after": 5.38
+  },
+  {
+   "text": "LOW",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-12",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+12",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "HI",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-12",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+12",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "MIC 1",
+   "mm_before": 1.9,
+   "mm_after": 3.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "0",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "MIC 2",
+   "mm_before": 1.9,
+   "mm_after": 3.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "0",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "OFF",
+   "mm_before": 1.35,
+   "mm_after": 3.35
+  },
+  {
+   "text": "LINE",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "PORTABLE",
+   "mm_before": 1.35,
+   "mm_after": 3.19
+  },
+  {
+   "text": "AUX",
+   "mm_before": 1.7,
+   "mm_after": 5.38
+  },
+  {
+   "text": "SIGNAL",
+   "mm_before": 1.3,
+   "mm_after": 2.18
+  },
+  {
+   "text": "TRIM",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+9",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "SOURCE",
+   "mm_before": 2.0,
+   "mm_after": 4.88
+  },
+  {
+   "text": "BROWSE",
+   "mm_before": 2.0,
+   "mm_after": 4.48
+  },
+  {
+   "text": "TAG LIST",
+   "mm_before": 2.0,
+   "mm_after": 4.64
+  },
+  {
+   "text": "PLAYLIST",
+   "mm_before": 2.0,
+   "mm_after": 4.24
+  },
+  {
+   "text": "SEARCH",
+   "mm_before": 2.0,
+   "mm_after": 4.8
+  },
+  {
+   "text": "UTILITY",
+   "mm_before": 1.5,
+   "mm_after": 4.78
+  },
+  {
+   "text": "MENU",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "BACK",
+   "mm_before": 1.5,
+   "mm_after": 3.42
+  },
+  {
+   "text": "TAG",
+   "mm_before": 1.5,
+   "mm_after": 4.54
+  },
+  {
+   "text": "TRACK",
+   "mm_before": 1.5,
+   "mm_after": 2.78
+  },
+  {
+   "text": "TRACK",
+   "mm_before": 1.5,
+   "mm_after": 2.54
+  },
+  {
+   "text": "FILTER",
+   "mm_before": 1.5,
+   "mm_after": 2.7
+  },
+  {
+   "text": "SHORT",
+   "mm_before": 1.5,
+   "mm_after": 2.54
+  },
+  {
+   "text": "CUT",
+   "mm_before": 1.5,
+   "mm_after": 4.3
+  },
+  {
+   "text": "1",
+   "mm_before": 1.55,
+   "mm_after": 4.91
+  },
+  {
+   "text": "2",
+   "mm_before": 1.55,
+   "mm_after": 4.91
+  },
+  {
+   "text": "USB STOP",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "USB STOP",
+   "mm_before": 1.65,
+   "mm_after": 4.29
+  },
+  {
+   "text": "MASTER REC",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "WAKE UP",
+   "mm_before": 1.4,
+   "mm_after": 4.44
+  },
+  {
+   "text": "TRACK MARK",
+   "mm_before": 1.65,
+   "mm_after": 4.13
+  },
+  {
+   "text": "IN / 4 BEAT",
+   "mm_before": 1.65,
+   "mm_after": 4.45
+  },
+  {
+   "text": "IN ADJUST",
+   "mm_before": 1.4,
+   "mm_after": 2.84
+  },
+  {
+   "text": "OUT",
+   "mm_before": 1.65,
+   "mm_after": 4.53
+  },
+  {
+   "text": "OUT ADJUST",
+   "mm_before": 1.4,
+   "mm_after": 2.84
+  },
+  {
+   "text": "RELOOP / EXIT",
+   "mm_before": 1.65,
+   "mm_after": 4.29
+  },
+  {
+   "text": "CUE/LOOP CALL",
+   "mm_before": 1.65,
+   "mm_after": 4.21
+  },
+  {
+   "text": "1/2X",
+   "mm_before": 1.4,
+   "mm_after": 2.52
+  },
+  {
+   "text": "<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "2X",
+   "mm_before": 1.4,
+   "mm_after": 3.96
+  },
+  {
+   "text": ">",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "DELETE",
+   "mm_before": 1.65,
+   "mm_after": 3.17
+  },
+  {
+   "text": "MEMORY",
+   "mm_before": 1.65,
+   "mm_after": 3.09
+  },
+  {
+   "text": "SLIP",
+   "mm_before": 1.65,
+   "mm_after": 4.77
+  },
+  {
+   "text": "QUANTIZE",
+   "mm_before": 1.65,
+   "mm_after": 4.77
+  },
+  {
+   "text": "DIRECTION",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "REV",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "TRACK SEARCH",
+   "mm_before": 1.65,
+   "mm_after": 3.97
+  },
+  {
+   "text": "|<<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": ">>|",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "SEARCH",
+   "mm_before": 1.65,
+   "mm_after": 4.93
+  },
+  {
+   "text": "<<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": ">>",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "SHIFT",
+   "mm_before": 2.0,
+   "mm_after": 4.56
+  },
+  {
+   "text": "CUE",
+   "mm_before": 4.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "PLAY / PAUSE",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "BEAT SYNC",
+   "mm_before": 1.65,
+   "mm_after": 4.13
+  },
+  {
+   "text": "INST.DOUBLES",
+   "mm_before": 1.4,
+   "mm_after": 2.52
+  },
+  {
+   "text": "SYNC",
+   "mm_before": 2.0,
+   "mm_after": 2.24
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.45,
+   "mm_after": 1.53
+  },
+  {
+   "text": "TEMPO",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "6/10/16/WIDE",
+   "mm_before": 1.4,
+   "mm_after": 4.2
+  },
+  {
+   "text": "MASTER TEMPO",
+   "mm_before": 1.65,
+   "mm_after": 3.57
+  },
+  {
+   "text": "TEMPO",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "+",
+   "mm_before": 2.4,
+   "mm_after": 5.04
+  },
+  {
+   "text": "\u2013",
+   "mm_before": 2.4,
+   "mm_after": 5.04
+  },
+  {
+   "text": "JOG ADJUST",
+   "mm_before": 1.9,
+   "mm_after": 3.34
+  },
+  {
+   "text": "LIGHT",
+   "mm_before": 1.35,
+   "mm_after": 2.95
+  },
+  {
+   "text": "HEAVY",
+   "mm_before": 1.35,
+   "mm_after": 2.95
+  },
+  {
+   "text": "VINYL SPEED ADJ.",
+   "mm_before": 1.65,
+   "mm_after": 3.09
+  },
+  {
+   "text": "JOG MODE",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "VINYL",
+   "mm_before": 2.0,
+   "mm_after": 4.64
+  },
+  {
+   "text": "GATE CUE",
+   "mm_before": 1.45,
+   "mm_after": 3.77
+  },
+  {
+   "text": "HOT CUE",
+   "mm_before": 1.55,
+   "mm_after": 3.71
+  },
+  {
+   "text": "BEAT LOOP 2",
+   "mm_before": 1.45,
+   "mm_after": 3.29
+  },
+  {
+   "text": "BEAT LOOP",
+   "mm_before": 1.55,
+   "mm_after": 2.91
+  },
+  {
+   "text": "RELEASE FX",
+   "mm_before": 1.45,
+   "mm_after": 3.13
+  },
+  {
+   "text": "SLIP LOOP",
+   "mm_before": 1.55,
+   "mm_after": 3.23
+  },
+  {
+   "text": "BEAT JUMP 2",
+   "mm_before": 1.45,
+   "mm_after": 3.13
+  },
+  {
+   "text": "BEAT JUMP",
+   "mm_before": 1.55,
+   "mm_after": 2.83
+  },
+  {
+   "text": "IN / 4 BEAT",
+   "mm_before": 1.65,
+   "mm_after": 4.45
+  },
+  {
+   "text": "IN ADJUST",
+   "mm_before": 1.4,
+   "mm_after": 2.84
+  },
+  {
+   "text": "OUT",
+   "mm_before": 1.65,
+   "mm_after": 4.53
+  },
+  {
+   "text": "OUT ADJUST",
+   "mm_before": 1.4,
+   "mm_after": 2.84
+  },
+  {
+   "text": "RELOOP / EXIT",
+   "mm_before": 1.65,
+   "mm_after": 4.13
+  },
+  {
+   "text": "CUE/LOOP CALL",
+   "mm_before": 1.65,
+   "mm_after": 4.21
+  },
+  {
+   "text": "1/2X",
+   "mm_before": 1.4,
+   "mm_after": 2.6
+  },
+  {
+   "text": "<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "2X",
+   "mm_before": 1.4,
+   "mm_after": 4.04
+  },
+  {
+   "text": ">",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "DELETE",
+   "mm_before": 1.65,
+   "mm_after": 3.09
+  },
+  {
+   "text": "MEMORY",
+   "mm_before": 1.65,
+   "mm_after": 3.09
+  },
+  {
+   "text": "SLIP",
+   "mm_before": 1.65,
+   "mm_after": 4.77
+  },
+  {
+   "text": "QUANTIZE",
+   "mm_before": 1.65,
+   "mm_after": 4.77
+  },
+  {
+   "text": "DIRECTION",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "REV",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "TRACK SEARCH",
+   "mm_before": 1.65,
+   "mm_after": 3.89
+  },
+  {
+   "text": "|<<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": ">>|",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "SEARCH",
+   "mm_before": 1.65,
+   "mm_after": 4.93
+  },
+  {
+   "text": "<<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": ">>",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "SHIFT",
+   "mm_before": 2.0,
+   "mm_after": 4.56
+  },
+  {
+   "text": "CUE",
+   "mm_before": 4.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "PLAY / PAUSE",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "BEAT SYNC",
+   "mm_before": 1.65,
+   "mm_after": 4.13
+  },
+  {
+   "text": "INST.DOUBLES",
+   "mm_before": 1.4,
+   "mm_after": 2.68
+  },
+  {
+   "text": "SYNC",
+   "mm_before": 2.0,
+   "mm_after": 2.24
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.45,
+   "mm_after": 1.53
+  },
+  {
+   "text": "TEMPO",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "6/10/16/WIDE",
+   "mm_before": 1.4,
+   "mm_after": 4.36
+  },
+  {
+   "text": "MASTER TEMPO",
+   "mm_before": 1.65,
+   "mm_after": 3.73
+  },
+  {
+   "text": "TEMPO",
+   "mm_before": 2.0,
+   "mm_after": 5.36
+  },
+  {
+   "text": "+",
+   "mm_before": 2.4,
+   "mm_after": 5.04
+  },
+  {
+   "text": "\u2013",
+   "mm_before": 2.4,
+   "mm_after": 5.04
+  },
+  {
+   "text": "JOG ADJUST",
+   "mm_before": 1.9,
+   "mm_after": 3.34
+  },
+  {
+   "text": "LIGHT",
+   "mm_before": 1.35,
+   "mm_after": 2.95
+  },
+  {
+   "text": "HEAVY",
+   "mm_before": 1.35,
+   "mm_after": 2.95
+  },
+  {
+   "text": "VINYL SPEED ADJ.",
+   "mm_before": 1.65,
+   "mm_after": 3.09
+  },
+  {
+   "text": "JOG MODE",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "VINYL",
+   "mm_before": 2.0,
+   "mm_after": 4.64
+  },
+  {
+   "text": "GATE CUE",
+   "mm_before": 1.45,
+   "mm_after": 3.77
+  },
+  {
+   "text": "HOT CUE",
+   "mm_before": 1.55,
+   "mm_after": 3.71
+  },
+  {
+   "text": "BEAT LOOP 2",
+   "mm_before": 1.45,
+   "mm_after": 3.29
+  },
+  {
+   "text": "BEAT LOOP",
+   "mm_before": 1.55,
+   "mm_after": 2.91
+  },
+  {
+   "text": "RELEASE FX",
+   "mm_before": 1.45,
+   "mm_after": 3.13
+  },
+  {
+   "text": "SLIP LOOP",
+   "mm_before": 1.55,
+   "mm_after": 3.23
+  },
+  {
+   "text": "BEAT JUMP 2",
+   "mm_before": 1.45,
+   "mm_after": 3.13
+  },
+  {
+   "text": "BEAT JUMP",
+   "mm_before": 1.55,
+   "mm_after": 2.83
+  },
+  {
+   "text": "DECK",
+   "mm_before": 1.35,
+   "mm_after": 3.67
+  },
+  {
+   "text": "LINE",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "PHONO",
+   "mm_before": 1.35,
+   "mm_after": 3.59
+  },
+  {
+   "text": "INPUT",
+   "mm_before": 1.7,
+   "mm_after": 5.38
+  },
+  {
+   "text": "TRIM",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.07
+  },
+  {
+   "text": "+9",
+   "mm_before": 1.35,
+   "mm_after": 4.15
+  },
+  {
+   "text": "HI",
+   "mm_before": 1.9,
+   "mm_after": 3.74
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "MID",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "LOW",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "COLOR",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "LOW",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "HI",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "CUE",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "1",
+   "mm_before": 5.0,
+   "mm_after": 5.4
+  },
+  {
+   "text": "DECK",
+   "mm_before": 1.35,
+   "mm_after": 3.67
+  },
+  {
+   "text": "LINE",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "PHONO",
+   "mm_before": 1.35,
+   "mm_after": 3.59
+  },
+  {
+   "text": "INPUT",
+   "mm_before": 1.7,
+   "mm_after": 5.38
+  },
+  {
+   "text": "TRIM",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.07
+  },
+  {
+   "text": "+9",
+   "mm_before": 1.35,
+   "mm_after": 4.15
+  },
+  {
+   "text": "HI",
+   "mm_before": 1.9,
+   "mm_after": 3.74
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "MID",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "LOW",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-26",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+6",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "COLOR",
+   "mm_before": 1.9,
+   "mm_after": 4.94
+  },
+  {
+   "text": "LOW",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "HI",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "CUE",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "2",
+   "mm_before": 5.0,
+   "mm_after": 5.4
+  },
+  {
+   "text": "LEVEL",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "+5",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "CLIP",
+   "mm_before": 1.3,
+   "mm_after": 4.1
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "CUE",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "THRU",
+   "mm_before": 1.35,
+   "mm_after": 3.67
+  },
+  {
+   "text": "SMOOTH",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "SHARP",
+   "mm_before": 1.35,
+   "mm_after": 3.59
+  },
+  {
+   "text": "CROSSFADER CURVE",
+   "mm_before": 1.7,
+   "mm_after": 3.54
+  },
+  {
+   "text": "< A",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "B >",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "SPACE",
+   "mm_before": 1.55,
+   "mm_after": 2.35
+  },
+  {
+   "text": "DUB",
+   "mm_before": 1.55,
+   "mm_after": 3.71
+  },
+  {
+   "text": "ECHO",
+   "mm_before": 1.55,
+   "mm_after": 2.91
+  },
+  {
+   "text": "SWEEP",
+   "mm_before": 1.55,
+   "mm_after": 2.11
+  },
+  {
+   "text": "NOISE",
+   "mm_before": 1.55,
+   "mm_after": 2.67
+  },
+  {
+   "text": "CRUSH",
+   "mm_before": 1.55,
+   "mm_after": 2.19
+  },
+  {
+   "text": "FILTER",
+   "mm_before": 1.55,
+   "mm_after": 2.43
+  },
+  {
+   "text": "PARAMETER",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "BEAT",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "<",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": ">",
+   "mm_before": 2.6,
+   "mm_after": 5.4
+  },
+  {
+   "text": "AUTO",
+   "mm_before": 1.4,
+   "mm_after": 4.44
+  },
+  {
+   "text": "TAP",
+   "mm_before": 2.6,
+   "mm_after": 5.0
+  },
+  {
+   "text": "DELAY",
+   "mm_before": 1.22,
+   "mm_after": 3.14
+  },
+  {
+   "text": "ECHO",
+   "mm_before": 1.22,
+   "mm_after": 3.14
+  },
+  {
+   "text": "PING PONG",
+   "mm_before": 1.22,
+   "mm_after": 2.58
+  },
+  {
+   "text": "SPIRAL",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "REVERB",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "TRANS",
+   "mm_before": 1.22,
+   "mm_after": 1.7
+  },
+  {
+   "text": "FILTER",
+   "mm_before": 1.22,
+   "mm_after": 1.62
+  },
+  {
+   "text": "FLANGER",
+   "mm_before": 1.22,
+   "mm_after": 1.7
+  },
+  {
+   "text": "PHASER",
+   "mm_before": 1.22,
+   "mm_after": 1.62
+  },
+  {
+   "text": "PITCH",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "SLIP ROLL",
+   "mm_before": 1.22,
+   "mm_after": 3.46
+  },
+  {
+   "text": "ROLL",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "BRAKE",
+   "mm_before": 1.22,
+   "mm_after": 3.14
+  },
+  {
+   "text": "HELIX",
+   "mm_before": 1.22,
+   "mm_after": 3.14
+  },
+  {
+   "text": "A",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "B",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "MIC",
+   "mm_before": 1.22,
+   "mm_after": 2.66
+  },
+  {
+   "text": "AUX",
+   "mm_before": 1.22,
+   "mm_after": 2.58
+  },
+  {
+   "text": "1",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "2",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.22,
+   "mm_after": 3.86
+  },
+  {
+   "text": "TIME",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "LEVEL / DEPTH",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "MIN",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "MAX",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "ON / OFF",
+   "mm_before": 1.65,
+   "mm_after": 5.25
+  },
+  {
+   "text": "LINK",
+   "mm_before": 1.65,
+   "mm_after": 4.53
+  },
+  {
+   "text": "CUE",
+   "mm_before": 2.6,
+   "mm_after": 3.0
+  },
+  {
+   "text": "MIXING",
+   "mm_before": 1.9,
+   "mm_after": 4.54
+  },
+  {
+   "text": "CUE",
+   "mm_before": 1.35,
+   "mm_after": 3.03
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.35,
+   "mm_after": 2.87
+  },
+  {
+   "text": "LEVEL",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "0",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "BOOTH MONITOR",
+   "mm_before": 1.9,
+   "mm_after": 5.26
+  },
+  {
+   "text": "-\u221e",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "0",
+   "mm_before": 1.35,
+   "mm_after": 4.31
+  },
+  {
+   "text": "15",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "15",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "12",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "12",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "9",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "9",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "6",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "6",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "3",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "3",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "0",
+   "mm_before": 1.25,
+   "mm_after": 2.61
+  },
+  {
+   "text": "0",
+   "mm_before": 1.25,
+   "mm_after": 2.61
+  },
+  {
+   "text": "-3",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-3",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-6",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-6",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-9",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-9",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-15",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-15",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-24",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "-24",
+   "mm_before": 1.25,
+   "mm_after": 3.97
+  },
+  {
+   "text": "CH1",
+   "mm_before": 1.45,
+   "mm_after": 2.65
+  },
+  {
+   "text": "MASTER",
+   "mm_before": 1.45,
+   "mm_after": 2.57
+  },
+  {
+   "text": "CH2",
+   "mm_before": 1.45,
+   "mm_after": 2.49
+  },
+  {
+   "text": "SOUND COLOR FX",
+   "mm_before": 1.9,
+   "mm_after": 4.54
+  },
+  {
+   "text": "HEADPHONES",
+   "mm_before": 1.8,
+   "mm_after": 4.68
+  },
+  {
+   "text": "USB 1",
+   "mm_before": 1.9,
+   "mm_after": 5.34
+  },
+  {
+   "text": "USB 2",
+   "mm_before": 1.9,
+   "mm_after": 5.34
+  },
+  {
+   "text": "LOAD",
+   "mm_before": 1.7,
+   "mm_after": 5.38
+  }
+ ]
+}

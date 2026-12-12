@@ -1,0 +1,9644 @@
+{
+ "model": "SURGE DJ console",
+ "units": "glb in metres, y-up; positions in this file in mm (x right, y away from the DJ, z up)",
+ "footprint_mm": [
+  728.1,
+  469.5
+ ],
+ "max_height_mm": 118.4,
+ "how_to_move": {
+  "press": "node.position += axis_local_gltf (rotated by node.quaternion) * depth",
+  "rotate": "rotate about the node local axis_local_gltf; clockwise_positive means angle = -deg",
+  "slide": "node is exported at motion.home; offset = (value - home) mm along axis_local_gltf",
+  "emissive": "set emissiveIntensity on materials led_<name>, pad_<name>, seg_<meter>_<i>",
+  "screen": "node \"screen\": UV 0-1, replace emissiveMap with a canvas texture (16:10, 1280x800)"
+ },
+ "controls": [
+  {
+   "name": "mic_select",
+   "ref": [
+    "T1"
+   ],
+   "label": "MIC",
+   "alt": "",
+   "type": "switch3",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mic.mode"
+   ],
+   "pos_mm": [
+    -311.62,
+    106.85,
+    0.0
+   ],
+   "size_mm": [
+    25.52,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide_steps",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "steps": 3,
+    "positions": [
+     "OFF",
+     "ON",
+     "TALK OVER"
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "positions": [
+    "OFF",
+    "ON",
+    "TALK OVER"
+   ]
+  },
+  {
+   "name": "mic_indicator",
+   "ref": [
+    "T2"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "indicator",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -297.23,
+    121.0,
+    0.0
+   ],
+   "size_mm": [
+    1.86,
+    4.64
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": "red",
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "mic_eq_low",
+   "ref": [
+    "T4"
+   ],
+   "label": "LOW",
+   "alt": "",
+   "type": "knob",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mic.eq_low"
+   ],
+   "pos_mm": [
+    -264.05,
+    106.85,
+    0.0
+   ],
+   "size_mm": [
+    14.39,
+    14.39
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "mic_eq_hi",
+   "ref": [
+    "T3"
+   ],
+   "label": "HI",
+   "alt": "",
+   "type": "knob",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mic.eq_hi"
+   ],
+   "pos_mm": [
+    -233.89,
+    106.85,
+    0.0
+   ],
+   "size_mm": [
+    14.39,
+    14.39
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "mic_level_1",
+   "ref": [
+    "T5"
+   ],
+   "label": "MIC 1",
+   "alt": "",
+   "type": "knob",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mic.level1"
+   ],
+   "pos_mm": [
+    -203.95,
+    106.85,
+    0.0
+   ],
+   "size_mm": [
+    14.39,
+    14.39
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "mic_level_2",
+   "ref": [
+    "T6"
+   ],
+   "label": "MIC 2",
+   "alt": "",
+   "type": "knob",
+   "zone": "mic",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mic.level2"
+   ],
+   "pos_mm": [
+    -173.79,
+    106.85,
+    0.0
+   ],
+   "size_mm": [
+    14.39,
+    14.39
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "aux_select",
+   "ref": [
+    "A1"
+   ],
+   "label": "AUX",
+   "alt": "",
+   "type": "switch3",
+   "zone": "aux",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "aux.select"
+   ],
+   "pos_mm": [
+    -80.28,
+    11.72,
+    0.0
+   ],
+   "size_mm": [
+    16.71,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide_steps",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "steps": 3,
+    "positions": [
+     "OFF",
+     "LINE",
+     "PORTABLE"
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "positions": [
+    "OFF",
+    "LINE",
+    "PORTABLE"
+   ]
+  },
+  {
+   "name": "aux_signal",
+   "ref": [
+    "A2"
+   ],
+   "label": "SIGNAL",
+   "alt": "",
+   "type": "indicator",
+   "zone": "aux",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -96.99,
+    -6.15,
+    0.0
+   ],
+   "size_mm": [
+    5.1,
+    1.86
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": "red",
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "aux_trim",
+   "ref": [
+    "A3"
+   ],
+   "label": "TRIM",
+   "alt": "",
+   "type": "knob",
+   "zone": "aux",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "aux.trim"
+   ],
+   "pos_mm": [
+    -80.28,
+    -16.13,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "screen",
+   "ref": [
+    "T7"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "screen",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -0.23,
+    135.39,
+    27.63
+   ],
+   "size_mm": [
+    217.0,
+    136.0
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "texture",
+    "axis": null,
+    "range": null,
+    "uv": "0-1",
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "10.1in 16:10 touch screen; own plane, UV 0-1 for a canvas texture; 1280x800 [U]",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "br_source",
+   "ref": [
+    "T8"
+   ],
+   "label": "SOURCE",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.source"
+   ],
+   "pos_mm": [
+    -90.49,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_browse",
+   "ref": [
+    "T9"
+   ],
+   "label": "BROWSE",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.browse"
+   ],
+   "pos_mm": [
+    -54.76,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_tag_list",
+   "ref": [
+    "T10"
+   ],
+   "label": "TAG LIST",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.tag_list"
+   ],
+   "pos_mm": [
+    -18.79,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_playlist",
+   "ref": [
+    "T11"
+   ],
+   "label": "PLAYLIST",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.playlist"
+   ],
+   "pos_mm": [
+    17.17,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_search",
+   "ref": [
+    "T12"
+   ],
+   "label": "SEARCH",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.search"
+   ],
+   "pos_mm": [
+    53.13,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_menu_utility",
+   "ref": [
+    "T13"
+   ],
+   "label": "MENU",
+   "alt": "UTILITY",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.menu"
+   ],
+   "pos_mm": [
+    85.85,
+    217.3,
+    45.56
+   ],
+   "size_mm": [
+    31.09,
+    8.82
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_back",
+   "ref": [
+    "T14"
+   ],
+   "label": "BACK",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.back"
+   ],
+   "pos_mm": [
+    126.92,
+    177.62,
+    36.88
+   ],
+   "size_mm": [
+    15.31,
+    16.24
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_tag_track",
+   "ref": [
+    "T15"
+   ],
+   "label": "TAG TRACK",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.tag_track"
+   ],
+   "pos_mm": [
+    145.48,
+    177.62,
+    36.88
+   ],
+   "size_mm": [
+    15.31,
+    16.24
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_rotary",
+   "ref": [
+    "T16"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "encoder",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.rotary",
+    "br.rotary_press"
+   ],
+   "pos_mm": [
+    138.06,
+    147.92,
+    30.37
+   ],
+   "size_mm": [
+    44.09,
+    44.09
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate_endless",
+    "axis": [
+     0.0,
+     -0.2139,
+     0.9769
+    ],
+    "range": null,
+    "unit": "deg",
+    "press": true,
+    "press_axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "axis_gltf": [
+     0.0,
+     0.9769,
+     0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    -0.2139,
+    0.9769
+   ],
+   "range": null
+  },
+  {
+   "name": "br_track_filter",
+   "ref": [
+    "T17"
+   ],
+   "label": "TRACK FILTER",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.track_filter"
+   ],
+   "pos_mm": [
+    130.86,
+    116.83,
+    23.57
+   ],
+   "size_mm": [
+    14.39,
+    16.24
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "br_shortcut",
+   "ref": [
+    "T18"
+   ],
+   "label": "SHORTCUT",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.shortcut"
+   ],
+   "pos_mm": [
+    146.41,
+    116.83,
+    23.57
+   ],
+   "size_mm": [
+    14.39,
+    16.24
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "load_1",
+   "ref": [
+    "T19"
+   ],
+   "label": "LOAD 1",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.load1"
+   ],
+   "pos_mm": [
+    132.02,
+    96.64,
+    19.15
+   ],
+   "size_mm": [
+    12.07,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "load_2",
+   "ref": [
+    "T20"
+   ],
+   "label": "LOAD 2",
+   "alt": "",
+   "type": "btn",
+   "zone": "browse",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "br.load2"
+   ],
+   "pos_mm": [
+    146.64,
+    96.64,
+    19.15
+   ],
+   "size_mm": [
+    12.07,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     0.2139,
+     -0.9769
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -0.9769,
+     -0.2139
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    0.2139,
+    -0.9769
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "usb_port_1",
+   "ref": [
+    "T21"
+   ],
+   "label": "USB 1",
+   "alt": "",
+   "type": "jack_usb",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    254.3,
+    119.15,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    20.88
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "usb_ind_1",
+   "ref": [
+    "T23"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "indicator",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    254.3,
+    103.83,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    2.09
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": "red",
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "usb_stop_1",
+   "ref": [
+    "T25"
+   ],
+   "label": "USB STOP",
+   "alt": "",
+   "type": "btn",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "usb.stop1"
+   ],
+   "pos_mm": [
+    254.3,
+    90.38,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "usb_port_2",
+   "ref": [
+    "T22"
+   ],
+   "label": "USB 2",
+   "alt": "",
+   "type": "jack_usb",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    297.93,
+    119.15,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    20.88
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "usb_ind_2",
+   "ref": [
+    "T24"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "indicator",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    297.93,
+    103.83,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    2.09
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": "red",
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "usb_stop_2",
+   "ref": [
+    "T26"
+   ],
+   "label": "USB STOP",
+   "alt": "",
+   "type": "btn",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "usb.stop2"
+   ],
+   "pos_mm": [
+    297.93,
+    90.38,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "master_rec",
+   "ref": [
+    "T27"
+   ],
+   "label": "MASTER REC",
+   "alt": "WAKE UP",
+   "type": "btn",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "usb.rec"
+   ],
+   "pos_mm": [
+    335.28,
+    118.68,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "track_mark",
+   "ref": [
+    "T28"
+   ],
+   "label": "TRACK MARK",
+   "alt": "",
+   "type": "btn",
+   "zone": "usb",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "usb.track_mark"
+   ],
+   "pos_mm": [
+    335.28,
+    90.38,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_loop_in",
+   "ref": [
+    "D1"
+   ],
+   "label": "IN / 4 BEAT",
+   "alt": "IN ADJUST",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.loop_in"
+   ],
+   "pos_mm": [
+    -314.86,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    19.03,
+    19.03
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_loop_out",
+   "ref": [
+    "D2"
+   ],
+   "label": "OUT",
+   "alt": "OUT ADJUST",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.loop_out"
+   ],
+   "pos_mm": [
+    -289.57,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    19.03,
+    19.03
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_reloop",
+   "ref": [
+    "D3"
+   ],
+   "label": "RELOOP / EXIT",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.reloop"
+   ],
+   "pos_mm": [
+    -258.02,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_call_prev",
+   "ref": [
+    "D4a"
+   ],
+   "label": "CUE/LOOP CALL",
+   "alt": "1/2X",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.call_prev"
+   ],
+   "pos_mm": [
+    -215.32,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_call_next",
+   "ref": [
+    "D4b"
+   ],
+   "label": ">",
+   "alt": "2X",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.call_next"
+   ],
+   "pos_mm": [
+    -193.98,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_delete",
+   "ref": [
+    "D5"
+   ],
+   "label": "DELETE",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.delete"
+   ],
+   "pos_mm": [
+    -170.77,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_memory",
+   "ref": [
+    "D6"
+   ],
+   "label": "MEMORY",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.memory"
+   ],
+   "pos_mm": [
+    -150.59,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_slip",
+   "ref": [
+    "D8"
+   ],
+   "label": "SLIP",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.slip"
+   ],
+   "pos_mm": [
+    -335.75,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.46,
+    13.46
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_quantize",
+   "ref": [
+    "D7"
+   ],
+   "label": "QUANTIZE",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.quantize"
+   ],
+   "pos_mm": [
+    -309.3,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.46,
+    13.46
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_direction",
+   "ref": [
+    "D9"
+   ],
+   "label": "DIRECTION",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.reverse"
+   ],
+   "pos_mm": [
+    -335.98,
+    0.35,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    11.6
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_track_prev",
+   "ref": [
+    "D10a"
+   ],
+   "label": "TRACK SEARCH",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.track_prev"
+   ],
+   "pos_mm": [
+    -344.1,
+    -35.15,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_track_next",
+   "ref": [
+    "D10b"
+   ],
+   "label": ">>|",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.track_next"
+   ],
+   "pos_mm": [
+    -327.39,
+    -35.15,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_search_rev",
+   "ref": [
+    "D11a"
+   ],
+   "label": "SEARCH",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.search_back"
+   ],
+   "pos_mm": [
+    -344.1,
+    -65.08,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_search_fwd",
+   "ref": [
+    "D11b"
+   ],
+   "label": ">>",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.search_fwd"
+   ],
+   "pos_mm": [
+    -327.39,
+    -65.08,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_shift",
+   "ref": [
+    "D12",
+    "P5"
+   ],
+   "label": "SHIFT",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.shift"
+   ],
+   "pos_mm": [
+    -335.75,
+    -101.98,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_cue",
+   "ref": [
+    "D13"
+   ],
+   "label": "CUE",
+   "alt": "",
+   "type": "btn_big",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.cue"
+   ],
+   "pos_mm": [
+    -329.48,
+    -151.86,
+    0.0
+   ],
+   "size_mm": [
+    34.34,
+    34.34
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_play",
+   "ref": [
+    "D14"
+   ],
+   "label": "PLAY / PAUSE",
+   "alt": "",
+   "type": "btn_big",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.play"
+   ],
+   "pos_mm": [
+    -329.48,
+    -197.81,
+    0.0
+   ],
+   "size_mm": [
+    34.34,
+    34.34
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_sync",
+   "ref": [
+    "D15"
+   ],
+   "label": "BEAT SYNC",
+   "alt": "INST.DOUBLES",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.sync"
+   ],
+   "pos_mm": [
+    -140.38,
+    -27.03,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    11.14
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_master",
+   "ref": [
+    "D16"
+   ],
+   "label": "MASTER",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.master"
+   ],
+   "pos_mm": [
+    -124.37,
+    -27.03,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    11.14
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_tempo_range",
+   "ref": [
+    "D17"
+   ],
+   "label": "TEMPO",
+   "alt": "6/10/16/WIDE",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.tempo_range"
+   ],
+   "pos_mm": [
+    -132.26,
+    -57.66,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_master_tempo",
+   "ref": [
+    "D18"
+   ],
+   "label": "MASTER TEMPO",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.master_tempo"
+   ],
+   "pos_mm": [
+    -132.26,
+    -79.93,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_tempo",
+   "ref": [
+    "D19"
+   ],
+   "label": "TEMPO",
+   "alt": "",
+   "type": "fader",
+   "zone": "deck",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.tempo"
+   ],
+   "pos_mm": [
+    -132.26,
+    -155.34,
+    0.0
+   ],
+   "size_mm": [
+    18.1,
+    19.72
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "range": [
+     -43.0,
+     43.0
+    ],
+    "unit": "mm",
+    "home": 0.0,
+    "axis_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "led": null,
+   "notes": "+ towards the deck top = faster (research/08)",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range": [
+    -43.0,
+    43.0
+   ],
+   "slot_mm": [
+    2.32,
+    106.73
+   ],
+   "cap_mm": [
+    18.1,
+    19.72,
+    14
+   ]
+  },
+  {
+   "name": "d1_jog_wheel",
+   "ref": [
+    "J2"
+   ],
+   "label": "JOG",
+   "alt": "",
+   "type": "jog",
+   "zone": "jog",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.jog_touch",
+    "d1.jog_turn",
+    "d1.jog_ring"
+   ],
+   "pos_mm": [
+    -233.19,
+    -50.23,
+    0.0
+   ],
+   "size_mm": [
+    166.0,
+    166.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate_endless",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": null,
+    "unit": "deg",
+    "touch": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "touch top + outer ring; -REV / +FWD",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": null
+  },
+  {
+   "name": "d1_jog_display",
+   "ref": [
+    "J1"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "jogdisp",
+   "zone": "jog",
+   "deck": 1,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -233.19,
+    -50.23,
+    0.0
+   ],
+   "size_mm": [
+    56.0,
+    56.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "texture",
+    "axis": null,
+    "range": null,
+    "uv": "0-1",
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "d1_jog_adjust",
+   "ref": [
+    "J3"
+   ],
+   "label": "JOG ADJUST",
+   "alt": "",
+   "type": "knob",
+   "zone": "jog",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.jog_adjust"
+   ],
+   "pos_mm": [
+    -168.69,
+    26.34,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "d1_vinyl_speed_adj",
+   "ref": [
+    "J4"
+   ],
+   "label": "VINYL SPEED ADJ.",
+   "alt": "",
+   "type": "btn",
+   "zone": "jog",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.vinyl_speed_adj"
+   ],
+   "pos_mm": [
+    -132.26,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_jog_mode",
+   "ref": [
+    "J5"
+   ],
+   "label": "JOG MODE",
+   "alt": "",
+   "type": "btn",
+   "zone": "jog",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.jog_mode"
+   ],
+   "pos_mm": [
+    -132.26,
+    0.35,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    11.6
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_mode_hotcue",
+   "ref": [
+    "P1"
+   ],
+   "label": "HOT CUE",
+   "alt": "GATE CUE",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pm_hotcue"
+   ],
+   "pos_mm": [
+    -279.83,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_mode_beatloop",
+   "ref": [
+    "P2"
+   ],
+   "label": "BEAT LOOP",
+   "alt": "BEAT LOOP 2",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pm_beatloop"
+   ],
+   "pos_mm": [
+    -249.73,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_mode_sliploop",
+   "ref": [
+    "P3"
+   ],
+   "label": "SLIP LOOP",
+   "alt": "RELEASE FX",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pm_sliploop"
+   ],
+   "pos_mm": [
+    -219.64,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_mode_beatjump",
+   "ref": [
+    "P4"
+   ],
+   "label": "BEAT JUMP",
+   "alt": "BEAT JUMP 2",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pm_beatjump"
+   ],
+   "pos_mm": [
+    -189.54,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d1_pad_1",
+   "ref": [
+    "P6"
+   ],
+   "label": "A",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad1"
+   ],
+   "pos_mm": [
+    -279.83,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 1
+  },
+  {
+   "name": "d1_pad_2",
+   "ref": [
+    "P7"
+   ],
+   "label": "B",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad2"
+   ],
+   "pos_mm": [
+    -249.9,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 2
+  },
+  {
+   "name": "d1_pad_3",
+   "ref": [
+    "P8"
+   ],
+   "label": "C",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad3"
+   ],
+   "pos_mm": [
+    -219.96,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 3
+  },
+  {
+   "name": "d1_pad_4",
+   "ref": [
+    "P9"
+   ],
+   "label": "D",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad4"
+   ],
+   "pos_mm": [
+    -190.03,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 4
+  },
+  {
+   "name": "d1_pad_5",
+   "ref": [
+    "P10"
+   ],
+   "label": "E",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad5"
+   ],
+   "pos_mm": [
+    -279.83,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 5
+  },
+  {
+   "name": "d1_pad_6",
+   "ref": [
+    "P11"
+   ],
+   "label": "F",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad6"
+   ],
+   "pos_mm": [
+    -249.9,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 6
+  },
+  {
+   "name": "d1_pad_7",
+   "ref": [
+    "P12"
+   ],
+   "label": "G",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad7"
+   ],
+   "pos_mm": [
+    -219.96,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 7
+  },
+  {
+   "name": "d1_pad_8",
+   "ref": [
+    "P13"
+   ],
+   "label": "H",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 1,
+   "channel": null,
+   "engine": [
+    "d1.pad8"
+   ],
+   "pos_mm": [
+    -190.03,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 8
+  },
+  {
+   "name": "d2_loop_in",
+   "ref": [
+    "D1"
+   ],
+   "label": "IN / 4 BEAT",
+   "alt": "IN ADJUST",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.loop_in"
+   ],
+   "pos_mm": [
+    152.68,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    19.03,
+    19.03
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_loop_out",
+   "ref": [
+    "D2"
+   ],
+   "label": "OUT",
+   "alt": "OUT ADJUST",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.loop_out"
+   ],
+   "pos_mm": [
+    177.97,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    19.03,
+    19.03
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_reloop",
+   "ref": [
+    "D3"
+   ],
+   "label": "RELOOP / EXIT",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.reloop"
+   ],
+   "pos_mm": [
+    208.59,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_call_prev",
+   "ref": [
+    "D4a"
+   ],
+   "label": "CUE/LOOP CALL",
+   "alt": "1/2X",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.call_prev"
+   ],
+   "pos_mm": [
+    252.45,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_call_next",
+   "ref": [
+    "D4b"
+   ],
+   "label": ">",
+   "alt": "2X",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.call_next"
+   ],
+   "pos_mm": [
+    273.56,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_delete",
+   "ref": [
+    "D5"
+   ],
+   "label": "DELETE",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.delete"
+   ],
+   "pos_mm": [
+    297.0,
+    59.28,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_memory",
+   "ref": [
+    "D6"
+   ],
+   "label": "MEMORY",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.memory"
+   ],
+   "pos_mm": [
+    316.95,
+    59.05,
+    0.0
+   ],
+   "size_mm": [
+    9.75,
+    9.75
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_slip",
+   "ref": [
+    "D8"
+   ],
+   "label": "SLIP",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.slip"
+   ],
+   "pos_mm": [
+    131.56,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.46,
+    13.46
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_quantize",
+   "ref": [
+    "D7"
+   ],
+   "label": "QUANTIZE",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.quantize"
+   ],
+   "pos_mm": [
+    158.01,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.46,
+    13.46
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_direction",
+   "ref": [
+    "D9"
+   ],
+   "label": "DIRECTION",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.reverse"
+   ],
+   "pos_mm": [
+    131.56,
+    0.35,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    11.6
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_track_prev",
+   "ref": [
+    "D10a"
+   ],
+   "label": "TRACK SEARCH",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.track_prev"
+   ],
+   "pos_mm": [
+    123.21,
+    -35.15,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_track_next",
+   "ref": [
+    "D10b"
+   ],
+   "label": ">>|",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.track_next"
+   ],
+   "pos_mm": [
+    139.91,
+    -35.15,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_search_rev",
+   "ref": [
+    "D11a"
+   ],
+   "label": "SEARCH",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.search_back"
+   ],
+   "pos_mm": [
+    123.21,
+    -65.08,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_search_fwd",
+   "ref": [
+    "D11b"
+   ],
+   "label": ">>",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.search_fwd"
+   ],
+   "pos_mm": [
+    139.91,
+    -65.08,
+    0.0
+   ],
+   "size_mm": [
+    12.53,
+    12.53
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_shift",
+   "ref": [
+    "D12",
+    "P5"
+   ],
+   "label": "SHIFT",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.shift"
+   ],
+   "pos_mm": [
+    131.56,
+    -101.98,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_cue",
+   "ref": [
+    "D13"
+   ],
+   "label": "CUE",
+   "alt": "",
+   "type": "btn_big",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.cue"
+   ],
+   "pos_mm": [
+    138.06,
+    -151.86,
+    0.0
+   ],
+   "size_mm": [
+    34.34,
+    34.34
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_play",
+   "ref": [
+    "D14"
+   ],
+   "label": "PLAY / PAUSE",
+   "alt": "",
+   "type": "btn_big",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.play"
+   ],
+   "pos_mm": [
+    138.06,
+    -197.81,
+    0.0
+   ],
+   "size_mm": [
+    34.34,
+    34.34
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_sync",
+   "ref": [
+    "D15"
+   ],
+   "label": "BEAT SYNC",
+   "alt": "INST.DOUBLES",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.sync"
+   ],
+   "pos_mm": [
+    327.39,
+    -27.03,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    11.14
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_master",
+   "ref": [
+    "D16"
+   ],
+   "label": "MASTER",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.master"
+   ],
+   "pos_mm": [
+    342.94,
+    -27.03,
+    0.0
+   ],
+   "size_mm": [
+    11.14,
+    11.14
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_tempo_range",
+   "ref": [
+    "D17"
+   ],
+   "label": "TEMPO",
+   "alt": "6/10/16/WIDE",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.tempo_range"
+   ],
+   "pos_mm": [
+    335.28,
+    -57.66,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_master_tempo",
+   "ref": [
+    "D18"
+   ],
+   "label": "MASTER TEMPO",
+   "alt": "",
+   "type": "btn",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.master_tempo"
+   ],
+   "pos_mm": [
+    335.28,
+    -79.93,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    10.21
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_tempo",
+   "ref": [
+    "D19"
+   ],
+   "label": "TEMPO",
+   "alt": "",
+   "type": "fader",
+   "zone": "deck",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.tempo"
+   ],
+   "pos_mm": [
+    334.59,
+    -155.34,
+    0.0
+   ],
+   "size_mm": [
+    18.1,
+    19.72
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "range": [
+     -43.0,
+     43.0
+    ],
+    "unit": "mm",
+    "home": 0.0,
+    "axis_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "led": null,
+   "notes": "+ towards the deck top = faster (research/08)",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range": [
+    -43.0,
+    43.0
+   ],
+   "slot_mm": [
+    2.32,
+    106.73
+   ],
+   "cap_mm": [
+    18.1,
+    19.72,
+    14
+   ]
+  },
+  {
+   "name": "d2_jog_wheel",
+   "ref": [
+    "J2"
+   ],
+   "label": "JOG",
+   "alt": "",
+   "type": "jog",
+   "zone": "jog",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.jog_touch",
+    "d2.jog_turn",
+    "d2.jog_ring"
+   ],
+   "pos_mm": [
+    233.65,
+    -50.23,
+    0.0
+   ],
+   "size_mm": [
+    166.0,
+    166.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate_endless",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": null,
+    "unit": "deg",
+    "touch": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "touch top + outer ring; -REV / +FWD",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": null
+  },
+  {
+   "name": "d2_jog_display",
+   "ref": [
+    "J1"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "jogdisp",
+   "zone": "jog",
+   "deck": 2,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    233.65,
+    -50.23,
+    0.0
+   ],
+   "size_mm": [
+    56.0,
+    56.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "texture",
+    "axis": null,
+    "range": null,
+    "uv": "0-1",
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "d2_jog_adjust",
+   "ref": [
+    "J3"
+   ],
+   "label": "JOG ADJUST",
+   "alt": "",
+   "type": "knob",
+   "zone": "jog",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.jog_adjust"
+   ],
+   "pos_mm": [
+    298.16,
+    26.34,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "d2_vinyl_speed_adj",
+   "ref": [
+    "J4"
+   ],
+   "label": "VINYL SPEED ADJ.",
+   "alt": "",
+   "type": "btn",
+   "zone": "jog",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.vinyl_speed_adj"
+   ],
+   "pos_mm": [
+    334.59,
+    27.03,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_jog_mode",
+   "ref": [
+    "J5"
+   ],
+   "label": "JOG MODE",
+   "alt": "",
+   "type": "btn",
+   "zone": "jog",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.jog_mode"
+   ],
+   "pos_mm": [
+    334.59,
+    0.35,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    11.6
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_mode_hotcue",
+   "ref": [
+    "P1"
+   ],
+   "label": "HOT CUE",
+   "alt": "GATE CUE",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pm_hotcue"
+   ],
+   "pos_mm": [
+    185.16,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_mode_beatloop",
+   "ref": [
+    "P2"
+   ],
+   "label": "BEAT LOOP",
+   "alt": "BEAT LOOP 2",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pm_beatloop"
+   ],
+   "pos_mm": [
+    215.25,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_mode_sliploop",
+   "ref": [
+    "P3"
+   ],
+   "label": "SLIP LOOP",
+   "alt": "RELEASE FX",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pm_sliploop"
+   ],
+   "pos_mm": [
+    245.35,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_mode_beatjump",
+   "ref": [
+    "P4"
+   ],
+   "label": "BEAT JUMP",
+   "alt": "BEAT JUMP 2",
+   "type": "btn",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pm_beatjump"
+   ],
+   "pos_mm": [
+    275.44,
+    -149.77,
+    0.0
+   ],
+   "size_mm": [
+    25.06,
+    7.42
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "d2_pad_1",
+   "ref": [
+    "P6"
+   ],
+   "label": "A",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad1"
+   ],
+   "pos_mm": [
+    185.16,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 1
+  },
+  {
+   "name": "d2_pad_2",
+   "ref": [
+    "P7"
+   ],
+   "label": "B",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad2"
+   ],
+   "pos_mm": [
+    215.09,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 2
+  },
+  {
+   "name": "d2_pad_3",
+   "ref": [
+    "P8"
+   ],
+   "label": "C",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad3"
+   ],
+   "pos_mm": [
+    245.02,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 3
+  },
+  {
+   "name": "d2_pad_4",
+   "ref": [
+    "P9"
+   ],
+   "label": "D",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad4"
+   ],
+   "pos_mm": [
+    274.95,
+    -176.69,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 4
+  },
+  {
+   "name": "d2_pad_5",
+   "ref": [
+    "P10"
+   ],
+   "label": "E",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad5"
+   ],
+   "pos_mm": [
+    185.16,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 5
+  },
+  {
+   "name": "d2_pad_6",
+   "ref": [
+    "P11"
+   ],
+   "label": "F",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad6"
+   ],
+   "pos_mm": [
+    215.09,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 6
+  },
+  {
+   "name": "d2_pad_7",
+   "ref": [
+    "P12"
+   ],
+   "label": "G",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad7"
+   ],
+   "pos_mm": [
+    245.02,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 7
+  },
+  {
+   "name": "d2_pad_8",
+   "ref": [
+    "P13"
+   ],
+   "label": "H",
+   "alt": "",
+   "type": "pad",
+   "zone": "pads",
+   "deck": 2,
+   "channel": null,
+   "engine": [
+    "d2.pad8"
+   ],
+   "pos_mm": [
+    274.95,
+    -206.62,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     2.0
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    2.0
+   ],
+   "pad_index": 8
+  },
+  {
+   "name": "ch1_input",
+   "ref": [
+    "C1"
+   ],
+   "label": "INPUT",
+   "alt": "",
+   "type": "switch3",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.input"
+   ],
+   "pos_mm": [
+    -80.28,
+    38.86,
+    0.0
+   ],
+   "size_mm": [
+    16.71,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide_steps",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "steps": 3,
+    "positions": [
+     "DECK",
+     "LINE",
+     "PHONO"
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "positions": [
+    "DECK",
+    "LINE",
+    "PHONO"
+   ]
+  },
+  {
+   "name": "ch1_trim",
+   "ref": [
+    "C2"
+   ],
+   "label": "TRIM",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.trim"
+   ],
+   "pos_mm": [
+    -35.04,
+    38.86,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch1_eq_hi",
+   "ref": [
+    "C3"
+   ],
+   "label": "HI",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.eq_hi"
+   ],
+   "pos_mm": [
+    -35.04,
+    13.34,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch1_eq_mid",
+   "ref": [
+    "C4"
+   ],
+   "label": "MID",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.eq_mid"
+   ],
+   "pos_mm": [
+    -35.04,
+    -14.27,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch1_eq_low",
+   "ref": [
+    "C5"
+   ],
+   "label": "LOW",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.eq_low"
+   ],
+   "pos_mm": [
+    -35.04,
+    -42.11,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch1_color",
+   "ref": [
+    "C6",
+    "S8"
+   ],
+   "label": "COLOR",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.color"
+   ],
+   "pos_mm": [
+    -35.04,
+    -75.06,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    21.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch1_cue",
+   "ref": [
+    "C7"
+   ],
+   "label": "CUE",
+   "alt": "",
+   "type": "btn",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.cue"
+   ],
+   "pos_mm": [
+    -35.04,
+    -98.73,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "ch1_meter",
+   "ref": [
+    "C8"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "meter",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [],
+   "pos_mm": [
+    -13.23,
+    -28.19,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "ch1_fader",
+   "ref": [
+    "C9"
+   ],
+   "label": "1",
+   "alt": "",
+   "type": "fader",
+   "zone": "channel",
+   "deck": null,
+   "channel": 1,
+   "engine": [
+    "mix.ch1.fader"
+   ],
+   "pos_mm": [
+    -35.04,
+    -148.15,
+    0.0
+   ],
+   "size_mm": [
+    20.88,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "range": [
+     -22.0,
+     22.0
+    ],
+    "unit": "mm",
+    "home": -22.0,
+    "axis_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "led": null,
+   "notes": "curve 1/2/3 (default 2)",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range": [
+    -22.0,
+    22.0
+   ],
+   "slot_mm": [
+    2.32,
+    53.83
+   ],
+   "cap_mm": [
+    20.88,
+    9.28,
+    13
+   ]
+  },
+  {
+   "name": "ch2_input",
+   "ref": [
+    "C1"
+   ],
+   "label": "INPUT",
+   "alt": "",
+   "type": "switch3",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.input"
+   ],
+   "pos_mm": [
+    79.82,
+    38.86,
+    0.0
+   ],
+   "size_mm": [
+    16.71,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide_steps",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "steps": 3,
+    "positions": [
+     "DECK",
+     "LINE",
+     "PHONO"
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "positions": [
+    "DECK",
+    "LINE",
+    "PHONO"
+   ]
+  },
+  {
+   "name": "ch2_trim",
+   "ref": [
+    "C2"
+   ],
+   "label": "TRIM",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.trim"
+   ],
+   "pos_mm": [
+    34.8,
+    38.86,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch2_eq_hi",
+   "ref": [
+    "C3"
+   ],
+   "label": "HI",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.eq_hi"
+   ],
+   "pos_mm": [
+    34.8,
+    13.34,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch2_eq_mid",
+   "ref": [
+    "C4"
+   ],
+   "label": "MID",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.eq_mid"
+   ],
+   "pos_mm": [
+    34.8,
+    -14.27,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch2_eq_low",
+   "ref": [
+    "C5"
+   ],
+   "label": "LOW",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.eq_low"
+   ],
+   "pos_mm": [
+    34.8,
+    -42.11,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch2_color",
+   "ref": [
+    "C6",
+    "S8"
+   ],
+   "label": "COLOR",
+   "alt": "",
+   "type": "knob",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.color"
+   ],
+   "pos_mm": [
+    34.8,
+    -75.06,
+    0.0
+   ],
+   "size_mm": [
+    21.35,
+    21.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": 0,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "ch2_cue",
+   "ref": [
+    "C7"
+   ],
+   "label": "CUE",
+   "alt": "",
+   "type": "btn",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.cue"
+   ],
+   "pos_mm": [
+    34.8,
+    -98.73,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "ch2_meter",
+   "ref": [
+    "C8"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "meter",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [],
+   "pos_mm": [
+    12.53,
+    -28.19,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "ch2_fader",
+   "ref": [
+    "C9"
+   ],
+   "label": "2",
+   "alt": "",
+   "type": "fader",
+   "zone": "channel",
+   "deck": null,
+   "channel": 2,
+   "engine": [
+    "mix.ch2.fader"
+   ],
+   "pos_mm": [
+    34.8,
+    -148.15,
+    0.0
+   ],
+   "size_mm": [
+    20.88,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "range": [
+     -22.0,
+     22.0
+    ],
+    "unit": "mm",
+    "home": -22.0,
+    "axis_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "led": null,
+   "notes": "curve 1/2/3 (default 2)",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range": [
+    -22.0,
+    22.0
+   ],
+   "slot_mm": [
+    2.32,
+    53.83
+   ],
+   "cap_mm": [
+    20.88,
+    9.28,
+    13
+   ]
+  },
+  {
+   "name": "master_level",
+   "ref": [
+    "M3"
+   ],
+   "label": "LEVEL",
+   "alt": "",
+   "type": "knob",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mix.master_level"
+   ],
+   "pos_mm": [
+    -0.23,
+    38.86,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "master_meter",
+   "ref": [
+    "M4"
+   ],
+   "label": "MASTER",
+   "alt": "",
+   "type": "meter",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -0.23,
+    -28.19,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "master_clip",
+   "ref": [
+    "M5"
+   ],
+   "label": "CLIP",
+   "alt": "",
+   "type": "indicator",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -0.23,
+    11.25,
+    0.0
+   ],
+   "size_mm": [
+    6.96,
+    1.86
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "emissive",
+    "axis": null,
+    "range": [
+     0,
+     1
+    ],
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": "red",
+   "notes": "",
+   "axis": null,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "master_cue",
+   "ref": [
+    "p19"
+   ],
+   "label": "MASTER",
+   "alt": "",
+   "type": "btn",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "hp.cue"
+   ],
+   "pos_mm": [
+    -0.23,
+    -98.73,
+    0.0
+   ],
+   "size_mm": [
+    20.42,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "on the p19 diagram between the channel CUE buttons; not listed in research/08",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "xf_curve",
+   "ref": [
+    "M2"
+   ],
+   "label": "CROSSFADER CURVE",
+   "alt": "",
+   "type": "switch3",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mix.xf_curve"
+   ],
+   "pos_mm": [
+    -0.23,
+    -146.99,
+    0.0
+   ],
+   "size_mm": [
+    18.56,
+    10.21
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "slide_steps",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -3.0,
+     3.0
+    ],
+    "steps": 3,
+    "positions": [
+     "THRU",
+     "SMOOTH",
+     "SHARP"
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "positions": [
+    "THRU",
+    "SMOOTH",
+    "SHARP"
+   ]
+  },
+  {
+   "name": "crossfader",
+   "ref": [
+    "M1"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "fader",
+   "zone": "master",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "mix.crossfader"
+   ],
+   "pos_mm": [
+    -0.23,
+    -209.64,
+    0.0
+   ],
+   "size_mm": [
+    10.44,
+    20.88
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "slide",
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "range": [
+     -22.0,
+     22.0
+    ],
+    "unit": "mm",
+    "home": 0.0,
+    "axis_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "A = deck 1, B = deck 2",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -22.0,
+    22.0
+   ],
+   "slot_mm": [
+    53.83,
+    2.32
+   ],
+   "cap_mm": [
+    10.44,
+    20.88,
+    14
+   ]
+  },
+  {
+   "name": "scfx_space",
+   "ref": [
+    "S1"
+   ],
+   "label": "SPACE",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.space"
+   ],
+   "pos_mm": [
+    -97.22,
+    -65.32,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_dub_echo",
+   "ref": [
+    "S2"
+   ],
+   "label": "DUB ECHO",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.dub_echo"
+   ],
+   "pos_mm": [
+    -80.51,
+    -65.32,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_sweep",
+   "ref": [
+    "S3"
+   ],
+   "label": "SWEEP",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.sweep"
+   ],
+   "pos_mm": [
+    -63.81,
+    -65.32,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_noise",
+   "ref": [
+    "S4"
+   ],
+   "label": "NOISE",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.noise"
+   ],
+   "pos_mm": [
+    -97.22,
+    -85.04,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_crush",
+   "ref": [
+    "S5"
+   ],
+   "label": "CRUSH",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.crush"
+   ],
+   "pos_mm": [
+    -80.51,
+    -85.04,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_filter",
+   "ref": [
+    "S6"
+   ],
+   "label": "FILTER",
+   "alt": "",
+   "type": "btn",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.filter"
+   ],
+   "pos_mm": [
+    -63.81,
+    -85.04,
+    0.0
+   ],
+   "size_mm": [
+    12.99,
+    9.28
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "one-of; selected blinks; press again = off",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "scfx_param",
+   "ref": [
+    "S7"
+   ],
+   "label": "PARAMETER",
+   "alt": "",
+   "type": "knob",
+   "zone": "scfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "scfx.param"
+   ],
+   "pos_mm": [
+    -80.28,
+    -108.24,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "beatfx_left",
+   "ref": [
+    "B1"
+   ],
+   "label": "BEAT",
+   "alt": "",
+   "type": "btn",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.beat_left"
+   ],
+   "pos_mm": [
+    69.61,
+    -14.27,
+    0.0
+   ],
+   "size_mm": [
+    10.67,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "beatfx_right",
+   "ref": [
+    "B2"
+   ],
+   "label": ">",
+   "alt": "",
+   "type": "btn",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.beat_right"
+   ],
+   "pos_mm": [
+    89.33,
+    -14.27,
+    0.0
+   ],
+   "size_mm": [
+    10.67,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "beatfx_tap",
+   "ref": [
+    "B3"
+   ],
+   "label": "TAP",
+   "alt": "AUTO",
+   "type": "btn",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.tap"
+   ],
+   "pos_mm": [
+    79.82,
+    -33.06,
+    0.0
+   ],
+   "size_mm": [
+    16.24,
+    16.24
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "beatfx_select",
+   "ref": [
+    "B4"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "selector",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.select"
+   ],
+   "pos_mm": [
+    80.05,
+    -62.76,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate_steps",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -150,
+     150
+    ],
+    "steps": 14,
+    "unit": "deg",
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -150,
+    150
+   ],
+   "positions": [
+    "DELAY",
+    "ECHO",
+    "PING PONG",
+    "SPIRAL",
+    "REVERB",
+    "TRANS",
+    "FILTER",
+    "FLANGER",
+    "PHASER",
+    "PITCH",
+    "SLIP ROLL",
+    "ROLL",
+    "VINYL BRAKE",
+    "HELIX"
+   ]
+  },
+  {
+   "name": "beatfx_channel",
+   "ref": [
+    "B5"
+   ],
+   "label": "",
+   "alt": "",
+   "type": "selector",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.channel"
+   ],
+   "pos_mm": [
+    80.05,
+    -89.68,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M/U",
+   "motion": {
+    "type": "rotate_steps",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -105,
+     90
+    ],
+    "steps": 7,
+    "unit": "deg",
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "7 positions as drawn on p19",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -105,
+    90
+   ],
+   "positions": [
+    "A",
+    "B",
+    "MIC",
+    "AUX",
+    "1",
+    "2",
+    "MASTER"
+   ]
+  },
+  {
+   "name": "beatfx_time",
+   "ref": [
+    "B6"
+   ],
+   "label": "TIME",
+   "alt": "",
+   "type": "knob",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.time"
+   ],
+   "pos_mm": [
+    80.05,
+    -119.15,
+    0.0
+   ],
+   "size_mm": [
+    13.92,
+    13.92
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "beatfx_depth",
+   "ref": [
+    "B7"
+   ],
+   "label": "LEVEL / DEPTH",
+   "alt": "",
+   "type": "knob",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.level"
+   ],
+   "pos_mm": [
+    80.05,
+    -156.27,
+    0.0
+   ],
+   "size_mm": [
+    15.31,
+    15.31
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "beatfx_onoff",
+   "ref": [
+    "B8"
+   ],
+   "label": "ON / OFF",
+   "alt": "",
+   "type": "btn",
+   "zone": "beatfx",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "bfx.onoff"
+   ],
+   "pos_mm": [
+    79.82,
+    -187.6,
+    0.0
+   ],
+   "size_mm": [
+    23.2,
+    23.2
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "blinks while on",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "phones_cue",
+   "ref": [
+    "H1"
+   ],
+   "label": "LINK",
+   "alt": "",
+   "type": "btn",
+   "zone": "phones",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "hp.cue"
+   ],
+   "pos_mm": [
+    -97.68,
+    -134.46,
+    0.0
+   ],
+   "size_mm": [
+    10.21,
+    8.35
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "press",
+    "axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0,
+     1.6
+    ],
+    "unit": "mm",
+    "axis_gltf": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "led": "red",
+   "notes": "",
+   "axis": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "range": [
+    0,
+    1.6
+   ]
+  },
+  {
+   "name": "phones_mixing",
+   "ref": [
+    "H2"
+   ],
+   "label": "MIXING",
+   "alt": "",
+   "type": "knob",
+   "zone": "phones",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "hp.mixing"
+   ],
+   "pos_mm": [
+    -80.28,
+    -151.63,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "phones_level",
+   "ref": [
+    "H3"
+   ],
+   "label": "LEVEL",
+   "alt": "",
+   "type": "knob",
+   "zone": "phones",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "hp.level"
+   ],
+   "pos_mm": [
+    -80.28,
+    -180.17,
+    0.0
+   ],
+   "size_mm": [
+    14.85,
+    14.85
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "booth_monitor",
+   "ref": [
+    "K1"
+   ],
+   "label": "BOOTH MONITOR",
+   "alt": "",
+   "type": "knob",
+   "zone": "booth",
+   "deck": null,
+   "channel": null,
+   "engine": [
+    "booth.level"
+   ],
+   "pos_mm": [
+    79.82,
+    15.2,
+    0.0
+   ],
+   "size_mm": [
+    15.78,
+    15.78
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "rotate",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "range": [
+     -135,
+     135
+    ],
+    "unit": "deg",
+    "detent": null,
+    "clockwise_positive": true,
+    "axis_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "axis_local_gltf": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "led": null,
+   "notes": "",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -135,
+    135
+   ]
+  },
+  {
+   "name": "front_phones_635",
+   "ref": [
+    "H4"
+   ],
+   "label": "PHONES",
+   "alt": "",
+   "type": "jack_635",
+   "zone": "front",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -305.0,
+    0.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "front",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "front_phones_35",
+   "ref": [
+    "H4"
+   ],
+   "label": "PHONES",
+   "alt": "",
+   "type": "jack_35",
+   "zone": "front",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -275.0,
+    0.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "front",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_power",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "POWER",
+   "alt": "",
+   "type": "button",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -335.0,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_master1_l",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MASTER1 L",
+   "alt": "",
+   "type": "jack_xlr",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -297.8,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_master1_r",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MASTER1 R",
+   "alt": "",
+   "type": "jack_xlr",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -260.6,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_master2_l",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MASTER2 L",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -223.39999999999998,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_master2_r",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MASTER2 R",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -186.2,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_booth",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "BOOTH",
+   "alt": "",
+   "type": "jack_635",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -149.0,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_kensington",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "KENSINGTON",
+   "alt": "",
+   "type": "jack_slot",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -111.79999999999998,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_usb_b",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "USB B",
+   "alt": "",
+   "type": "jack_usb",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -74.59999999999997,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_phono_l",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "PHONO L",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -37.39999999999998,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_phono_r",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "PHONO R",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    -0.19999999999998863,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_line_l",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "LINE L",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    37.0,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_line_r",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "LINE R",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    74.20000000000005,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_aux_line_l",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "AUX LINE L",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    111.40000000000003,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_aux_line_r",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "AUX LINE R",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    148.60000000000002,
+    145.0,
+    29.73
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_aux_portable",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "AUX PORTABLE",
+   "alt": "",
+   "type": "jack_35",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    185.80000000000007,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_signal_gnd",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "SIGNAL GND",
+   "alt": "",
+   "type": "jack_rca",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    223.0,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_mic1",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MIC1",
+   "alt": "",
+   "type": "jack_xlr",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    260.20000000000005,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_mic2",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "MIC2",
+   "alt": "",
+   "type": "jack_xlr",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    297.4000000000001,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  },
+  {
+   "name": "rear_ac_in",
+   "ref": [
+    "R2.12"
+   ],
+   "label": "AC IN",
+   "alt": "",
+   "type": "jack_slot",
+   "zone": "rear",
+   "deck": null,
+   "channel": null,
+   "engine": [],
+   "pos_mm": [
+    334.6,
+    145.0,
+    0.0
+   ],
+   "size_mm": [
+    8.0,
+    8.0
+   ],
+   "tag": "M",
+   "motion": {
+    "type": "static",
+    "axis": null,
+    "range": null,
+    "axis_gltf": null,
+    "axis_local_gltf": null
+   },
+   "led": null,
+   "notes": "",
+   "face": "rear",
+   "axis": null,
+   "range": null
+  }
+ ]
+}

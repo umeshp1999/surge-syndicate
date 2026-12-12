@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE Syndicate — Size guide (demo)</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#050505;color:#ebe8e1;font:14px/1.5 Tektur,"Arial Narrow",system-ui,sans-serif}
+  main{max-width:1200px;margin:0 auto;padding:clamp(16px,4vw,48px)}
+  h1{font-size:clamp(22px,4vw,36px);letter-spacing:.06em;margin:0 0 4px;font-weight:600;text-transform:uppercase}
+  .sub{margin:0 0 24px;color:#9a9a9f;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .tag{color:#e3141f}
+</style>
+</head>
+<body>
+<main>
+  <h1>Size guide</h1>
+  <p class="sub">SURGE &times; BAVA tank &middot; <span class="tag">placeholder measurements</span> &middot; demo of <code>createSizeGuide(el)</code></p>
+  <div id="sg"></div>
+</main>
+<script type="module">
+  import { createSizeGuide } from './assets/sizeguide/sizeguide.js';
+  window.sg = createSizeGuide(document.getElementById('sg'), { size: 'M' });
+  window.sg.ready.then((ok) => { document.body.dataset.sgReady = ok ? '1' : '0'; }, () => { document.body.dataset.sgReady = 'err'; });
+</script>
+</body>
+</html>

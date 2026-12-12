@@ -1,0 +1,11 @@
+{
+ "piece": "ring",
+ "objects": 1,
+ "rendered_tris": 17800,
+ "bbox_mm": [
+  32.93,
+  14.77,
+  37.62
+ ],
+ "oxide_vert_fraction": 0.3949
+}

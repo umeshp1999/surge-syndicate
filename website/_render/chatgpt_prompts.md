@@ -1,0 +1,20 @@
+# ChatGPT image prompts — UNLISTED / SURGE × BAVA (11 Dec 2026)
+Upload refs: `_render/v4/v4_6.5.jpg` (front), `_render/v4/v4_0.5.jpg` (eye side), `assets/p-panel.jpg` (flat print panels).
+Run each in the SAME chat so style stays consistent. Ask for PNG, highest resolution.
+
+## A. Flat print artwork (for 3D decals)
+A1 FRONT — "Recreate ONLY the printed artwork from the front of this black sleeveless tee (refs attached) as a crisp, flat, front-on graphic. Pure white ink on a pure #000000 background, no fabric texture, no shadows, no perspective, no garment. Keep the exact composition: thorny chrome-style arcs sweeping from both lower corners, a tall vertical spike column in the centre, four-point sparkle stars, and the blackletter 'surge' wordmark with small 'BAVA' beneath it, centred near the top. Razor-sharp edges, print-ready, landscape 3:2, 4K."
+A2 EYE SIGIL — "Recreate ONLY the eye-sigil artwork printed on this tee (ref attached) as a crisp flat graphic: white ink on pure #000000, front-on, no fabric, no shadows. Keep its real asymmetric layout — it runs down one side of the garment: organic biomechanical thorn shapes, a large spiky eye with a four-point star pupil, two sparkle stars, smoky tendrils at the bottom. Razor-sharp, print-ready, portrait 2:3, 4K."
+
+## B. Ghost-mannequin product shots (cards, zoom)
+B1 FRONT — "E-commerce ghost-mannequin photo of this exact black boxy sleeveless tee (refs attached), front view, invisible mannequin so the garment holds a 3D body shape with the inside back neck visible. Heavy 240 GSM black cotton with soft natural wrinkles, raw-cut armholes. Print exactly as in the reference: silver metallic plastisol thorn arcs, spike column, blackletter 'surge / BAVA'. Studio lighting: soft key from front-left, thin deep-red rim light on the left edge, cool blue rim on the right edge. Pure black seamless background. Centred, full garment in frame, 4:5, photoreal, 4K."
+B2 BACK — same as B1 but "back view; the back is plain except the eye sigil running down one side as in the reference" (correct placement to match the reference).
+
+## C. Detail macros (Details matter)
+C1 — "Extreme macro photo of raised silver metallic plastisol print on heavy black cotton jersey: a thorny spike and four-point star from this design (ref attached). Visible knit texture, ink slightly raised with crisp edges and fine cracks, shallow depth of field, red rim light grazing from the left, blue from the right. Black background falloff. 16:10, photoreal, 4K."
+C2 — "Macro of a raw-cut armhole on a heavy black cotton sleeveless tee: unhemmed cut edge, slight curl, visible knit loops, a silver plastisol spike tip entering the frame. Same lighting. 16:10, photoreal, 4K."
+
+## D. Fit-builder mannequin (all 2:3, same chat, edit from D0 every time)
+D0 BASE — "Full-body studio photo of a faceless chrome mannequin (mirror-polished head and hands, matte black fitted base layer on the body), standing straight facing the camera, feet shoulder-width apart, arms relaxed slightly away from the torso. Entire figure in frame with space above the head and below the feet. Pure black seamless background, soft top key light, thin deep-red rim left, cool blue rim right. Portrait 2:3, photoreal, 4K. Keep this exact pose, framing and lighting for every follow-up."
+Edit pattern (upload D0 each time): "Edit this image. Keep the mannequin, pose, framing, lighting and background exactly the same, pixel for pixel. Only add: <ITEM>. Nothing else changes."
+ITEMS: tops — thorn tank (ref B1), eye tank (ref B2), bone 'Unlisted' crew tee with small black blackletter chest mark, black tee with blood-red eye sigil; bottoms — wide black cargo trousers with side pockets, black nylon parachute pants with toggles, black nylon knee shorts; shoes — black leather combat boots, chunky black trainers; belts — silver chain belt, black studded leather belt; chains — silver wallet chain hanging from the hip, layered silver neck chains with chunky rings, black leather chest harness with silver hardware.

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genre engines | SURGE DJ (demo)</title>
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<style>
+:root{--black:#000;--bone:#ebe8e1;--dim:#8b8f96;--faint:#4a4e55;--red:#e3141f;--blue:#2e55ff;--steel:#9aa3ad;--line:rgba(235,232,225,.16);--line2:rgba(235,232,225,.34);
+ --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;--wide:'Michroma','Tektur',ui-sans-serif,system-ui,sans-serif;--pad:clamp(16px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--bone);font-family:var(--mono);min-height:100%;overflow-x:hidden}
+body{padding:var(--pad);background:radial-gradient(60% 50% at 85% 0%,rgba(46,85,255,.13),transparent 70%),#000}
+.logo b{font-family:var(--wide);font-weight:400;font-size:12px;letter-spacing:.42em;display:block}
+.logo small{font-family:var(--wide);font-size:8px;letter-spacing:.5em;color:#bdbab3;display:block;margin-top:3px}
+h1{font-family:var(--wide);font-weight:400;text-transform:uppercase;font-size:clamp(26px,4.6vw,56px);line-height:1;margin-top:clamp(22px,5vh,52px)}
+h1 em{font-style:normal;color:var(--red)}
+.lede{margin-top:14px;color:var(--dim);font-size:13px;line-height:1.7;max-width:70ch}
+main{max-width:1280px;margin-top:26px}
+.genres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.genres button{background:transparent;color:var(--bone);border:1px solid var(--line2);padding:12px 10px;text-align:left;font:inherit;cursor:pointer;min-height:64px}
+.genres button b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.genres button span{display:block;color:var(--dim);font-size:10.5px;margin-top:4px;line-height:1.4}
+.genres button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.genres button:focus-visible,.tx button:focus-visible,.jump button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:12px}
+.row label{color:var(--dim)}
+input[type=number]{background:#0a0a0c;color:var(--bone);border:1px solid var(--line2);padding:8px;width:88px;font:inherit}
+.btn,.tx button,.jump button{background:#0a0a0c;color:var(--bone);border:1px solid var(--line2);padding:9px 14px;font:inherit;font-size:12px;cursor:pointer;min-height:38px}
+.btn.go{border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.bar{height:3px;background:var(--line);margin-top:14px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red)}
+.info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.info div{background:#050506;padding:10px 12px}
+.info small{display:block;color:var(--dim);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.info b{display:block;font-size:15px;font-weight:500;margin-top:5px;overflow-wrap:anywhere}
+.wavewrap{position:relative;margin-top:16px;border:1px solid var(--line);background:#050506}
+canvas{display:block;width:100%;height:190px;cursor:pointer}
+.clock{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.tx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tx .tog{display:inline-flex;gap:6px;align-items:center;color:var(--dim);font-size:12px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.note{margin-top:18px;color:var(--faint);font-size:11px;line-height:1.7;max-width:90ch}
+.sr{position:absolute;left:-9999px}
+@media(max-width:820px){.genres{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}canvas{height:150px}}
+.wm-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.logo .wm{height:30px;width:auto}.logo .wm-syn{height:12px;width:auto}
+</style></head>
+<body>
+<div class="logo"><span class="wm-wrap"><img src="assets/brand/surge-wordmark.svg" alt="surge" class="wm" width="714" height="263"><img src="assets/brand/syndicate.svg" alt="Syndicate" class="wm-syn" width="200" height="58"></span></div>
+<h1>Genre <em>engines</em></h1>
+<p class="lede">Five techno engines that render whole tracks in your browser (no samples, nothing downloaded). Each has a known BPM, beat grid and key, so the DJ decks can load it like a file. Intro 16 bars, build, main, break, main, outro 16 bars. Press Play to start audio (it is off until you do).</p>
+<main>
+  <div class="genres" id="genres" role="group" aria-label="Genre"></div>
+  <div class="row">
+    <label for="seed">Seed</label><input id="seed" type="number" min="1" max="9999" value="1">
+    <button class="btn" id="reroll" type="button">New seed</button>
+    <button class="btn go" id="render" type="button">Render track</button>
+    <span id="status" role="status" aria-live="polite" style="color:var(--dim)">idle</span>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="info" id="info" hidden>
+    <div><small>Name</small><b id="iName">-</b></div><div><small>BPM</small><b id="iBpm">-</b></div><div><small>Key</small><b id="iKey">-</b></div>
+    <div><small>Length</small><b id="iLen">-</b></div><div><small>Loudness</small><b id="iLufs">-</b></div><div><small>Peak</small><b id="iPeak">-</b></div>
+  </div>
+  <div class="wavewrap"><canvas id="wave" aria-label="Waveform of the rendered track. Click to seek." role="img"></canvas></div>
+  <div class="clock"><span id="cPos">00:00</span><span id="cBar">BAR -</span><span id="cSec">-</span></div>
+  <div class="tx">
+    <button id="play" type="button" disabled>Play</button><button id="stop" type="button" disabled>Stop</button>
+    <label class="tog"><input type="checkbox" id="grid"> grid click (downbeat high, beats low)</label>
+  </div>
+  <div class="jump" id="jump" aria-label="Jump to section"></div>
+  <p class="note">Concept audio engine for the SURGE DJ console (task 57). All sounds are synthesised in code. Loudness is normalised to about -10 LUFS with a clipper and a lookahead limiter, sample peak under -0.5 dBFS.</p>
+</main>
+<script type="module">
+import { GENRES, GENRE_INFO, getTrack } from './assets/dj/genres.js';
+const $ = (id) => document.getElementById(id);
+let genre = 'groove', track = null, actx = null, src = null, startedAt = 0, offset = 0, playing = false, gridTimer = null, nextBeat = 0, raf = 0;
+const COL = { intro: '#7e8791', build: '#ebe8e1', main: '#e3141f', break: '#2e55ff', outro: '#6a727b' };
+
+const gwrap = $('genres');
+for (const g of GENRES) {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.genre = g; b.setAttribute('aria-pressed', g === genre);
+  b.innerHTML = `<b>${GENRE_INFO[g].label}</b><span>${GENRE_INFO[g].bpm} BPM<br>${GENRE_INFO[g].blurb}</span>`;
+  b.onclick = () => { genre = g; [...gwrap.children].forEach((x) => x.setAttribute('aria-pressed', x.dataset.genre === g)); render(); };
+  gwrap.appendChild(b);
+}
+$('reroll').onclick = () => { $('seed').value = 1 + Math.floor(Math.random() * 9999); render(); };
+$('render').onclick = () => render();
+$('seed').onchange = () => render();
+
+const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let token = 0;
+async function render() {
+  stop();
+  const seed = Math.max(1, Math.min(9999, parseInt($('seed').value, 10) || 1));
+  $('status').textContent = 'rendering...'; $('render').disabled = true; $('play').disabled = true; $('stop').disabled = true;
+  const t0 = performance.now(), mine = ++token;
+  let t;
+  try {
+    t = await getTrack(genre, seed, { onProgress: (p) => { if (mine === token) $('prog').style.width = (p * 100).toFixed(0) + '%'; } });
+  } catch (e) { if (mine === token) { $('status').textContent = 'render failed: ' + e.message; $('render').disabled = false; } return; }
+  if (mine !== token) return; // a newer render was requested meanwhile: drop this result
+  track = t;
+  $('prog').style.width = '100%';
+  $('status').textContent = `rendered in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+  $('render').disabled = false; $('play').disabled = false; $('stop').disabled = false;
+  $('info').hidden = false;
+  $('iName').textContent = track.name; $('iBpm').textContent = track.bpm.toFixed(1);
+  $('iKey').textContent = `${track.key.name} (${track.key.camelot})`; $('iLen').textContent = fmt(track.duration);
+  $('iLufs').textContent = track.lufs.toFixed(1) + ' LUFS'; $('iPeak').textContent = track.peakDb.toFixed(2) + ' dBFS';
+  const j = $('jump'); j.innerHTML = '';
+  track.beatgrid.sections.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${s.name} (bar ${s.startBar + 1})`; b.dataset.sec = s.index; b.onclick = () => seek(s.start); j.appendChild(b); });
+  offset = 0; draw(); updateClock(0);
+  window.__track = { name: track.name, bpm: track.bpm, genre: track.genre, duration: track.duration, channels: track.buffer.numberOfChannels, length: track.buffer.length, sampleRate: track.buffer.sampleRate };
+}
+
+// ---- waveform ----
+const cv = $('wave');
+function draw() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const c = cv.getContext('2d'); c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
+  if (!track) return;
+  const wp = track.waveformPeaks, n = wp.max.length, mid = H / 2 + 6, amp = (H / 2 - 18);
+  const secs = track.beatgrid.sections;
+  for (let x = 0; x < W; x++) {
+    const i0 = Math.floor(x / W * n), i1 = Math.max(i0 + 1, Math.floor((x + 1) / W * n));
+    let mx = 0, mn = 0, lo = 0;
+    for (let i = i0; i < i1; i++) { mx = Math.max(mx, wp.max[i]); mn = Math.min(mn, wp.min[i]); lo = Math.max(lo, wp.low[i]); }
+    const t = (x / W) * track.duration, s = secs.find((q) => t >= q.start && t < q.end) || secs[secs.length - 1];
+    c.fillStyle = COL[s.name] + '88'; c.fillRect(x, mid - mx * amp, 1, Math.max(1, (mx - mn) * amp));
+    c.fillStyle = COL[s.name]; c.fillRect(x, mid - lo * amp, 1, Math.max(1, lo * 2 * amp));
+  }
+  c.font = '10px ui-monospace,monospace'; c.textBaseline = 'top';
+  for (const s of secs) { const x = s.start / track.duration * W; c.fillStyle = 'rgba(235,232,225,.45)'; c.fillRect(x, 0, 1, H); c.fillStyle = '#ebe8e1'; c.fillText(s.name.toUpperCase(), x + 4, 3); }
+  const phrase = track.beatgrid.barLength * track.beatgrid.phraseBars; c.fillStyle = 'rgba(235,232,225,.14)';
+  for (let t = phrase; t < track.duration; t += phrase) c.fillRect(t / track.duration * W, 14, 1, H - 14);
+  if (playing || offset) { const x = pos() / track.duration * W; c.fillStyle = '#fff'; c.fillRect(x - 1, 0, 2, H); }
+}
+cv.addEventListener('click', (e) => { if (!track) return; const r = cv.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * track.duration); });
+addEventListener('resize', draw);
+
+// ---- transport ----
+const pos = () => (playing ? Math.min(track.duration, offset + actx.currentTime - startedAt) : offset);
+function updateClock(t) {
+  if (!track) return; const bl = track.beatgrid.barLength, bar = Math.floor(t / bl) + 1, beat = Math.floor((t % bl) / track.beatgrid.beatLength) + 1;
+  const s = track.beatgrid.sections.find((q) => t >= q.start && t < q.end);
+  $('cPos').textContent = fmt(t); $('cBar').textContent = `BAR ${bar}.${beat}`; $('cSec').textContent = s ? s.name.toUpperCase() + ' ' + (bar - s.startBar) + '/' + s.bars : 'END';
+}
+function ensureCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); }
+function play() {
+  if (!track || playing) return; ensureCtx();
+  src = actx.createBufferSource(); src.buffer = track.buffer;
+  const g = actx.createGain(); g.gain.value = 0.7; src.connect(g).connect(actx.destination);
+  src.onended = () => { if (playing && pos() >= track.duration - 0.05) { playing = false; offset = 0; $('play').textContent = 'Play'; } };
+  src.start(0, offset); startedAt = actx.currentTime; playing = true; $('play').textContent = 'Pause';
+  startGrid(); loop();
+}
+function pause() { if (!playing) return; offset = pos(); try { src.onended = null; src.stop(); } catch {} playing = false; $('play').textContent = 'Play'; stopGrid(); }
+function stop() { if (playing) pause(); offset = 0; cancelAnimationFrame(raf); if (track) { draw(); updateClock(0); } }
+function seek(t) { const was = playing; if (was) pause(); offset = Math.max(0, Math.min(track.duration - 0.1, t)); draw(); updateClock(offset); if (was) play(); }
+function loop() { cancelAnimationFrame(raf); const f = () => { if (!playing) return; updateClock(pos()); draw(); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+$('play').onclick = () => (playing ? pause() : play());
+$('stop').onclick = stop;
+
+// ---- grid click: audition the beat grid against the audio ----
+function click(t, hi) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = hi ? 1760 : 1100; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(hi ? 0.35 : 0.2, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.05); }
+function startGrid() {
+  stopGrid(); if (!$('grid').checked) return;
+  const bl = track.beatgrid.beatLength; nextBeat = Math.ceil(offset / bl);
+  gridTimer = setInterval(() => {
+    const ahead = pos() + 0.25;
+    while (nextBeat * bl < ahead && nextBeat * bl < track.duration) { const when = startedAt + (nextBeat * bl - offset); if (when > actx.currentTime) click(when, nextBeat % 4 === 0); nextBeat++; }
+  }, 50);
+}
+function stopGrid() { clearInterval(gridTimer); gridTimer = null; }
+$('grid').onchange = () => { if (playing) startGrid(); };
+addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body && track) { e.preventDefault(); playing ? pause() : play(); } });
+
+window.__demo = { render, play, pause, stop, seek, setGenre: (g) => { genre = g; }, get playing() { return playing; }, get pos() { return track ? pos() : 0; }, get ctx() { return actx; } };
+render();
+</script>
+</body></html>

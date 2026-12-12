@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE Syndicate - Lookbook 01 (photocopy zine)</title>
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta name="description" content="SURGE Syndicate lookbook, photocopied. Mockup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Tektur:wdth,wght@100,400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050506;--bone:#ebe8e1;--red:#e3141f;--steel:#8b8f96;--tek:'Tektur',sans-serif;--mono:'IBM Plex Mono',monospace;--fraktur:'UnifrakturCook','Tektur',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black)}
+body{background:var(--black);color:var(--bone);font:400 12px/1.5 var(--mono);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* grain over everything: static, cheap */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.10;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+
+header{position:fixed;z-index:80;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:16px clamp(14px,3vw,40px);pointer-events:none;color:var(--bone);transition:color .2s}
+header.lt{color:#0a0a0b}
+header.lt .logo img{filter:invert(1)}
+header>*{pointer-events:auto}
+.logo{display:block;text-decoration:none;line-height:1}
+.logo img{display:block;height:clamp(34px,4.6vw,54px);width:auto}
+.wm-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.logo img.wm-syn{height:clamp(11px,1.5vw,17px)}
+.back{font:600 10px/1 var(--tek);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;padding:9px 12px}
+.back:hover{background:var(--bone);color:#000}
+header.lt .back:hover{background:#0a0a0b;color:var(--bone)}
+
+/* ---- zine stack ---- */
+.sp{position:relative;height:170vh}
+.sp:first-of-type{height:150vh}
+.pg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);will-change:clip-path}
+.pg.bone{background:var(--bone);color:#0a0a0b}
+.pg.bone .cap,.pg.red .cap{text-shadow:none}
+.pg.red{background:var(--red);color:#0a0a0b}
+.sp:nth-child(n+2) .pg{clip-path:polygon(0 0,100% 0,100% var(--r,0%),0 var(--l,0%))}
+.sp .pg::before{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:30}
+.sp .pg::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;z-index:29;
+ background:linear-gradient(172deg,rgba(0,0,0,.55) 0,transparent 14%);opacity:var(--curl,0)}
+.im{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h)}
+.im img{width:100%;height:100%;display:block;object-fit:var(--fit,cover);object-position:var(--pos,50% 50%)}
+.im.shadow img{box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.im.rot{transform:rotate(var(--rot,0deg))}
+.cap{text-shadow:0 0 24px rgba(0,0,0,.55);position:absolute;left:var(--cl);top:var(--ct);z-index:5;max-width:var(--cw,40ch)}
+.cap h2{font:800 var(--fs,clamp(40px,8vw,128px))/.86 var(--tek);letter-spacing:-.035em;text-transform:uppercase;font-stretch:75%}
+.cap h2.fr{font-family:var(--fraktur);text-transform:none;letter-spacing:-.01em;line-height:.9;font-weight:700}
+.cap h2 em{font-style:normal;color:var(--red)}
+.pg.red .cap h2 em{color:var(--bone)}
+.cap p{margin-top:14px;font:400 11px/1.55 var(--mono);letter-spacing:.04em;max-width:34ch;opacity:.86}
+.no{position:absolute;z-index:6;font:600 10px/1 var(--tek);letter-spacing:.3em;text-transform:uppercase}
+.no.a{right:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,36px)}
+.no.b{left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,36px)}
+.mark{position:absolute;z-index:6;font:600 10px/1.4 var(--tek);letter-spacing:.24em;text-transform:uppercase}
+.xerox{position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(0,0,0,.05) 37px 38px)}
+
+.fin{position:relative;z-index:2;background:var(--black);padding:clamp(60px,10vw,120px) clamp(14px,3vw,40px) 40px;border-top:1px solid #222}
+.fin h3{font:800 clamp(28px,5vw,72px)/.9 var(--tek);text-transform:uppercase;letter-spacing:-.03em;font-stretch:75%}
+.fin h3 em{font-style:normal;color:var(--red)}
+.fin .row{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;margin-top:36px;align-items:flex-end}
+.fin p{max-width:62ch;color:#9a9c9f;font-size:11px}
+.fin a.go{font:600 11px/1 var(--tek);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;background:var(--red);color:#000;padding:14px 18px}
+
+/* desktop layouts via custom props are set inline; mobile overrides use --m* */
+@media (max-width:760px){
+ .im{left:var(--ml,var(--l));top:var(--mt,var(--t));width:var(--mw,var(--w));height:var(--mh,var(--h))}
+ .cap{left:var(--mcl,var(--cl));top:var(--mct,var(--ct));max-width:var(--mcw,80vw)}
+ .cap h2{font-size:var(--mfs,clamp(40px,15vw,90px))}
+ .cap p{font-size:10px}
+ .sp{height:150vh}
+ .mk3{display:none}
+ .pg.s10 .cap h2 em{color:var(--bone)}
+}
+@media (prefers-reduced-motion:reduce){
+ .sp,.sp:first-of-type{height:auto}
+ .pg{position:relative;height:100svh;clip-path:none!important}
+ .pg::before,.pg::after{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="index.html" aria-label="SURGE Syndicate - back to the site"><span class="wm-wrap"><img src="assets/brand/surge-wordmark.svg" alt="surge" class="wm" width="714" height="263"><img src="assets/brand/syndicate.svg" alt="Syndicate" class="wm-syn" width="200" height="58"></span></a>
+ <a class="back" href="shop.html">&larr; Back to site</a>
+</header>
+
+<main id="zine">
+
+<!-- 01 cover -->
+<section class="sp" data-n="1"><article class="pg">
+ <div class="im" style="--l:56vw;--t:0;--w:40vw;--h:100%;--pos:50% 30%;--mw:100vw;--ml:0;--mt:0;--mh:78%"><img src="assets/lookbook/cover.webp" alt="Photocopy of the SURGE x BAVA tank front print, red ghost plate offset" width="1100" height="1000"></div>
+ <div class="cap" style="--cl:3vw;--ct:60vh;--fs:clamp(54px,11vw,190px);--cw:60vw;--mcl:5vw;--mct:56vh">
+  <h2 class="fr">Worn on<br>the <em>floor.</em></h2>
+  <p>Lookbook 01. Photocopied, then photocopied again. SURGE x BAVA tank, real garment.</p>
+ </div>
+ <div class="no a">Issue 01 / p.01</div>
+ <div class="xerox"></div>
+</article></section>
+
+<!-- 02 pulled -->
+<section class="sp" data-n="2"><article class="pg bone">
+ <div class="im rot" style="--l:6vw;--t:12vh;--w:34vw;--h:78vh;--rot:-2.4deg;--fit:contain;--ml:4vw;--mt:11vh;--mw:84vw;--mh:50vh"><img src="assets/lookbook/pulled.webp" alt="Hand-held photocopy of the tank print, taped" width="1000" height="1000"></div>
+ <div class="cap" style="--cl:46vw;--ct:20vh;--fs:clamp(44px,9vw,150px);--cw:50vw;--mcl:6vw;--mct:64vh">
+  <h2>Pulled<br>by <em>hand.</em></h2>
+  <p>One screen, one squeegee. Thorn print pulled on the bench, checked against the sample.</p>
+ </div>
+ <div class="no a">p.02</div>
+</article></section>
+
+<!-- 03 numbered: flat eye print torn, on black -->
+<section class="sp" data-n="3"><article class="pg">
+ <div class="im" style="--l:34vw;--t:-4vh;--w:32vw;--h:108vh;--fit:contain;--ml:14vw;--mt:11vh;--mw:72vw;--mh:60vh"><img src="assets/lookbook/numbered.webp" alt="Torn photocopy of the eye sigil print with a red disc" width="900" height="1000"></div>
+ <div class="cap" style="--cl:3vw;--ct:68vh;--fs:clamp(34px,5.2vw,84px);--cw:28vw;--mcl:5vw;--mct:77vh">
+  <h2>Numbered<br>out of <em>40.</em></h2>
+ </div>
+ <div class="mark mk3" style="right:4vw;top:26vh;text-align:right;color:var(--red)">No. 07 / 40<br><span style="color:var(--steel)">placeholder run size</span></div>
+ <div class="no a">p.03</div>
+</article></section>
+
+<!-- 04 floor: crown, black paper bleed -->
+<section class="sp" data-n="4"><article class="pg">
+ <div class="im" style="--l:22vw;--t:0;--w:78vw;--h:100%;--fit:contain;--pos:50% 40%;--ml:0;--mw:100vw;--mt:6vh;--mh:62%"><img src="assets/lookbook/floor.webp" alt="Photocopy of the lower thorn print, bone toner on black paper" width="1086" height="840"></div>
+ <div class="cap" style="--cl:4vw;--ct:70vh;--fs:clamp(34px,5.5vw,86px);--cw:40vw;--mct:76vh">
+  <h2 class="fr">Thorns, in <em>toner.</em></h2>
+ </div>
+ <div class="no a">p.04</div>
+</article></section>
+
+<!-- 05 eye -->
+<section class="sp" data-n="5"><article class="pg red">
+ <div class="im rot shadow" style="--l:52vw;--t:12vh;--w:34vw;--h:76vh;--rot:2deg;--fit:contain;--ml:20vw;--mt:40vh;--mw:68vw;--mh:54vh"><img src="assets/lookbook/eye.webp" alt="Taped photocopy of the eye sigil on the tank" width="610" height="856"></div>
+ <div class="cap" style="--cl:4vw;--ct:14vh;--fs:clamp(50px,10vw,170px);--cw:46vw;--mcl:5vw;--mct:13vh;--mfs:clamp(40px,14vw,80px)">
+  <h2>It<br>watches<br><em>back.</em></h2>
+ </div>
+ <div class="no b">p.05</div>
+</article></section>
+
+<!-- 06 macro: full bleed cropped -->
+<section class="sp" data-n="6"><article class="pg bone">
+ <div class="im" style="--l:0;--t:0;--w:62vw;--h:100%;--pos:30% 40%;--mw:100vw;--mh:66%"><img src="assets/lookbook/macro.webp" alt="Macro photocopy of the print on cotton" width="1500" height="938"></div>
+ <div class="cap" style="--cl:66vw;--ct:56vh;--fs:clamp(34px,5.4vw,88px);--cw:32vw;--mcl:5vw;--mct:70vh">
+  <h2>Silver<br>on <em>black</em><br>cotton.</h2>
+ </div>
+ <div class="no a">p.06</div>
+</article></section>
+
+<!-- 07 back crown torn -->
+<section class="sp" data-n="7"><article class="pg">
+ <div class="im rot" style="--l:14vw;--t:4vh;--w:72vw;--h:65vh;--fit:contain;--rot:-1.2deg;--ml:3vw;--mt:14vh;--mw:94vw;--mh:44vh"><img src="assets/lookbook/back_v2.webp" alt="Torn photocopy of the crown print, back view" width="1400" height="875"></div>
+ <div class="cap" style="--cl:8vw;--ct:80vh;--fs:clamp(30px,5.2vw,84px);--cw:84vw;--mct:68vh">
+  <h2>Crown at the <em>spine.</em></h2>
+ </div>
+ <div class="mark" style="right:4vw;top:84vh;color:var(--steel)">Rear panel / thorn crown</div>
+ <div class="no a">p.07</div>
+</article></section>
+
+<!-- 08 hung -->
+<section class="sp" data-n="8"><article class="pg bone">
+ <div class="im" style="--l:0;--t:0;--w:38vw;--h:100%;--pos:50% 30%;--mw:100vw;--mh:60%"><img src="assets/lookbook/hung.webp" alt="Photocopy of the tank hanging in the workshop" width="1000" height="1000"></div>
+ <div class="cap" style="--cl:44vw;--ct:30vh;--fs:clamp(44px,8.4vw,136px);--cw:52vw;--mcl:5vw;--mct:66vh">
+  <h2>Straight<br>off the <em>rail.</em></h2>
+  <p>Workshop frame, no retouch. Sleeveless cut, raw hem.</p>
+ </div>
+ <div class="no a">p.08</div>
+</article></section>
+
+<!-- 09 flat artwork taped -->
+<section class="sp" data-n="9"><article class="pg">
+ <div class="im rot" style="--l:58vw;--t:7vh;--w:30vw;--h:86vh;--fit:contain;--rot:2.6deg;--ml:12vw;--mt:8vh;--mw:76vw;--mh:50vh"><img src="assets/lookbook/flat.webp" alt="Taped photocopy of the flat front artwork" width="1000" height="1000"></div>
+ <div class="cap" style="--cl:4vw;--ct:18vh;--fs:clamp(40px,7.4vw,120px);--cw:50vw;--mct:64vh">
+  <h2>Art<em>work,</em><br>flat.</h2>
+  <p>The sheet before it meets the cotton. Placeholder price and stock on the site.</p>
+ </div>
+ <div class="no b">p.09</div>
+</article></section>
+
+<!-- 10 sleeve -->
+<section class="sp" data-n="10"><article class="pg s10">
+ <div class="im rot shadow" style="--l:56vw;--t:8vh;--w:32vw;--h:84vh;--fit:contain;--rot:2deg;--ml:18vw;--mt:8vh;--mw:64vw;--mh:50vh"><img src="assets/lookbook/sleeve.webp" alt="Taped photocopy of the tank front close up" width="716" height="1083"></div>
+ <div class="cap" style="--cl:5vw;--ct:34vh;--fs:clamp(40px,8vw,130px);--cw:50vw;--mct:66vh">
+  <h2 class="fr">Cut raw.<br>Sewn <em>tight.</em></h2>
+ </div>
+ <div class="no a" style="color:var(--bone)">p.10</div>
+</article></section>
+
+<!-- 11 side -->
+<section class="sp" data-n="11"><article class="pg bone">
+ <div class="im rot shadow" style="--l:10vw;--t:10vh;--w:26vw;--h:76vh;--fit:contain;--rot:-3deg;--ml:20vw;--mt:8vh;--mw:60vw;--mh:50vh"><img src="assets/lookbook/side.webp" alt="Taped photocopy of the eye sigil print" width="992" height="1792"></div>
+ <div class="cap" style="--cl:42vw;--ct:28vh;--fs:clamp(40px,8vw,130px);--cw:54vw;--mcl:6vw;--mct:64vh">
+  <h2>Side-on,<br>eye <em>out.</em></h2>
+  <p>The last page. Invite-only nights; nothing here is for sale yet.</p>
+ </div>
+ <div class="no a">p.11</div>
+</article></section>
+
+</main>
+
+<footer class="fin">
+ <h3>SURGE <em>Syndicate</em><br>Lookbook 01</h3>
+ <div class="row">
+  <p>Mockup. Photocopy treatment is generated from product frames and renders by <code>_render/photocopy.py</code>. Prices, stock and the "40" run size are placeholders. SURGE nights are invite-only.</p>
+  <a class="go" href="shop.html">Back to the site</a>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var hd=document.querySelector('header');
+ function tone(){var s=document.querySelectorAll('.sp'),cur=s[0];for(var i=0;i<s.length;i++){if(s[i].getBoundingClientRect().top<=innerHeight*0.45)cur=s[i]}var pg=cur.firstElementChild;hd.classList.toggle('lt',pg.classList.contains('bone')||pg.classList.contains('red'))}
+ addEventListener('scroll',tone,{passive:true});tone();
+ var secs=[].slice.call(document.querySelectorAll('.sp'));
+ if(reduce)return;
+ var vh=innerHeight,tops=[],tick=false;
+ function measure(){vh=innerHeight;tops=secs.map(function(s){return s.getBoundingClientRect().top+scrollY})}
+ function clamp(x){return x<0?0:x>1?1:x}
+ function ease(t){return t*t*(3-2*t)}
+ function frame(){
+  tick=false;var y=scrollY;
+  secs.forEach(function(s,i){
+   var pg=s.firstElementChild;
+   if(i>0){
+    // incoming page: diagonal tear-wipe from the top edge as the section enters
+    var p=ease(clamp((y-tops[i]+vh)/(vh*0.95)));
+    var l=p*118-9, r=p*126-26;
+    pg.style.setProperty('--l',Math.max(0,l)+'%');
+    pg.style.setProperty('--r',Math.max(0,r)+'%');
+    pg.style.setProperty('--curl',(1-p).toFixed(3));
+   }
+   // outgoing page dims as the next arrives
+   var nx=tops[i+1];
+   var d=nx==null?0:clamp((y-nx+vh)/vh)*0.6;
+   pg.style.setProperty('--dim',d.toFixed(3));
+  });
+ }
+ function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+ addEventListener('scroll',req,{passive:true});
+ addEventListener('resize',function(){measure();req()});
+ addEventListener('load',function(){measure();frame()});
+ measure();frame();
+})();
+</script>
+</body>
+</html>

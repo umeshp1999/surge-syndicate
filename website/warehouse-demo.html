@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE — warehouse.glb test (task 48)</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#ebe8e1;font:12px/1.4 ui-monospace,Consolas,monospace;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;left:10px;bottom:10px;background:rgba(0,0,0,.6);padding:6px 8px;max-width:60vw;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="hud" aria-live="polite">loading assets/3d/warehouse.glb…</div>
+<script type="module">
+// Quick load test for the baked warehouse (task 48). Not the landing page: the head-tracked window lives in window-demo.html.
+// Baked static meshes (bk_* materials) carry their lightmap in the emissive slot (display-referred, AgX already applied),
+// so they are drawn unlit and NOT tone-mapped. LED tubes keep their emissive colour; the tunnel chase is a slow sine
+// (no flashes; frozen when the user prefers reduced motion or ?still=1).
+import * as THREE from './assets/3d/three.module.min.js';
+import { GLTFLoader } from './assets/3d/GLTFLoader.js';
+
+const hud = document.getElementById('hud');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NoToneMapping;   // lightmaps are already display-referred (AgX baked); bloom pass composites in linear
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070c);
+const Q = new URLSearchParams(location.search);
+const BLOOM = Q.get('bloom') !== '0';
+scene.fog = BLOOM ? new THREE.FogExp2(0x141c2c, 0.011) : null;   // exponential haze, tuned against the Cycles hero
+let camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 200);
+const still = new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+// ---------------------------------------------------------------- minimal bloom (no EffectComposer/UnrealBloomPass files are local)
+// scene -> half-float RT -> bright-pass (threshold on luminance) -> 5-level blurred mip chain -> additive composite.
+const HT = THREE.HalfFloatType;
+const rtScene = new THREE.WebGLRenderTarget(4, 4, { type: HT, samples: 4 });
+const rtBright = new THREE.WebGLRenderTarget(4, 4, { type: HT });
+const LV = 5, rtA = [], rtB = [];
+for (let i = 0; i < LV; i++) { rtA.push(new THREE.WebGLRenderTarget(4, 4, { type: HT })); rtB.push(new THREE.WebGLRenderTarget(4, 4, { type: HT })); }
+const quadGeo = new THREE.PlaneGeometry(2, 2), quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+const mk = (fs, u) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: false });
+const matBright = mk(`uniform sampler2D tex; uniform float thr; varying vec2 vUv;
+  void main(){ vec3 c = texture2D(tex, vUv).rgb; float l = max(c.r, max(c.g, c.b)); float k = smoothstep(thr, thr + 0.35, l); gl_FragColor = vec4(min(c, vec3(1.6)) * k, 1.0); }`,
+  { tex: { value: null }, thr: { value: 0.95 } });
+const matBlur = mk(`uniform sampler2D tex; uniform vec2 dir; varying vec2 vUv;
+  void main(){ vec3 s = texture2D(tex, vUv).rgb * 0.2270270270;
+    s += (texture2D(tex, vUv + dir * 1.3846153846).rgb + texture2D(tex, vUv - dir * 1.3846153846).rgb) * 0.3162162162;
+    s += (texture2D(tex, vUv + dir * 3.2307692308).rgb + texture2D(tex, vUv - dir * 3.2307692308).rgb) * 0.0702702703;
+    gl_FragColor = vec4(s, 1.0); }`, { tex: { value: null }, dir: { value: new THREE.Vector2() } });
+const matComp = mk(`uniform sampler2D scn; uniform sampler2D b0; uniform sampler2D b1; uniform sampler2D b2; uniform sampler2D b3; uniform sampler2D b4;
+  uniform float strength; uniform vec2 res; varying vec2 vUv;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  void main(){
+    vec3 c = texture2D(scn, vUv).rgb;
+    vec3 b = texture2D(b0, vUv).rgb * 1.0 + texture2D(b1, vUv).rgb * 0.8 + texture2D(b2, vUv).rgb * 0.6 + texture2D(b3, vUv).rgb * 0.4 + texture2D(b4, vUv).rgb * 0.3;
+    vec3 o = c + b * strength;
+    vec2 q = vUv - 0.5; o *= 1.0 - 0.55 * dot(q, q) * 1.6;                 // vignette
+    o += (h(vUv * res) - 0.5) / 255.0 * 2.0;                               // dither/grain, static
+    gl_FragColor = vec4(max(o, 0.0), 1.0);
+    #include <colorspace_fragment>
+  }`, { scn: { value: null }, b0: { value: null }, b1: { value: null }, b2: { value: null }, b3: { value: null }, b4: { value: null },
+        strength: { value: 0.2 }, res: { value: new THREE.Vector2(1, 1) } });
+const quad = new THREE.Mesh(quadGeo, matBright); quad.frustumCulled = false;
+const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(quad, quadCam); };
+function sizePost() {
+  const pr = renderer.getPixelRatio(), W = Math.max(2, Math.floor(innerWidth * pr)), H = Math.max(2, Math.floor(innerHeight * pr));
+  rtScene.setSize(W, H); rtBright.setSize(W >> 1, H >> 1); matComp.uniforms.res.value.set(W, H);
+  for (let i = 0; i < LV; i++) { const w = Math.max(2, W >> (i + 1)), hh = Math.max(2, H >> (i + 1)); rtA[i].setSize(w, hh); rtB[i].setSize(w, hh); }
+}
+sizePost();
+function renderFrame() {
+  if (!BLOOM) { renderer.setRenderTarget(null); renderer.render(scene, camera); return; }
+  renderer.setRenderTarget(rtScene); renderer.render(scene, camera);
+  matBright.uniforms.tex.value = rtScene.texture; pass(matBright, rtBright);
+  let src = rtBright.texture;
+  for (let i = 0; i < LV; i++) {                        // each level: blur the (down-scaled) previous result, H then V
+    matBlur.uniforms.tex.value = src; matBlur.uniforms.dir.value.set(1 / rtA[i].width, 0); pass(matBlur, rtA[i]);
+    matBlur.uniforms.tex.value = rtA[i].texture; matBlur.uniforms.dir.value.set(0, 1 / rtA[i].height); pass(matBlur, rtB[i]);
+    src = rtB[i].texture; matComp.uniforms['b' + i].value = rtB[i].texture;
+  }
+  matComp.uniforms.scn.value = rtScene.texture; pass(matComp, null);
+}
+
+const stats = { meshes: 0, tris: 0, groups: {}, names: [], baked: [], bytes: 0 };
+window.WAREHOUSE = { ready: false, stats };
+const t0 = performance.now();
+const res = await fetch('./assets/3d/warehouse.glb');
+const buf = await res.arrayBuffer();
+stats.bytes = buf.byteLength;
+new GLTFLoader().parse(buf, './assets/3d/', (gltf) => {
+  const ribs = [];
+  gltf.scene.traverse((o) => {
+    if (o.isCamera && o.name.startsWith('hero_cam')) camera = o;
+    if (!o.isMesh) return;
+    stats.meshes++; stats.names.push(o.name);
+    const g = o.geometry; stats.tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    const grp = o.userData.led_group || (o.name.startsWith('static_') ? 'static' : o.name.split('_')[0]);
+    stats.groups[grp] = (stats.groups[grp] || 0) + 1;
+    const m = o.material;
+    if (o.name.startsWith('crowd_') && m && m.isMeshStandardMaterial) {      // dark silhouette + fresnel rim (Cycles uses real rim lights)
+      o.material = m.clone(); o.material.roughness = 0.7; o.material.metalness = 0; o.material.color.setScalar(0.012); o.material.emissive.setScalar(0); o.material.emissiveMap = null;
+      o.material.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>',
+        `float rimF = pow(1.0 - saturate(dot(normalize(normal), normalize(vViewPosition))), 2.4);
+         outgoingLight += vec3(0.20, 0.34, 0.70) * rimF * 0.55;
+         #include <opaque_fragment>`); };
+      stats.crowd = (stats.crowd || 0) + 1;
+    }
+    if (m && m.name && m.name.startsWith('bk_') && m.emissiveMap) {
+      o.material = new THREE.MeshBasicMaterial({ map: m.emissiveMap, toneMapped: false });
+      stats.baked.push(o.name);
+    }
+    if (o.userData.led_group === 'tunnel_rib' || o.userData.led_group === 'tunnel_lane') {
+      o.material = o.material.clone(); ribs.push({ o, rib: o.userData.rib, base: o.material.emissiveIntensity });
+    }
+  });
+  stats.tris = Math.round(stats.tris);
+  scene.add(gltf.scene);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  stats.camera = camera.name; stats.load_ms = Math.round(performance.now() - t0);
+  hud.textContent = `${BLOOM ? 'bloom+fog' : 'plain'} � warehouse.glb ${(stats.bytes / 1048576).toFixed(2)} MB · ${stats.meshes} meshes · ${stats.tris} tris · ` +
+    `baked ${stats.baked.length} · groups ${JSON.stringify(stats.groups)} · camera ${stats.camera}`;
+  renderer.setAnimationLoop((t) => {
+    if (!still) for (const r of ribs) {                     // chase toward the logo, ~0.5 Hz, 35% swing: no flash
+      r.o.material.emissiveIntensity = r.base * (0.8 + 0.35 * Math.sin(t / 1000 * Math.PI - r.rib * 0.55));
+    }
+    renderFrame();
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.WAREHOUSE.ready = true; }));
+}, (err) => { hud.textContent = 'GLB load failed: ' + err; console.error(err); });
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight); sizePost(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+});
+</script>
+</body>
+</html>

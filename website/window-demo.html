@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE — window viewer test room</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;background:#050506;color:#ebe8e1;font-family:system-ui,Segoe UI,Arial,sans-serif}
+  body{height:320vh}
+  canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:pan-y}
+  .copy{position:fixed;left:clamp(16px,4vw,56px);top:clamp(16px,9vh,96px);max-width:min(520px,82vw);pointer-events:none;z-index:5}
+  .copy h1{margin:0;font-size:clamp(44px,8.5vw,124px);line-height:.86;letter-spacing:-.02em;font-weight:900;text-transform:uppercase;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .copy p{margin:14px 0 0;font-size:14px;line-height:1.5;opacity:.78;max-width:34ch}
+  .tag{display:inline-block;margin-top:12px;font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(235,232,225,.3);padding:6px 8px;opacity:.75}
+  .hud{position:fixed;left:16px;bottom:16px;z-index:6;font:11px/1.5 ui-monospace,Consolas,monospace;opacity:.6;pointer-events:none;white-space:pre}
+  @media (max-width:600px){.hud{bottom:auto;top:10px;left:auto;right:10px;text-align:right}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Test room seen through the screen as a window"></canvas>
+<div class="copy">
+  <h1>Through<br>the glass</h1>
+  <p>Move your mouse, tilt your phone, or enable head tracking. The screen edge is the window frame: the far wall follows you, the frame stays put. Scroll to walk in.</p>
+  <span class="tag">Test room · not the final warehouse</span>
+</div>
+<div class="hud" id="hud"></div>
+<script type="module">
+import * as THREE from './assets/3d/three.module.min.js';
+import { createWindow } from './assets/window/window.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050506);
+const win = createWindow(renderer, scene, { scrollDolly: true, dollyDepth: 1.6 });
+const params = new URLSearchParams(location.search);
+
+// ---- test room: a deep corridor whose mouth is exactly the window rectangle (window space, metres) ----
+const DEPTH = 4.0, room = new THREE.Group(); scene.add(room);
+const markers = {};       // name -> world position (for the projection test)
+function grain(seed, base, spread) {  // procedural grime so surfaces aren't flat CG
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const v = base + (r() - .5) * spread; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(x, y, 1, 1); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function build() {
+  room.clear(); for (const k in markers) delete markers[k];
+  const { W, H } = win.state().window;
+  const wall = (w, h, pos, rot, shade, rep) => {
+    const t = grain(7 + shade, shade, 26); t.repeat.set(rep[0], rep[1]);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: .92, metalness: .05 }));
+    m.position.set(...pos); m.rotation.set(...rot); room.add(m);
+  };
+  wall(DEPTH, H, [-W / 2, 0, -DEPTH / 2], [0, Math.PI / 2, 0], 70, [8, 2]);   // left
+  wall(DEPTH, H, [W / 2, 0, -DEPTH / 2], [0, -Math.PI / 2, 0], 70, [8, 2]);   // right
+  wall(W, DEPTH, [0, -H / 2, -DEPTH / 2], [-Math.PI / 2, 0, 0], 92, [2, 8]);  // floor
+  wall(W, DEPTH, [0, H / 2, -DEPTH / 2], [Math.PI / 2, 0, 0], 46, [2, 8]);    // ceiling
+  wall(W, H, [0, 0, -DEPTH], [0, 0, 0], 58, [2, 2]);                          // back wall
+  // depth rings every 25 cm: the read of a deep box with one vanishing point
+  const pts = [];
+  for (let z = 0; z >= -DEPTH - 1e-6; z -= 0.25) {
+    const c = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]];
+    for (let i = 0; i < 4; i++) pts.push(new THREE.Vector3(c[i][0], c[i][1], z), new THREE.Vector3(c[(i + 1) % 4][0], c[(i + 1) % 4][1], z));
+  }
+  for (const [x, y] of [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]]) pts.push(new THREE.Vector3(x, y, 0), new THREE.Vector3(x, y, -DEPTH));
+  room.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x8c96a3, transparent: true, opacity: .35 })));
+  // door on the back wall
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(W * .22, H * .62), new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: .6, metalness: .6 }));
+  door.position.set(W * .18, -H / 2 + H * .31, -DEPTH + .002); room.add(door);
+  // depth markers: unlit pure colours so the test can find them in the pixels
+  const M = [['m010', .10, 0xff2a2a, -.30], ['m040', .40, 0xffd400, -.10], ['m100', 1.0, 0x00e05a, .10], ['m200', 2.0, 0x1e90ff, .30], ['m360', 3.6, 0xff00e0, 0]];
+  for (const [name, d, col, fx] of M) {
+    const r = Math.min(W, H) * .028 * (1 + d * .35);
+    const s = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial({ color: col }));
+    s.position.set(W * fx, -H * .12, -d); room.add(s); markers[name] = { pos: s.position.clone(), depth: d, color: col };
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(r * .18, r * .18, H / 2 - H * .12 - r), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: .4, metalness: .8 }));
+    post.position.set(W * fx, (-H / 2 + (-H * .12 - r)) / 2, -d); room.add(post);
+  }
+  // a frame flush with the glass (z = 0): must not move at all
+  const fr = new THREE.Mesh(new THREE.RingGeometry(Math.min(W, H) * .02, Math.min(W, H) * .028, 32), new THREE.MeshBasicMaterial({ color: 0xebe8e1 }));
+  fr.position.set(W * .38, H * .36, -0.0005); room.add(fr); markers.glass = { pos: fr.position.clone(), depth: 0.0005, color: 0xebe8e1 };
+  // hanging lamp halfway down + light
+  const lampZ = -1.4;
+  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(W * .02, W * .06, H * .06, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0x2a2d31, side: THREE.DoubleSide, metalness: .7, roughness: .4 }));
+  lamp.position.set(0, H / 2 - H * .2, lampZ); room.add(lamp);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(.002, .002, H * .17), new THREE.MeshBasicMaterial({ color: 0x111111 }));
+  cord.position.set(0, H / 2 - H * .085, lampZ); room.add(cord);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(W * .012, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1d6 }));
+  bulb.position.set(0, H / 2 - H * .235, lampZ); room.add(bulb);
+  const pl = new THREE.PointLight(0xffe2b8, 2.2, 0, 1.2); pl.position.copy(bulb.position); room.add(pl);
+  const key = new THREE.DirectionalLight(0x5b8cff, .55); key.position.set(-1, .6, .8); room.add(key);   // blue key
+  const kick = new THREE.PointLight(0xe3141f, .5, 0, 1.6); kick.position.set(W * .4, -H * .4, -DEPTH + .3); room.add(kick); // red kick, low
+  room.add(new THREE.AmbientLight(0xffffff, .12));
+}
+
+let lastW = 0, lastH = 0;
+function frame(t) {
+  const w = innerWidth, h = innerHeight;
+  if (w !== lastW || h !== lastH) { renderer.setSize(w, h, false); lastW = w; lastH = h; win.update(t); build(); }
+  win.render(t);
+  const s = win.state();
+  hud.textContent = `mode ${s.mode}  cam ${s.camera}  gyro ${s.gyro}\neye x ${(s.eye.x * 100).toFixed(1)} y ${(s.eye.y * 100).toFixed(1)} z ${(s.eye.z * 100).toFixed(1)} cm  dolly ${s.dolly.toFixed(2)}${s.reducedMotion ? '  reduced-motion' : ''}`;
+  requestAnimationFrame(frame);
+}
+const hud = document.getElementById('hud');
+if (!params.has('nocontrols')) win.attachControls(document.body);
+requestAnimationFrame(frame);
+
+// test hooks (read-only helpers; nothing here changes behaviour)
+window.__W = win;
+window.__proj = name => {
+  const m = markers[name]; if (!m) return null;
+  win.camera.updateMatrixWorld(true);
+  const v = m.pos.clone().project(win.camera);
+  return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, depth: m.depth, color: m.color };
+};
+window.__markers = () => Object.keys(markers);
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provenance · SURGE Syndicate</title>
+<meta name="description" content="Provenance record for a numbered SURGE × BAVA piece. Drop 01, 40 pieces, invite-only. Mockup data.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Michroma&family=Tektur:wdth,wght@100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --bone:#ebe8e1; --dim:#8b8f96; --faint:#4a4e55; --red:#e3141f; --steel:#aeb4c0;
+  --line:rgba(235,232,225,.16); --line2:rgba(235,232,225,.34);
+  --pixel:'Tektur','Michroma',sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --wide:'Michroma',sans-serif;
+  --pad:clamp(16px,3vw,44px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{min-height:100vh;color:var(--bone);font:400 13px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(900px 520px at 78% -8%,rgba(46,85,255,.16),transparent 70%),radial-gradient(700px 420px at 0% 100%,rgba(227,20,31,.10),transparent 70%),#000}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000 0,transparent 70%)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{position:relative;max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none}
+.wm-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.logo img{height:30px;width:auto}
+.logo img.wm-syn{height:13px}
+header .back{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+header .back:hover{color:var(--bone)}
+.mock{border:1px solid var(--red);color:var(--red);padding:7px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+h1{font:500 clamp(22px,3.2vw,34px)/1.1 var(--pixel);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 22px}
+.lookup{display:flex;gap:0;max-width:440px;margin-bottom:36px}
+.lookup label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lookup input{flex:1;min-width:0;height:46px;background:#000;border:1px solid var(--line2);border-right:0;color:var(--bone);font:inherit;font-size:15px;padding:0 14px;outline:none;letter-spacing:.06em}
+.lookup input:focus{border-color:var(--bone)}
+.lookup input::placeholder{color:var(--faint)}
+.lookup button{height:46px;padding:0 20px;background:transparent;border:1px solid var(--line2);color:var(--bone);font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.lookup button:hover,.lookup button:focus-visible{background:var(--bone);color:#000;border-color:var(--bone);outline:none}
+
+.record{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:70px}
+.serial{display:flex;align-items:baseline;gap:14px;line-height:.82;margin-bottom:8px}
+.serial b{font:500 clamp(120px,19vw,260px)/.82 var(--pixel);letter-spacing:-.02em;color:var(--bone);
+  background:linear-gradient(180deg,#fff 0%,#c9ccd4 55%,#6f7480 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serial span{font:500 clamp(22px,3vw,40px)/1 var(--pixel);color:var(--red)}
+.piece-name{font:400 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+dl.facts{border-top:1px solid var(--line2)}
+dl.facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.facts dt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+dl.facts dd{font-size:15px;color:var(--bone)}
+dl.facts dd small{display:block;font-size:11px;color:var(--dim);margin-top:2px;letter-spacing:.04em}
+
+.side{position:relative}
+.photo{position:relative;border:1px solid var(--line2);background:#050506;aspect-ratio:4/5;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.photo .slot{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:4px 7px;border:1px solid var(--line2)}
+.stamp{position:absolute;right:-14px;top:-18px;width:132px;height:132px;border-radius:50%;border:3px solid var(--red);color:var(--red);
+  display:grid;place-items:center;text-align:center;transform:rotate(-14deg);background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 5px #000,inset 0 0 0 6px var(--red);
+  font:600 10px/1.25 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:18px;z-index:2;mix-blend-mode:normal}
+.stamp i{display:block;font:normal 600 22px/1 var(--pixel);letter-spacing:.02em;margin:3px 0}
+.tag-row{display:flex;align-items:center;gap:18px;margin-top:22px}
+.tag-row p{font-size:11px;color:var(--dim);line-height:1.6;max-width:210px}
+.tag{position:relative;width:min(100%,260px);flex:none;aspect-ratio:2/1;padding:7px;background:linear-gradient(135deg,#e6e8ee,#8f96a4 45%,#d9dce4 60%,#7b8190);border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.tag .weave{position:relative;height:100%;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.35) 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
+.tag .weave::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(190,196,210,.55);pointer-events:none}
+.tag img{height:34%;width:auto}
+.tag .no{font:600 12px/1 var(--mono);color:var(--red);letter-spacing:.06em}
+
+.notfound{grid-column:1/-1;border:1px solid var(--line2);padding:clamp(24px,5vw,56px);max-width:760px;background:rgba(10,10,12,.78)}
+.notfound .big{font:500 clamp(48px,9vw,96px)/1 var(--pixel);color:var(--red);word-break:break-all}
+.notfound h2{font:500 20px/1.2 var(--pixel);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 10px}
+.notfound p{color:var(--dim);max-width:52ch}
+.idle{grid-column:1/-1;max-width:60ch;color:var(--dim);padding-bottom:70px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+[hidden]{display:none!important}
+@media (max-width:860px){
+  .record{grid-template-columns:minmax(0,1fr)}
+  .stamp{right:6px;top:-26px;width:108px;height:108px;font-size:8px;padding:14px}
+  .stamp i{font-size:17px}
+  dl.facts div{grid-template-columns:104px 1fr;gap:12px}
+  dl.facts dd{font-size:14px}
+  .lookup{max-width:none}
+  .tag-row{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){
+  .record>*{animation:in .5s ease both}.record>.side{animation-delay:.08s}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html" aria-label="SURGE Syndicate, home"><span class="wm-wrap"><img src="assets/brand/surge-wordmark.svg" alt="surge" class="wm" width="714" height="263"><img src="assets/brand/syndicate.svg" alt="Syndicate" class="wm-syn" width="200" height="58"></span></a>
+    <a class="back" href="shop.html#collections">Back to Drop 01</a>
+  </header>
+
+  <main>
+    <p class="mock" id="mockBanner">Mockup. Names, dates and nights below are placeholders, not a real production record.</p>
+    <p class="eyebrow">Drop 01 · SURGE × BAVA tank · 40 pieces · invite-only</p>
+    <h1>Provenance record</h1>
+    <form class="lookup" id="lookup" autocomplete="off" novalidate>
+      <label for="serialInput">Serial number, 1 to 40</label>
+      <input id="serialInput" name="serial" inputmode="numeric" placeholder="Serial, e.g. 14 / 40" aria-describedby="serialHelp">
+      <button type="submit">Open record</button>
+    </form>
+    <p id="serialHelp" class="eyebrow" style="margin:-24px 0 32px">The number is hand-written on the neck tag, or scan the code on it.</p>
+
+    <section class="record" id="record" aria-live="polite">
+      <div class="idle" id="idle">Enter the number from the neck tag to open that piece's record: where it was printed, who pulled it, and the night it was first worn.</div>
+
+      <div class="notfound" id="notfound" hidden>
+        <div class="big" id="nfBig">?</div>
+        <h2>No such piece on record</h2>
+        <p id="nfMsg"></p>
+      </div>
+
+      <div id="facts" hidden>
+        <div class="serial"><b id="sNum">00</b><span id="sOf">/ 40</span></div>
+        <p class="piece-name">SURGE × BAVA tank · Drop 01 · hand-pulled, Mumbai</p>
+        <dl class="facts">
+          <div><dt>Printed</dt><dd id="fPrint"></dd></div>
+          <div><dt>Screen</dt><dd id="fScreen"></dd></div>
+          <div><dt>Pulled by</dt><dd id="fPuller"></dd></div>
+          <div><dt>First worn</dt><dd id="fNight"></dd></div>
+          <div><dt>Status</dt><dd>Verified on the floor<small>Checked in hand, number matched to the tag.</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="side" id="side" hidden>
+        <div class="stamp" role="img" aria-label="Verified on the floor"><span>Verified<i>ON THE</i>floor</span></div>
+        <figure class="photo">
+          <img id="pPhoto" alt="" width="464" height="580" decoding="async">
+          <span class="slot">Photo slot · v4 frame</span>
+          <figcaption id="pCap"></figcaption>
+        </figure>
+        <div class="tag-row">
+          <div class="tag" aria-hidden="true"><div class="weave"><img src="assets/brand/surge-lockup.svg" alt=""><span class="no" id="tagNo">No. 00 / 40</span></div></div>
+          <p>Woven neck tag, sewn inside the back neck. The number is written by hand at the table.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>SURGE Syndicate · Mumbai</span><span>Invite-only · no passes, no tickets</span><span id="dataNote"></span></footer>
+</div>
+
+<script type="module">
+import { parseSerial, findPiece, EDITION } from './assets/provenance/provenance-core.js';
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+let data;
+const show = (which) => { for (const id of ['idle', 'notfound']) $(id).hidden = id !== which; $('facts').hidden = $('side').hidden = which !== 'piece'; };
+
+function render(raw) {
+  const text = (raw ?? '').trim();
+  if (!text) { show('idle'); return; }
+  const serial = parseSerial(text);
+  const p = findPiece(data, serial);
+  if (!p) {
+    $('nfBig').textContent = text.length > 10 ? '?' : text;
+    $('nfMsg').textContent = `"${text}" is not one of ours. Drop 01 is numbered 1 to ${EDITION}. Check the number on the neck tag and try again.`;
+    show('notfound'); document.title = 'No such piece · SURGE Syndicate'; return;
+  }
+  $('sNum').textContent = pad(p.serial); $('sOf').textContent = '/ ' + EDITION;
+  $('fPrint').textContent = fmt(p.printDate);
+  $('fScreen').textContent = p.screen;
+  $('fPuller').textContent = p.puller;
+  const n = p.night; $('fNight').innerHTML = ''; $('fNight').append(`${n.name}, ${fmt(n.date)}`);
+  const sm = document.createElement('small'); sm.textContent = n.place; $('fNight').append(sm);
+  $('pPhoto').src = 'assets/provenance/' + p.photo; $('pPhoto').alt = `Piece ${p.serial} of ${EDITION}: ${p.photoCaption}`;
+  $('pCap').textContent = p.photoCaption;
+  $('tagNo').textContent = `No. ${pad(p.serial)} / ${EDITION}`;
+  show('piece'); document.title = `No. ${pad(p.serial)} / ${EDITION} · Provenance · SURGE Syndicate`;
+}
+
+function go(raw, push) {
+  const url = new URL(location.href);
+  if ((raw ?? '').trim()) url.searchParams.set('serial', raw.trim()); else url.searchParams.delete('serial');
+  if (push) history.replaceState(null, '', url);
+  render(raw);
+}
+
+$('lookup').addEventListener('submit', (e) => { e.preventDefault(); go($('serialInput').value, true); });
+const res = await fetch('assets/provenance/provenance.json'); data = await res.json();
+$('dataNote').textContent = data.mockup ? 'Mockup data' : '';
+const q = new URL(location.href).searchParams.get('serial');
+if (q !== null) $('serialInput').value = q;
+render(q);
+document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>

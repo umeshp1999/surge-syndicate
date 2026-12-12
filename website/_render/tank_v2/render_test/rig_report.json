@@ -1,0 +1,37 @@
+{
+ "source": "C:\\Users\\User\\Desktop\\surge\\website\\_render\\tank_v2\\tank_render.blend",
+ "frames": 24,
+ "samples": 128,
+ "hero_samples": 96,
+ "card": [
+  900,
+  1125
+ ],
+ "timings_s": {
+  "hero": 9.45
+ },
+ "bbox_m": {
+  "min": [
+   -0.24185308814048767,
+   -0.18482981622219086,
+   -0.10985930263996124
+  ],
+  "max": [
+   0.23712818324565887,
+   0.17275936901569366,
+   0.6118171811103821
+  ],
+  "size": [
+   0.47898125648498535,
+   0.3575891852378845,
+   0.7216764688491821
+  ]
+ },
+ "device": "OPTIX",
+ "hero_camera_dist_m": 3.2387,
+ "files": {
+  "hero": 1541992,
+  "glb": null,
+  "frames": 0
+ }
+}

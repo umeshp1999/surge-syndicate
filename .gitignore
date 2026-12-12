@@ -1,0 +1,33 @@
+# Whitelist: only the website, its build scripts, the brief and research go to GitHub.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/_research/
+!/website/
+
+# Render outputs: keep the Python build scripts, drop frames, .blend files and caches
+/website/_render/**
+!/website/_render/**/
+!/website/_render/**/*.py
+!/website/_render/**/*.md
+!/website/_render/**/*.json
+/website/_render/**/out/
+/website/_render/**/frames/
+
+# Never commit
+*.blend
+*.blend1
+*.mp4
+*.mov
+*.psd
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+.env*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+desktop.ini

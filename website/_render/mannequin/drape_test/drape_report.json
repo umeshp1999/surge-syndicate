@@ -1,0 +1,75 @@
+{
+ "collider": "mannequin_collision.blend (9000 faces)",
+ "offset": [
+  0.0,
+  -0.11800000071525574,
+  -1.0019999742507935
+ ],
+ "frames": 100,
+ "sew_edges": 72,
+ "cloth_verts": 6864,
+ "start_gap_m": 0.0038300608284771442,
+ "z_log": [
+  [
+   10,
+   -0.017,
+   0.648
+  ],
+  [
+   20,
+   -0.009,
+   0.614
+  ],
+  [
+   30,
+   -0.077,
+   0.599
+  ],
+  [
+   40,
+   -0.067,
+   0.606
+  ],
+  [
+   50,
+   -0.068,
+   0.597
+  ],
+  [
+   60,
+   -0.084,
+   0.592
+  ],
+  [
+   70,
+   -0.087,
+   0.59
+  ],
+  [
+   80,
+   -0.09,
+   0.589
+  ],
+  [
+   90,
+   -0.089,
+   0.589
+  ],
+  [
+   100,
+   -0.09,
+   0.588
+  ]
+ ],
+ "tank_z": [
+  -0.0900232344865799,
+  0.5883699655532837
+ ],
+ "verts_inside_collider": 0,
+ "inside_pct": 0.0,
+ "max_penetration_m": 0.0,
+ "shoulder_band_verts": 499,
+ "shoulder_gap_median_m": 0.011549844406545162,
+ "shoulder_gap_p10_m": 0.01098233088850975,
+ "settings": "sew_tank_v3: quality 12, mass .45, tension/compression 30, shear 15, bending 10, sewing 15, gravity .05->1.0 (f45-80), distance_min .004, self .003, collision_quality 4, collider thickness .008, friction 8"
+}

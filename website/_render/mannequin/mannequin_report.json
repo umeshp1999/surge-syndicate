@@ -1,0 +1,34 @@
+{
+  "task": 29,
+  "licence": {
+    "addon_code": "GPL-3.0-or-later (MPFB, extensions.blender.org)",
+    "assets": "CC0 (MakeHuman system assets, only the base mesh/targets/rig weights used)"
+  },
+  "arm_angle_deg_left": 35.00000325069345,
+  "arm_angle_deg_right": 35.00000325069345,
+  "toe_dir_heuristic": 1,
+  "boundary_edges_before_fill": 0,
+  "boundary_edges_after_fill": 0,
+  "face_roughness_mm_before": 3.651175888645689,
+  "neck_cut_z": 1.6227596665416768,
+  "neck_boundary_loops": 1,
+  "face_roughness_mm_after": 0.7073938008875668,
+  "face_roughness_reduction": 0.8062558960560082,
+  "head_relief_mm_basemesh": 0.0,
+  "display_tris": 92000,
+  "height_m": 1.8600000143051147,
+  "dimensions_m": [
+    1.2795463800430298,
+    0.47976887226104736,
+    1.8600000143051147
+  ],
+  "head_relief_mm": 3.079253482617803,
+  "smudge_roughness_range": [
+    0.045399929460741985,
+    0.14753482746899493
+  ],
+  "uv_layers": 1,
+  "collision_tris": 9000,
+  "mannequin.glb_bytes": 2098256,
+  "mannequin_collision.glb_bytes": 162944
+}

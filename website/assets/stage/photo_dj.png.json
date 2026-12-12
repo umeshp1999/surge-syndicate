@@ -1,0 +1,16 @@
+{
+ "scale": 0.88,
+ "lift": 1.15,
+ "chin": [
+  827.5,
+  435.0
+ ],
+ "head_px": 2759,
+ "print_px": 173,
+ "old_head_px": 3561,
+ "wordmark_src": [
+  827,
+  2578
+ ],
+ "grain_sigma": 0.03857246786355972
+}

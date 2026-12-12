@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE DJ console stage (demo)</title>
+<link rel="icon" href="assets/brand/favicon.svg">
+<style>
+  html,body{margin:0;height:100%;background:#07070a;overflow:hidden;color:#ebe8e1;font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  nav{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;padding:0 8px;flex-wrap:wrap}
+  button{min-height:40px;padding:0 12px;border:1px solid #ebe8e133;background:#0b0b0fd9;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+  button[aria-pressed=true]{border-color:#e3141f;background:#e3141f;color:#07070a}
+  button:focus-visible{outline:2px solid #ebe8e1;outline-offset:2px}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/3d/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="SURGE DJ console seen from above"></canvas>
+<nav>
+  <button data-view="all" aria-pressed="true">ALL</button>
+  <button data-view="deck1" aria-pressed="false">DECK 1</button>
+  <button data-view="mixer" aria-pressed="false">MIXER</button>
+  <button data-view="deck2" aria-pressed="false">DECK 2</button>
+  <button data-view="screen" aria-pressed="false">SCREEN</button>
+  <button id="tilt" aria-pressed="false">TILT</button>
+</nav>
+<script type="module">
+import {createDJStage} from './assets/dj/stage3d.js';
+
+const stage = await createDJStage(document.getElementById('c'));
+// a steady "playing" state so the LED spill is visible (no blinking)
+const d1Pads = [1, 1, 0, 0, 1, 0, 0, 0], d2Pads = [0, 0, 1, 0, 0, 0, 0, 1];
+for (const [deck, pads] of [['d1', d1Pads], ['d2', d2Pads]]) pads.forEach((on, i) => {
+  stage.console.getObjectByName(`${deck}_pad_${i + 1}`)?.traverse(o => {
+    if (o.isMesh && o.material.name.startsWith('pad_')) o.material.emissiveIntensity = on ? 1.6 : 0.1;
+  });
+});
+stage.setGlow({d1Pads, d2Pads, screen: 1});
+
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => {
+  stage.setView(b.dataset.view);
+  for (const o of document.querySelectorAll('[data-view]')) o.setAttribute('aria-pressed', String(o === b));
+});
+const tilt = document.getElementById('tilt');
+tilt.addEventListener('click', () => {
+  stage.setTilt(!stage.tilt);
+  tilt.setAttribute('aria-pressed', String(stage.tilt));
+});
+
+const loop = now => { stage.render(now); requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+window.STAGE = stage;
+</script>
+</body>
+</html>

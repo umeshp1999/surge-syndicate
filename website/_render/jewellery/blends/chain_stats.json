@@ -1,0 +1,19 @@
+{
+ "piece": "chain",
+ "objects": 47,
+ "rendered_tris": 23528,
+ "bbox_mm": [
+  175.6,
+  24.24,
+  189.43
+ ],
+ "links": 44,
+ "pitch_mm": 11.2,
+ "necklace_len_mm": 516.7,
+ "gap_mm": 23.9,
+ "thorn_links": [
+  8,
+  22,
+  36
+ ]
+}

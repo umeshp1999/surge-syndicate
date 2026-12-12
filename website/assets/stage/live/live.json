@@ -1,0 +1,62 @@
+{
+ "size": [
+  1600,
+  900
+ ],
+ "base": "live/L0_rest.webp",
+ "base_depth_m": 30.0,
+ "plate_dilate_px": 3,
+ "layers": [
+  {
+   "layer": "L1_truss",
+   "file": "live/L1_truss.webp",
+   "plate": "live/P_L1_truss.webp",
+   "depth_m": 12.0
+  },
+  {
+   "layer": "L2_backrow",
+   "file": "live/L2_backrow.webp",
+   "plate": "live/P_L2_backrow.webp",
+   "depth_m": 9.0
+  },
+  {
+   "layer": "L3_dj",
+   "file": "live/L3_dj.webp",
+   "plate": "live/P_L3_dj.webp",
+   "depth_m": 7.5
+  },
+  {
+   "layer": "L4_front",
+   "file": "live/L4_front.webp",
+   "plate": "live/P_L4_front.webp",
+   "depth_m": 6.2
+  },
+  {
+   "layer": "L5a_aud_far",
+   "file": "live/L5a_aud_far.webp",
+   "plate": "live/P_L5a_aud_far.webp",
+   "depth_m": 4.2
+  },
+  {
+   "layer": "L5b_aud_near",
+   "file": "live/L5b_aud_near.webp",
+   "plate": "live/P_L5b_aud_near.webp",
+   "depth_m": 2.6
+  }
+ ],
+ "bytes": {
+  "L0_rest": 114276,
+  "L1_truss": 198982,
+  "P_L1_truss": 59748,
+  "L2_backrow": 178728,
+  "P_L2_backrow": 92916,
+  "L3_dj": 162600,
+  "P_L3_dj": 100894,
+  "L4_front": 180644,
+  "P_L4_front": 158750,
+  "L5a_aud_far": 166390,
+  "P_L5a_aud_far": 170256,
+  "L5b_aud_near": 161394,
+  "P_L5b_aud_near": 167382
+ }
+}

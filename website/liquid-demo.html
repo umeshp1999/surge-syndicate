@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURGE liquid-metal logo (test page)</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;background:#050406;min-height:100%}
+  body{display:grid;place-items:center;min-height:100vh}
+  [data-liquid]{width:min(1100px,86vw)}
+  [data-liquid]>img:not(.lq-media){width:100%;height:auto}
+</style>
+</head>
+<body>
+<span id="logo" data-liquid="lockup" data-lq-role="demo"><img src="assets/brand/surge-lockup.svg" alt="surge Syndicate" width="714" height="323"></span>
+<script type="module">
+  const Q = new URLSearchParams(location.search), el = document.getElementById('logo');
+  if (Q.get('art') === 'wordmark') { el.dataset.liquid = 'wordmark'; el.firstElementChild.src = 'assets/brand/surge-wordmark.svg'; el.firstElementChild.height = 263; }
+  if (Q.get('role')) el.dataset.lqRole = Q.get('role');
+  if (Q.get('w')) el.style.width = Q.get('w') + 'px';
+  if (Q.get('bg')) document.documentElement.style.background = document.body.style.background = '#' + Q.get('bg');
+  await import('./assets/brand/liquidlogo.js');
+</script>
+</body>
+</html>

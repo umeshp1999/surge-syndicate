@@ -1,0 +1,42 @@
+{
+ "piece": "chain",
+ "links": 57,
+ "pitch_mm": 14.7,
+ "link_inner_mm": 15.2,
+ "wire_mm": 3.4,
+ "link_material": "chrome",
+ "link_outer_mm": [
+  22.0,
+  12.5
+ ],
+ "thorn_buckle": true,
+ "thorn_through_ring": true,
+ "thorn_ring_clearance_mm": 2.0,
+ "thorn_cross_t_mm": 29.3,
+ "ring_b_t_mm": 31.08,
+ "thorn_length_mm": 67.2,
+ "red_cord": true,
+ "cord_strands": 3,
+ "cord_loop_mm": 147.1,
+ "buckle_oxide": true,
+ "hardware_roughness": "scratch_map",
+ "chain_length_mm": 912.2,
+ "gap_mm": 74.3,
+ "perimeter_mm": 912.2,
+ "macro_box_m": [
+  -0.07094,
+  -0.12931,
+  -0.08758,
+  0.07094,
+  -0.02009,
+  0.00133
+ ],
+ "bbox_mm": [
+  352.5,
+  216.7,
+  133.3
+ ],
+ "tris": 58728,
+ "objects": 60,
+ "tilt_deg": 30.0
+}

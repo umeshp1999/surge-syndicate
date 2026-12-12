@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE DJ: use the console with your DJ software</title>
+<meta name="description" content="Set up the SURGE DJ web console as a generic MIDI controller for Mixxx, Traktor, rekordbox, VirtualDJ or Serato.">
+<link rel="icon" href="assets/brand/favicon.svg">
+<style>
+  :root{--bone:#ebe8e1;--blood:#e3141f;--steel:#8d93a1;--line:#ebe8e11f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#07070a;color:var(--bone);font:15px/1.65 ui-monospace,Consolas,monospace}
+  main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  header img{width:150px;height:auto}
+  a{color:var(--bone);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+  h1{font-size:clamp(24px,5vw,40px);line-height:1.15;letter-spacing:.04em;margin:32px 0 8px;text-transform:uppercase}
+  h2{font-size:17px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:24px;margin:40px 0 12px}
+  h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 6px}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  code{background:#14141a;border:1px solid var(--line);padding:0 5px;overflow-wrap:anywhere}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+  nav a{border:1px solid #ebe8e133;padding:8px 12px;text-decoration:none;font-size:12px;letter-spacing:.14em}
+  .honest{border:1px solid var(--blood);padding:14px 18px;margin:20px 0}
+  .honest ul{margin:6px 0 0}
+  figure{margin:14px 0;border:1px dashed #ebe8e14d;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--steel);font-size:12px;letter-spacing:.14em}
+  .wires{width:100%;border-collapse:collapse;font-size:13px}
+  .wires th,.wires td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  .scroll{overflow-x:auto}
+  .note{color:var(--steel)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="index.html" aria-label="SURGE Syndicate home"><img src="assets/brand/surge-lockup.svg" alt="SURGE Syndicate"></a>
+  <a href="dj.html">OPEN THE CONSOLE</a>
+</header>
+
+<h1>Play your DJ software from the SURGE console</h1>
+<p>The console in your browser can send every button, pad, knob, fader and jog as MIDI to DJ software on the same computer, and light up from what the software sends back.</p>
+
+<div class="honest">
+  <strong>What this is, and what it is not</strong>
+  <ul>
+    <li>Your software sees a <strong>generic MIDI controller</strong>, nothing else.</li>
+    <li>It does <strong>not</strong> unlock rekordbox, Serato or any paid feature the way certified hardware does.</li>
+    <li>No Pro DJ Link, no streaming services, no audio over MIDI. The music plays from the DJ software.</li>
+    <li>SURGE is not affiliated with, or certified by, any software or hardware maker.</li>
+    <li>Tested against a simulated MIDI port and a simulated Mixxx script engine. <strong>Not yet tried inside real DJ software</strong> with real ports.</li>
+  </ul>
+</div>
+
+<p>You need a computer with <strong>Chrome or Edge</strong> (they support Web MIDI), this site, and the DJ software. Phones and Safari will not work for this.</p>
+
+<nav aria-label="Sections">
+  <a href="#ports">1 PORTS</a><a href="#console">2 CONSOLE</a><a href="#mixxx">MIXXX</a><a href="#traktor">TRAKTOR</a><a href="#rekordbox">REKORDBOX</a><a href="#virtualdj">VIRTUALDJ</a><a href="#serato">SERATO</a><a href="#helper">LEARN HELPER</a>
+</nav>
+
+<h2 id="ports">1. Make two virtual MIDI ports</h2>
+<p>Two ports, one for each direction. With only one port the console hears its own messages and the software can trigger itself.</p>
+<div class="scroll"><table class="wires">
+  <tr><th>Port name</th><th>Direction</th><th>Console panel</th><th>DJ software</th></tr>
+  <tr><td><code>SURGE MIDI IN</code></td><td>console → software</td><td>OUT</td><td>MIDI input</td></tr>
+  <tr><td><code>SURGE MIDI OUT</code></td><td>software → console (lights, meters)</td><td>IN</td><td>MIDI output</td></tr>
+</table></div>
+<p class="note">The names are from the software's point of view. Keep them exactly: Mixxx pairs an input ending "in" with an output ending "out".</p>
+<h3>Windows: loopMIDI</h3>
+<ol>
+  <li>Install loopMIDI (free, by Tobias Erichsen) and open it.</li>
+  <li>Type <code>SURGE MIDI OUT</code> and press <strong>+</strong>. Create this one <strong>first</strong>.</li>
+  <li>Type <code>SURGE MIDI IN</code> and press <strong>+</strong>. Leave loopMIDI running while you play.</li>
+</ol>
+<figure>SCREENSHOT: loopMIDI with the two SURGE ports</figure>
+<h3>macOS: IAC Driver</h3>
+<ol>
+  <li>Open <strong>Audio MIDI Setup</strong> → Window → Show MIDI Studio.</li>
+  <li>Double-click <strong>IAC Driver</strong> and tick <strong>Device is online</strong>.</li>
+  <li>Add two buses named <code>SURGE MIDI OUT</code> and <code>SURGE MIDI IN</code>, in that order.</li>
+</ol>
+<figure>SCREENSHOT: IAC Driver with the two buses</figure>
+
+<h2 id="console">2. Switch the console to external</h2>
+<ol>
+  <li>Open the <a href="dj.html">console</a>, start it, and tap <strong>SOFTWARE CONTROL</strong> on the touchscreen.</li>
+  <li>Press <strong>FIND MIDI PORTS</strong> and allow MIDI when the browser asks.</li>
+  <li>OUT = <code>SURGE MIDI IN</code>. IN = <code>SURGE MIDI OUT</code>.</li>
+  <li>Choose <strong>CONTROL EXTERNAL SOFTWARE</strong>. The built-in engine stops and every control now goes to your software. <strong>INTERNAL ENGINE</strong> switches back.</li>
+</ol>
+<figure>SCREENSHOT: the console MIDI panel in external mode</figure>
+
+<h2 id="mixxx">Mixxx (free, open source): ready-made mapping</h2>
+<p>Download both files: <a href="assets/dj/midi/SURGE-DJ.midi.xml" download>SURGE-DJ.midi.xml</a> and <a href="assets/dj/midi/SURGE-DJ-scripts.js" download>SURGE-DJ-scripts.js</a>.</p>
+<ol>
+  <li>Mixxx → Preferences → Controllers → <strong>Open Mapping Folder</strong> (your user folder). Copy both files there, then restart Mixxx.</li>
+  <li>In Preferences → Controllers select <strong>SURGE MIDI IN</strong>, tick <strong>Enabled</strong>, load the mapping <strong>SURGE DJ console</strong>, then OK.</li>
+  <li>Leave the device called <strong>SURGE MIDI OUT</strong> (if it is listed) <strong>disabled</strong>.</li>
+  <li>If the console lights stay dark, Mixxx paired the wrong output. Its log shows a line "Linking to output device"; delete both ports, create them again in the order above, and restart Mixxx.</li>
+</ol>
+<p>Mapped: transport, sync, cue, hot cues, loop and beat-jump pads, tempo (14-bit), jog scratch and bend, EQ, filter, faders, crossfader, headphones, browser, record, lights and VU meters. Controls with no Mixxx equivalent are marked <code>-</code> in the chart.</p>
+<figure>SCREENSHOT: Mixxx controller preferences with the SURGE mapping loaded</figure>
+
+<h2 id="traktor">Traktor Pro</h2>
+<ol>
+  <li>Preferences → <strong>Controller Manager</strong> → Add… → <strong>Generic MIDI</strong>.</li>
+  <li>In-Port <code>SURGE MIDI IN</code>, Out-Port <code>SURGE MIDI OUT</code>.</li>
+  <li><strong>Add In…</strong>, choose a function, set Assignment to its deck, press <strong>Learn</strong>, then press <strong>SEND</strong> for that control in the helper below. Press Learn again to stop.</li>
+  <li>Start with: Play/Pause, Cue, Sync, Hotcue 1–8, Loop In, Loop Out, Tempo Adjust, Jog Turn + Jog Touch, Volume, EQ Low/Mid/High, Filter, Crossfader, Load Selected.</li>
+  <li>For lights: <strong>Add Out…</strong> the same function (e.g. Play/Pause) on the same channel and note as its input, range 0 to 127.</li>
+  <li>For buttons set Interaction Mode to Toggle (play, sync) or Hold (cue). For jogs and the rotary choose encoder mode <code>7Fh/01h</code>.</li>
+</ol>
+<p>There is no ready-made <code>.tsi</code> file: it has to be learned once, then exported from Traktor to keep it.</p>
+<figure>SCREENSHOT: Traktor Controller Manager with a learned assignment</figure>
+
+<h2 id="rekordbox">rekordbox</h2>
+<p class="note">MIDI Learn works in PERFORMANCE mode. With a generic controller, rekordbox asks for a paid plan; this console cannot unlock it. rekordbox does not support third-party controllers, so check the current plan table before you pay.</p>
+<ol>
+  <li>Switch to <strong>PERFORMANCE</strong> mode and open the <strong>MIDI</strong> settings window.</li>
+  <li>Select <code>SURGE MIDI IN</code> as the device.</li>
+  <li>Pick a function, press <strong>LEARN</strong>, then <strong>SEND</strong> that control from the helper below.</li>
+  <li>For lights, give the function the same MIDI code in its OUT column, if it offers one.</li>
+  <li>Export the finished mapping from the same window so you keep it.</li>
+</ol>
+<figure>SCREENSHOT: rekordbox MIDI settings with LEARN active</figure>
+
+<h2 id="virtualdj">VirtualDJ</h2>
+<p class="note">VirtualDJ forum users report that mapping a generic MIDI controller needs a Pro licence.</p>
+<ol>
+  <li>Settings → <strong>Controllers</strong>. VirtualDJ should list <code>SURGE MIDI IN</code> as a new MIDI device.</li>
+  <li>Open the mapping editor, turn on learn, press <strong>SEND</strong> in the helper, then type the action (e.g. <code>deck 1 play_pause</code>, <code>deck 1 cue_stop</code>, <code>deck 1 hot_cue 1</code>).</li>
+  <li>For lights, VirtualDJ's output (LED) mapping can send to <code>SURGE MIDI OUT</code> with the chart's note numbers.</li>
+</ol>
+<figure>SCREENSHOT: VirtualDJ controller mapping editor</figure>
+
+<h2 id="serato">Serato DJ Pro</h2>
+<p class="note">MIDI assign is a Serato DJ Pro feature. A generic controller does not unlock Serato, so you need your own licence or supported hardware. Serato's lights are mostly tied to its own hardware: expect controls to work, not the feedback.</p>
+<ol>
+  <li>Click <strong>MIDI</strong> at the top right to enter assign mode.</li>
+  <li>Click a control on screen, then press <strong>SEND</strong> for the matching control in the helper.</li>
+  <li>Click <strong>MIDI</strong> again to leave assign mode, and save the preset.</li>
+</ol>
+<figure>SCREENSHOT: Serato DJ Pro in MIDI assign mode</figure>
+
+<h2 id="helper">MIDI Learn helper</h2>
+<p>Sends one control at a time, so the software learns the right thing. Pick OUT = <code>SURGE MIDI IN</code> here; the console remembers the choice.</p>
+<div id="panel"></div>
+
+<h2>Full MIDI chart</h2>
+<p>Every control, its message and its Mixxx target: <a href="assets/dj/midi/surge-midi-chart.csv" download>CSV</a> · <a href="assets/dj/midi/surge-midi-chart.md" download>Markdown</a>.</p>
+<p class="note">Channel 1 = deck 1, channel 2 = deck 2, channel 3 = mixer, FX and browser. Buttons and pads are notes, knobs and faders are CC, the tempo sliders are 14-bit, jogs and the rotary are relative CC. Meters and indicators come back on channel 16.</p>
+</main>
+<script type="module">
+  import { MidiLink } from './assets/dj/midi-link.js';
+  import { createMidiPanel } from './assets/dj/midi-panel.js';
+  const link = new MidiLink({ dj: { send() {}, state: null } });
+  link.setMode('external'); // so the monitor shows what comes back
+  window.PANEL = createMidiPanel(link, { mount: document.getElementById('panel') });
+  window.LINK = link;
+</script>
+</body>
+</html>

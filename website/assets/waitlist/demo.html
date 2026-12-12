@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURGE · Drop 02 list (mockup demo)</title>
+<style>
+html,body{margin:0;background:#050506;color:#ebe8e1;font-family:'IBM Plex Mono',ui-monospace,monospace}
+main{padding:32px 16px;max-width:640px;margin:0 auto}
+h1{font-family:'Tektur',Michroma,sans-serif;font-weight:500;letter-spacing:.14em;font-size:20px;margin:0 0 6px}
+.sub{font-size:11px;color:#7d7b76;margin:0 0 20px;line-height:1.6}
+.demo-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.demo-tools button{background:transparent;border:1px solid #3a3a40;color:#ebe8e1;padding:10px 12px;min-height:44px;font:inherit;font-size:11px;letter-spacing:.1em;cursor:pointer}
+</style></head><body>
+<main>
+  <h1>DROP 02 LIST</h1>
+  <p class="sub">Standalone demo of <code>createWaitlist(el)</code>. The buttons below stand in for index.html member mode (they only write the <code>surge-member</code> key). Mockup: nothing is sent.</p>
+  <div class="demo-tools">
+    <button type="button" id="asMember">Demo: set member</button>
+    <button type="button" id="asGuest">Demo: clear member</button>
+    <button type="button" id="resetAll">Demo: reset list</button>
+  </div>
+  <div id="wl"></div>
+</main>
+<script type="module">
+import { createWaitlist } from './waitlist.js';
+const wl = createWaitlist(document.getElementById('wl'));
+document.getElementById('asMember').onclick = () => { localStorage.setItem('surge-member', JSON.stringify({ code: 'DEMO1234', since: Date.now() })); wl.refresh(); };
+document.getElementById('asGuest').onclick = () => { localStorage.removeItem('surge-member'); wl.refresh(); };
+document.getElementById('resetAll').onclick = () => { localStorage.removeItem('surge-waitlist-drop02'); wl.refresh(); };
+window.__wl = wl;
+</script></body></html>

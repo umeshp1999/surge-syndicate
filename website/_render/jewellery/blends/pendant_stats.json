@@ -1,0 +1,16 @@
+{
+ "piece": "pendant",
+ "objects": 21,
+ "rendered_tris": 10106,
+ "bbox_mm": [
+  80.57,
+  6.8,
+  59.15
+ ],
+ "engrave_verts_added": 1993,
+ "engrave_ink_faces": 1930,
+ "number": "14/100",
+ "depth_mm": 0.3,
+ "text_len_mm": 14.0,
+ "cap_height_mm": 2.16
+}

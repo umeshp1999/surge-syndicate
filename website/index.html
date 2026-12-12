@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURGE Syndicate — No passes. Only nights.</title>
+<meta name="description" content="SURGE Syndicate: invite-only nights, Mumbai. Look through the window into the room. Landing page mockup.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Michroma&family=Tektur:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/landing/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <a href="index.html" class="logo" aria-label="SURGE Syndicate, home"><span class="wm-wrap"><span data-liquid="wordmark" data-lq-role="header"><img src="assets/brand/surge-wordmark.svg" alt="surge" class="wm" width="714" height="263"></span><img src="assets/brand/syndicate.svg" alt="Syndicate" class="wm-syn" width="200" height="58"></span></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="shop.html#collections">Shop</a>
+    <a href="fit.html">Build a fit</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="shop.html#code">The code</a>
+    <a href="shop.html#nights">Nights</a>
+  </nav>
+  <div class="hdr-r">
+    <button class="beat-btn calm-btn" id="calmBtn" aria-pressed="false" title="UNLISTED calm mode: no pulse, no flicker, static lights" aria-label="UNLISTED calm mode"><i></i><span>Calm</span></button>
+    <button class="beat-btn" id="beatBtn" aria-pressed="false" title="Sound: the 138 BPM kick drives the lights (off by default)" aria-label="Sound: 138 BPM beat, lights follow the kick"><i></i><span>138 BPM</span></button>
+  </div>
+</header>
+
+<!-- the window: the screen is the glass, the club stage is behind it (task 56; the warehouse code stays in landing.js, unused) -->
+<canvas id="c" aria-label="A club stage lit red: a DJ at the decks among the crowd, seen through the screen as a window. The view follows your cursor, tilt or head."></canvas>
+<img id="photoRef" src="assets/stage/stage_hero_ref.webp" alt="" width="1600" height="900" aria-hidden="true">
+<div class="hall-fallback" id="fallback" hidden role="img" aria-label="The SURGE room (3D view unavailable on this device)"><img src="assets/brand/surge-lockup.svg" alt="" width="714" height="323"></div>
+
+<div class="veil" id="veil" role="status"><span data-liquid="lockup" data-lq-role="loader" aria-hidden="true"><img src="assets/brand/surge-lockup.svg" alt="" width="714" height="323"></span><span id="veilTxt">Opening the doors</span><i id="veilBar"></i></div>
+<div class="doorfx" id="doorfx" aria-hidden="true"><i></i><i></i></div>
+
+<section class="s-hero" id="main" aria-labelledby="h1">
+  <div class="copy" id="copy">
+    <span data-liquid="lockup" data-lq-role="hero"><img src="assets/brand/surge-lockup.svg" alt="surge Syndicate" width="714" height="323"></span>
+    <p class="kick">Invite-only · Mumbai · Mockup</p>
+    <h1 id="h1" class="px">No passes.<br>Only <span class="red">nights.</span></h1>
+    <p class="body">Nobody buys a way in. You are in because someone who was on the floor last time vouched for you.</p>
+    <p class="body b2">Drop 01, the SURGE × BAVA tank, is hand-pulled in Mumbai and opens to members first. Scroll to walk in.</p>
+    <a class="btn btn-red cta" id="ctaTop" href="shop.html" data-door>Enter the shop <span class="arr">→</span></a>
+  </div>
+  <div class="scrollhint" id="scrollhint" aria-hidden="true"><span>Scroll to walk in</span><i></i></div>
+</section>
+
+<section class="s-walk" id="walk" aria-label="Walking in toward the logo">
+  <div class="chap" id="chap" aria-hidden="true"><b id="chapN">01</b><span id="chapT">The room</span></div>
+</section>
+<section class="s-door" id="doorSec" aria-hidden="true"></section>
+
+<div class="door-cta" id="doorCta">
+  <p>The door is ahead of you.</p>
+  <a class="btn btn-red cta-big" href="shop.html" id="ctaDoor" data-door>Enter the shop <span class="arr">→</span></a>
+  <small>Through the door: shop.</small>
+</div>
+
+<main class="after" id="after">
+  <p class="mock-banner"><b>Mockup.</b> Everything below runs on this device only. Prices, stock, countdown, alerts and invite codes are placeholders. Nothing is sent, posted or sold.</p>
+
+  <section class="blk" id="drop" aria-labelledby="dropT">
+    <header class="blk-h"><span class="idx">01</span><h2 id="dropT" class="px">Drop 01 <span class="red">live</span></h2><span class="tag">Mock data</span></header>
+    <div class="drop-grid">
+      <div class="panel br">
+        <span class="small">Opens in</span>
+        <div class="cd" id="cd" role="timer" aria-live="off"><span><b id="cdD">00</b><small>days</small></span><span><b id="cdH">00</b><small>hrs</small></span><span><b id="cdM">00</b><small>min</small></span><span><b id="cdS">00</b><small>sec</small></span></div>
+        <p class="small">SURGE × BAVA tank · members open first, then the rest of the list.</p>
+      </div>
+      <div class="panel br">
+        <span class="small">Pieces left</span>
+        <div class="left"><b id="leftN">000</b><span>/ <i id="leftOf">120</i></span></div>
+        <div class="bar" aria-hidden="true"><i id="leftBar"></i></div>
+        <p class="small" id="leftNote">Placeholder stock, counting down on its own.</p>
+        <p class="sr-only" id="leftLive" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="alerts" aria-labelledby="alT">
+    <header class="blk-h"><span class="idx">02</span><h2 id="alT" class="px">Drop alerts</h2><span class="tag">Opt-in · nothing is sent</span></header>
+    <form class="panel br form" id="alertForm" novalidate>
+      <fieldset><legend class="small">Where should the alert go?</legend>
+        <label class="opt"><input type="radio" name="ch" value="whatsapp" checked> WhatsApp</label>
+        <label class="opt"><input type="radio" name="ch" value="instagram"> Instagram DM</label>
+      </fieldset>
+      <div class="field"><label for="handle" id="handleL">WhatsApp number (with country code)</label><input id="handle" name="handle" inputmode="tel" autocomplete="off" placeholder="+91 98XXX XXXXX" maxlength="40"><small class="err" id="handleErr" role="alert"></small></div>
+      <label class="opt cons"><input type="checkbox" id="consent"> Tell me when a drop opens. I understand this is a mockup: nothing is stored beyond this browser.</label>
+      <div class="row"><button class="btn btn-red" type="submit">Save my alert <span class="arr">→</span></button><button class="btn" type="button" id="alertClear">Remove</button></div>
+      <p class="saved" id="alertSaved" aria-live="polite" hidden></p>
+    </form>
+  </section>
+
+  <section class="blk" id="refer" aria-labelledby="refT">
+    <header class="blk-h"><span class="idx">03</span><h2 id="refT" class="px">Bring someone in</h2><span class="tag">Members · mock codes</span></header>
+    <div class="panel br" id="referBox">
+      <div class="guest-only" id="referLocked">
+        <p class="body">Members get three invite codes per drop. Each opens one door. Enter your invite code to unlock them (any 6+ letters or numbers works in this mockup).</p>
+        <form class="row" id="memberForm" novalidate><label class="sr-only" for="memberCode">Invite code</label><input id="memberCode" placeholder="Your invite code" autocomplete="off" maxlength="32"><button class="btn btn-red" type="submit">Unlock</button><small class="err" id="memberErr" role="alert"></small></form>
+      </div>
+      <div class="member-only" id="referOpen" hidden>
+        <p class="body">You are in. Three codes for people you would vouch for. They are made on this device from your member code and are not real invites.</p>
+        <ul class="codes" id="codes"></ul>
+        <button class="btn" type="button" id="leaveMember">Leave member mode</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="wall" aria-labelledby="wallT">
+    <header class="blk-h"><span class="idx">04</span><h2 id="wallT" class="px">The fit wall</h2><span class="tag">Mock wall · studio images</span></header>
+    <p class="small wall-note">Placeholder tiles from our own lookbook and renders. The real wall will show fits tagged by the crowd, with permission.</p>
+    <ul class="wall" id="wallGrid"></ul>
+    <p><a class="btn" href="fit.html">Build your fit <span class="arr">→</span></a></p>
+  </section>
+
+  <footer class="foot">
+    <img src="assets/brand/surge-lockup.svg" alt="surge Syndicate" class="wm wm-foot" width="714" height="323" loading="lazy">
+    <p class="small">SURGE Syndicate · Invite-only · Mumbai · Landing page mockup. Flash safe: lights never flash more than 3 times a second. Use Calm for a still room.</p>
+    <p class="small"><a href="shop.html">Shop</a> · <a href="fit.html">Build a fit</a> · <a href="lookbook.html">Lookbook</a> · <a href="provenance.html">Provenance</a></p>
+  </footer>
+</main>
+
+<div class="ctl" id="ctl"></div>
+
+<script src="assets/fx/beat-core.js"></script>
+<script src="assets/fx/sound.js"></script>
+<script src="assets/fx/beat.js"></script>
+<script type="module" src="assets/landing/landing.js"></script>
+<script type="module" src="assets/brand/liquidlogo.js"></script>
+</body>
+</html>

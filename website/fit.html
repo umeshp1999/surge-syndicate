@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your techno fit — SURGE Syndicate</title>
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Michroma&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#ebe8e1;--dim:#8b8f96;--faint:#4a4e55;--red:#e3141f;--line:rgba(235,232,225,.16);--line2:rgba(235,232,225,.34);--panel:rgba(10,10,12,.8);
+  --pixel:'Silkscreen',monospace;--mono:'IBM Plex Mono',monospace;--wide:'Michroma',sans-serif;--pad:clamp(16px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--bone);font:400 13px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.grid-bg{position:relative;isolation:isolate}
+.grid-bg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(235,232,225,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(235,232,225,.055) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(ellipse 70% 70% at 50% 50%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 70% 70% at 50% 50%,#000 30%,transparent 100%)}
+.px{font-family:var(--pixel);text-transform:uppercase;line-height:1.02;font-weight:400}
+.small{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.red{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 16px;border:1px solid var(--line2);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;background:rgba(0,0,0,.5);transition:background .2s,color .2s}
+.btn:hover{background:var(--bone);color:#000}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}.btn-red:hover{background:#ff2631;color:#fff}
+.hdr{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:rgba(0,0,0,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px}
+.wm-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.wm-syn{height:12px;width:auto}
+.wm{display:block;height:30px;width:auto;user-select:none}
+.logo small{font-family:var(--wide);font-size:8px;letter-spacing:.5em;color:#bdbab3;display:block;margin-top:3px;padding-left:2px}
+.logo b{font-family:var(--wide);font-weight:400;font-size:12px;letter-spacing:.42em}
+.hdr nav{display:flex;gap:28px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hdr nav a{color:#bdbab3}.hdr nav a[aria-current]{color:#fff;border-bottom:1px solid var(--red)}
+
+.studio{display:grid;grid-template-columns:300px 1fr 320px;min-height:calc(100svh - 67px)}
+.panel{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;overflow:auto;max-height:calc(100svh - 67px);position:sticky;top:67px}
+.panel.r{border-right:0;border-left:1px solid var(--line)}
+.cat h3{font-size:10px;letter-spacing:.16em;color:var(--dim);font-weight:500;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{border:1px solid var(--line);padding:8px;text-align:left;display:grid;gap:6px;background:rgba(255,255,255,.015);transition:border-color .2s}
+.opt:hover{border-color:var(--line2)}
+.opt[aria-pressed=true]{border-color:var(--bone);background:rgba(235,232,225,.06)}
+.opt img{width:100%;aspect-ratio:1;object-fit:contain;background:#070708}
+.opt .ph{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#070708;color:var(--faint);font-size:9px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:6px}
+.opt b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.3}
+.opt span{font-size:10px;color:var(--dim)}
+.opt.none{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;padding:8px 10px}
+
+.stage{position:relative;display:grid;place-items:center;overflow:hidden}
+.stage::after{content:"";position:absolute;left:50%;bottom:7%;width:44%;height:5%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(227,20,31,.35),transparent 70%);filter:blur(10px);z-index:-1}
+.figure{position:relative;height:min(86svh,980px);aspect-ratio:2/3}
+.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.figure img.out{opacity:0}
+.figure img:not([src]),.figure img.err{visibility:hidden}
+.figure .missing{position:absolute;inset:8% 20%;border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:20px}
+.stage-top{position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;align-items:start;z-index:2}
+.stage-bot{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:14px;z-index:2}
+.tag{border:1px solid var(--line2);background:rgba(0,0,0,.6);padding:8px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.tag b{color:var(--red)}
+
+.presets{display:grid;gap:6px}
+.preset{border:1px solid var(--line);padding:12px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.preset[aria-pressed=true]{border-color:var(--red);background:linear-gradient(90deg,rgba(227,20,31,.14),transparent)}
+.preset b{font-family:var(--pixel);font-weight:400;font-size:15px;text-transform:uppercase}
+.preset span{grid-column:1;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.preset i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--dim)}
+.sum{border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.sum dt{color:var(--dim)}
+.total{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:22px;z-index:96;transform:translate(-50%,220%);visibility:hidden;background:var(--bone);color:#000;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;transition:transform .35s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media (max-width:1100px){
+  .studio{grid-template-columns:1fr;}
+  .stage{order:-1;min-height:70svh}
+  .figure{height:66svh}
+  .panel{position:static;max-height:none;border:0;border-top:1px solid var(--line)}
+  .opts{grid-template-columns:repeat(4,1fr)}
+  .hdr nav a:not([href="lookbook.html"]){display:none}
+  .hdr nav{gap:0;font-size:10px}
+}
+@media (max-width:520px){.opts{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html"><span class="wm-wrap"><img src="assets/brand/surge-wordmark.svg" alt="surge" class="wm" width="714" height="263"><img src="assets/brand/syndicate.svg" alt="Syndicate" class="wm-syn" width="200" height="58"></span></a>
+  <nav aria-label="Main"><a href="shop.html#collections">Shop</a><a href="fit.html" aria-current="page">Build a fit</a><a href="lookbook.html">Lookbook</a><a href="shop.html#code">The code</a><a href="shop.html#nights">Nights</a></nav>
+  <a class="btn" href="shop.html">Back to shop</a>
+</header>
+
+<main class="studio">
+  <aside class="panel" aria-label="Pick pieces" id="pickers">
+    <div><h1 class="px" style="font-size:26px">Build your<br>techno fit.</h1><p class="small" style="margin-top:8px">Pick a piece. The model changes live.</p></div>
+  </aside>
+
+  <section class="stage grid-bg" aria-label="Your fit">
+    <div class="stage-top"><span class="tag" id="fitName">Custom fit</span><span class="tag">Model: chrome 01 · 186 cm · wears L</span></div>
+    <div class="figure" id="figure" role="img" aria-label="Chrome mannequin wearing the selected fit"></div>
+    <div class="stage-bot"><span class="tag">Pieces <b id="pieceCount">0</b></span><button class="btn" id="shareBtn">Save fit card</button></div>
+  </section>
+
+  <aside class="panel r" aria-label="Presets and summary">
+    <div><h2 class="small" style="margin-bottom:10px">Techno avatars</h2><div class="presets" id="presets"></div></div>
+    <div><h2 class="small" style="margin-bottom:6px">Your fit</h2><dl class="sum" id="sum"></dl></div>
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <button class="btn btn-red" id="addFit">Add whole fit to cart</button>
+    <p class="small">Accessories ship with the fit. Locked pieces are added when they unlock.</p>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const INR = (n) => '₹' + n.toLocaleString('en-IN');
+// Layer art lives in assets/fit/<file>.png: all images share one canvas and pose (2:3), transparent outside the item.
+// Order is the stacking order on the body. Prices are placeholders.
+const CATS = [
+  { id: 'bottom', name: 'Bottoms', z: 2, items: [
+    { id: 'cargo', name: 'Wide cargo', price: 3400 }, { id: 'para', name: 'Parachute pants', price: 3200 }, { id: 'shorts', name: 'Nylon shorts', price: 2100 }] },
+  { id: 'shoes', name: 'Shoes', z: 3, items: [{ id: 'boots', name: 'Combat boots', price: 6900 }, { id: 'trainers', name: 'Chunky trainers', price: 5800 }] },
+  { id: 'top', name: 'Tops', z: 4, items: [
+    { id: 'thorn', name: 'Thorn Sigil Tank', price: 2800 }, { id: 'eye', name: 'Eye Sigil Tank', price: 2800 },
+    { id: 'unlisted', name: 'Unlisted Crew Tee', price: 1900 }, { id: 'caged', name: 'Caged Tee', price: 2400, locked: true }] },
+  { id: 'belt', name: 'Belt', z: 5, optional: true, items: [{ id: 'chainbelt', name: 'Chain belt', price: 1600 }, { id: 'studbelt', name: 'Studded belt', price: 1400 }] },
+  { id: 'chain', name: 'Chains', z: 6, optional: true, items: [
+    { id: 'wallet', name: 'Wallet chain', price: 900 }, { id: 'neck', name: 'Neck chain + rings', price: 1800 }, { id: 'harness', name: 'Chest harness', price: 2600 }] },
+];
+const PRESETS = [
+  { id: 'warehouse', name: 'Warehouse', note: 'Thorn tank, cargo, boots', fit: { top: 'thorn', bottom: 'cargo', shoes: 'boots', belt: 'studbelt', chain: 'wallet' } },
+  { id: 'cage', name: 'The Cage', note: 'Caged tee, harness, boots', fit: { top: 'caged', bottom: 'para', shoes: 'boots', belt: 'chainbelt', chain: 'harness' } },
+  { id: 'sober', name: 'Sober rave', note: 'Crew tee, shorts, trainers', fit: { top: 'unlisted', bottom: 'shorts', shoes: 'trainers', belt: null, chain: 'neck' } },
+  { id: 'offradar', name: 'Off Radar', note: 'Eye tank, parachute, trainers', fit: { top: 'eye', bottom: 'para', shoes: 'trainers', belt: 'chainbelt', chain: 'neck' } },
+];
+const file = (cat, id) => `assets/fit/${cat}-${id}.png`;
+let fit = { ...PRESETS[0].fit }, activePreset = 'warehouse';
+const have = {}; // which layer files exist
+
+/* build pickers */
+const pickers = $('#pickers');
+for (const c of [...CATS].sort((a, b) => (b.id === 'top') - (a.id === 'top'))) {
+  const box = document.createElement('div'); box.className = 'cat';
+  box.innerHTML = `<h3><span>${c.name}</span><span id="cur-${c.id}"></span></h3><div class="opts" role="group" aria-label="${c.name}">
+    ${c.items.map((it) => `<button class="opt" data-cat="${c.id}" data-id="${it.id}" aria-pressed="false">
+      <img src="${file(c.id, it.id).replace('.png', '-thumb.webp')}" alt="" onerror="this.outerHTML='<span class=ph>${it.name}</span>'">
+      <b>${it.name}${it.locked ? ' · locked' : ''}</b><span>${INR(it.price)}</span></button>`).join('')}
+    ${c.optional ? `<button class="opt none" data-cat="${c.id}" data-id="" aria-pressed="false"><b>No ${c.name.toLowerCase()}</b></button>` : ''}</div>`;
+  pickers.append(box);
+}
+pickers.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; fit[b.dataset.cat] = b.dataset.id || null; activePreset = null; render(); });
+
+/* presets */
+$('#presets').innerHTML = PRESETS.map((p) => `<button class="preset" data-p="${p.id}" aria-pressed="false"><b>${p.name}</b><span>${p.note}</span><i>→</i></button>`).join('');
+$('#presets').addEventListener('click', (e) => { const b = e.target.closest('.preset'); if (!b) return; const p = PRESETS.find((x) => x.id === b.dataset.p); fit = { ...p.fit }; activePreset = p.id; render(); });
+
+/* stage: base + one layer per category */
+const figure = $('#figure');
+const layers = {};
+function layerImg(key, z) {
+  const im = document.createElement('img'); im.alt = ''; im.onerror = () => im.classList.add('err'); im.style.zIndex = z; figure.append(im); layers[key] = im; return im;
+}
+layerImg('base', 1).src = 'assets/fit/base.png';
+let noMannequin = false;
+layers.base.onerror = () => { layers.base.classList.add('err'); noMannequin = true;
+  figure.insertAdjacentHTML('beforeend', '<img class="fallback" alt="" style="z-index:1;inset:6% 0 14%;height:80%"><p class="missing" style="inset:auto 0 2%;border:0;padding:0">Mannequin preview coming soon. Showing your top.</p>'); render(); };
+for (const c of CATS) layerImg(c.id, c.z);
+
+function render() {
+  for (const c of CATS) {
+    const id = fit[c.id], im = layers[c.id];
+    if (!id) { im.classList.add('out'); continue; }
+    const src = file(c.id, id);
+    if (!im.src.endsWith(src)) { im.classList.add('out'); const pre = new Image(); pre.onload = () => { im.src = src; im.classList.remove('out'); }; pre.src = src; }
+    else im.classList.remove('out');
+    $(`#cur-${c.id}`).textContent = c.items.find((x) => x.id === id).name;
+  }
+  for (const c of CATS) if (!fit[c.id]) $(`#cur-${c.id}`).textContent = 'None';
+  document.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', (fit[b.dataset.cat] || '') === b.dataset.id));
+  document.querySelectorAll('.preset').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === activePreset));
+  const picked = CATS.filter((c) => fit[c.id]).map((c) => ({ c, it: c.items.find((x) => x.id === fit[c.id]) }));
+  $('#sum').innerHTML = picked.map(({ c, it }) => `<div><dt>${c.name}</dt><dd>${it.name} · ${INR(it.price)}</dd></div>`).join('');
+  const fb = $('.fallback'); if (noMannequin && fb) { fb.style.visibility = fit.top ? 'visible' : 'hidden'; if (fit.top) fb.src = `assets/r/card/${fit.top}_000.webp`; }
+  $('#total').textContent = INR(picked.reduce((s, x) => s + x.it.price, 0));
+  $('#pieceCount').textContent = picked.length;
+  $('#fitName').textContent = activePreset ? PRESETS.find((p) => p.id === activePreset).name : 'Custom fit';
+}
+render();
+
+/* add whole fit to the shop cart (shared localStorage with index.html) */
+$('#addFit').addEventListener('click', () => {
+  const cart = JSON.parse(localStorage.getItem('ul-cart') || '[]');
+  const shopTops = ['thorn', 'eye', 'unlisted'];
+  if (fit.top && shopTops.includes(fit.top)) { const l = cart.find((x) => x.id === fit.top && x.size === 'L'); if (l) l.qty++; else cart.push({ id: fit.top, size: 'L', qty: 1 }); }
+  localStorage.setItem('ul-cart', JSON.stringify(cart));
+  toast(fit.top === 'caged' ? 'Caged tee is locked. Accessories saved, top added on 26.12' : 'Fit added. Size L preselected, change it in the cart');
+});
+
+/* save a shareable fit card */
+$('#shareBtn').addEventListener('click', async () => {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(235,232,225,.06)'; for (let x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 36) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  const imgs = [layers.base, ...CATS.map((c) => layers[c.id])].filter((im) => im.complete && im.naturalWidth && !im.classList.contains('out'));
+  for (const im of imgs) g.drawImage(im, 140, 120, 800, 1200);
+  await document.fonts.load('40px Silkscreen');
+  g.fillStyle = '#ebe8e1'; g.font = '44px Silkscreen'; g.fillText(($('#fitName').textContent).toUpperCase(), 60, 90);
+  g.font = '22px "IBM Plex Mono"'; g.fillStyle = '#e3141f'; g.fillText('BUILD YOUR TECHNO FIT', 60, 1300);
+  const lock = new Image(); lock.src = 'assets/brand/surge-lockup.svg'; await lock.decode();   // official logo on the shared card
+  g.drawImage(lock, W - 60 - 230, H - 30 - 104, 230, 104);
+  const a = document.createElement('a'); a.download = 'my-surge-fit.png'; a.href = cv.toDataURL('image/png'); a.click();
+  toast('Fit card saved');
+});
+
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+</script>
+</body>
+</html>
