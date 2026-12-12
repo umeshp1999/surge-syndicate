@@ -103,3 +103,8 @@ All 16 picked:
 - Stage hero complaints: 3D depth glitchy, people's body parts and the console go missing, scroll zoom unwanted, chrome DJ not right.
 - Fix: one WHOLE-PHOTO depth mesh (no cut-out cards); STATIC camera with no scroll zoom; tiny head/mouse parallax; gyro on phones only. Motion must feel natural and physical, like an expensive ARRI cinema rig (research: _research/11).
 - Liquid-metal SURGE logo (official letterforms): molten chrome slowly flowing, cursor ripples, beat-reactive surface (flash-safe). Placed: hanging in the truss (replaces the flat red sign), big hero title overlay, intro loader + header.
+
+## GitHub (12 Dec 2026)
+- Private repo https://github.com/umeshp1999/surge-syndicate (main). Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
+- Friend collaborator: not yet added (needs their GitHub username).
+- GitHub Pages: owner wants a preview link, but the free plan refuses Pages on a private repo (HTTP 422). Still to decide.
