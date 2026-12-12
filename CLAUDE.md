@@ -105,6 +105,6 @@ All 16 picked:
 - Liquid-metal SURGE logo (official letterforms): molten chrome slowly flowing, cursor ripples, beat-reactive surface (flash-safe). Placed: hanging in the truss (replaces the flat red sign), big hero title overlay, intro loader + header.
 
 ## GitHub (12 Dec 2026)
-- Private repo https://github.com/umeshp1999/surge-syndicate (main). Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
+- Repo https://github.com/umeshp1999/surge-syndicate (main), made PUBLIC by the owner on 12 Dec 2026. Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
 - Friend collaborator: ayush-gif invited with write access (12 Dec 2026); pending until they accept.
-- GitHub Pages: owner wants a preview link, but the free plan refuses Pages on a private repo (HTTP 422). Still to decide.
+- Live preview (GitHub Pages, Actions workflow .github/workflows/pages.yml publishes website/ without _render on every push to main): https://umeshp1999.github.io/surge-syndicate/. Public; netlify.toml is unused.
