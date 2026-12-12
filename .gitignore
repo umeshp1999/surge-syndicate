@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/netlify.toml
+!/.github/
 !/CLAUDE.md
 !/_research/
 !/website/
