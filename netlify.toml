@@ -1,0 +1,29 @@
+# Netlify preview for the SURGE Syndicate mockup.
+# Static site: no build step, publish the website/ folder as-is.
+[build]
+  base = "/"
+  publish = "website"
+  # Build scripts stay in the repo but are not published on the public preview.
+  command = "rm -rf website/_render"
+
+# Private client preview: keep it out of search engines, allow the on-device webcam (head tracking) and
+# Web MIDI (DJ console) on this origin only.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), midi=(self), accelerometer=(self), gyroscope=(self)"
+
+# 3D models and audio worklets need the right types.
+[[headers]]
+  for = "/*.glb"
+  [headers.values]
+    Content-Type = "model/gltf-binary"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
