@@ -106,5 +106,5 @@ All 16 picked:
 
 ## GitHub (12 Dec 2026)
 - Private repo https://github.com/umeshp1999/surge-syndicate (main). Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
-- Friend collaborator: not yet added (needs their GitHub username).
+- Friend collaborator: ayush-gif invited with write access (12 Dec 2026); pending until they accept.
 - GitHub Pages: owner wants a preview link, but the free plan refuses Pages on a private repo (HTTP 422). Still to decide.
