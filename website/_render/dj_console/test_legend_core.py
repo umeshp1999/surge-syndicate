@@ -1,50 +1,93 @@
-"""python test_legend_core.py  -  the legend growth pass never collides and makes text bigger where there is room."""
+"""python test_legend_core.py  -  the legend fit pass: no label ever touches another label or a control (task 75, attempt 5)."""
 import unittest
 import legend_core as L
 
 
-def lab(cx, cy, chars, size, anchor='mm', inside=None):
-    return dict(cx=cx, cy=cy, uw=chars * 0.8, uh=0.75, size=size, anchor=anchor, inside=inside)
+def measure(a, size, s):
+    """toy font: width = 0.6 * size per char, cap height = 0.72 * size (what condensed Michroma is close to)."""
+    w, h = 0.6 * size * len(s), 0.72 * size
+    x0 = a['cx'] - (w / 2 if a['anchor'] == 'mm' else w if a['anchor'] == 'rm' else 0)
+    return (x0, a['cy'] - h / 2, x0 + w, a['cy'] + h / 2)
 
 
-class Grow(unittest.TestCase):
-    def test_free_label_grows_to_the_target(self):
-        a = lab(0, 0, 4, 1.6)
-        L.grow([a], [], target=4.4)
-        self.assertAlmostEqual(a['size'], 4.4, places=1)
+def lab(s, cx, cy, size=1.6, tier=1, anchor='mm', inside=None, **kw):
+    return dict(s=s, cx=cx, cy=cy, size=size, tier=tier, anchor=anchor, inside=inside, alts=[], **kw)
 
-    def test_growth_stops_at_an_obstacle(self):
-        a = lab(0, 0, 4, 1.6)                      # box half width = size * 1.6
-        L.grow([a], [(4.0, -5, 8, 5)], target=4.4, pad=0.3)
-        self.assertLess(L.box(a)[2], 4.0 - 0.29)
-        self.assertGreater(a['size'], 1.9)
 
-    def test_neighbouring_labels_never_touch(self):
-        a, b = lab(0, 0, 5, 1.5), lab(10, 0, 5, 1.5)
-        L.grow([a, b], [], target=5.0, pad=0.3)
-        self.assertLessEqual(L.box(a)[2] + 0.29, L.box(b)[0])
-        self.assertGreater(a['size'], 1.5)
+def clash(boxes, pad=0.0):
+    return [(i, j) for i, a in enumerate(boxes) for j, b in enumerate(boxes) if i < j and L.hits(a, b, pad)]
 
-    def test_grown_neighbours_keep_a_word_gap(self):
-        a, b = lab(0, 0, 5, 1.5), lab(16, 0, 5, 1.5)
-        L.grow([a, b], [], target=5.4)
-        self.assertGreaterEqual(L.box(b)[0] - L.box(a)[2], 0.25 * a['size'])
+
+class Fit(unittest.TestCase):
+    def run_fit(self, labels, obstacles=(), **kw):
+        L.fit(labels, list(obstacles), measure, **kw)
+        return [measure(a, a['size'], a['s']) for a in labels if a['placed']]
+
+    def test_free_label_grows_to_its_target(self):
+        a = lab('SYNC', 0, 0, 1.6)
+        self.run_fit([a], max_size=3.0)
+        self.assertAlmostEqual(a['size'], 3.0, places=1)
+        self.assertTrue(a['placed'])
+
+    def test_label_shrinks_to_clear_an_obstacle(self):
+        a = lab('QUANTIZE', 0, 0, 1.6)
+        obs = [(3.0, -5, 9, 5)]
+        boxes = self.run_fit([a], obs, max_size=3.0, pad=0.3)
+        self.assertFalse(L.hits(boxes[0], obs[0], 0.29))
+        self.assertLess(a['size'], 3.0)
+
+    def test_overlapping_neighbours_end_with_zero_intersections(self):
+        a, b = lab('SLIP', 0, 0, 2.2), lab('QUANTIZE', 5, 0, 2.2)      # they overlap at their design size
+        boxes = self.run_fit([a, b], max_size=3.0)
+        self.assertEqual(len(boxes), 2)
+        self.assertEqual(clash(boxes, 0.2), [])
+
+    def test_primary_labels_get_the_room_before_secondary_ones(self):
+        sec, pri = lab('-12', 0, 0, 1.4, tier=2), lab('LOW', 0, 0, 1.4, tier=1)
+        self.run_fit([sec, pri], max_size=3.0)
+        self.assertTrue(pri['placed'])
+        self.assertGreater(pri['size'], 2.5)
+
+    def test_alt_text_used_when_the_name_cannot_fit(self):
+        a = lab('PORTABLE', 0, 0, 1.6, min_size=1.5)
+        a['alts'] = ['PORT']
+        obs = [(-3.2, -5, -2.2, 5), (2.2, -5, 3.2, 5)]                  # a 4.4 mm slot
+        boxes = self.run_fit([a], obs, max_size=3.0)
+        self.assertEqual(a['s'], 'PORT')
+        self.assertFalse(any(L.hits(boxes[0], o, 0.19) for o in obs))
+
+    def test_label_nudges_sideways_off_a_blocked_spot(self):
+        a = lab('EQ', 0, 0, 1.6, min_size=1.6, max_nudge=3.0)
+        obs = [(-1.5, -2, 1.5, 2)]
+        boxes = self.run_fit([a], obs, max_size=1.8)
+        self.assertTrue(a['placed'] and (a['cx'], a['cy']) != (0, 0))
+        self.assertFalse(L.hits(boxes[0], obs[0], 0.19))
+
+    def test_secondary_is_dropped_but_primary_failure_is_reported(self):
+        sec, pri = lab('-26', 0, 0, 1.4, tier=2, min_size=1.2), lab('MASTER', 20, 0, 1.6, tier=1, min_size=1.6)
+        block = [(-9, -9, 9, 9), (14, -9, 26, 9)]
+        L.fit([sec, pri], block, measure, max_size=3.0)
+        self.assertFalse(sec['placed'])
+        self.assertFalse(pri['placed'])
+        self.assertEqual([a['s'] for a in L.failed([sec, pri])], ['MASTER'])
 
     def test_cap_text_stays_inside_its_cap(self):
-        a = lab(0, 0, 4, 1.5, inside=(-6, -3, 6, 3))
-        L.grow([a], [(-6, -3, 6, 3)], target=5.0)
-        x0, y0, x1, y1 = L.box(a)
-        self.assertTrue(x0 >= -6 and x1 <= 6 and y0 >= -3 and y1 <= 3, L.box(a))
-        self.assertGreater(a['size'], 2.5)
+        cap = (-6, -3, 6, 3)
+        a = lab('PLAY', 0, 0, 1.5, inside=cap)
+        self.run_fit([a], [cap], max_size=5.0)
+        x0, y0, x1, y1 = measure(a, a['size'], a['s'])
+        self.assertTrue(x0 >= -6 and x1 <= 6 and y0 >= -3 and y1 <= 3)
+        self.assertGreater(a['size'], 3.0)
 
-    def test_a_label_is_never_shrunk(self):
-        a = lab(0, 0, 20, 2.0, inside=(-4, -1, 4, 1))
-        L.grow([a], [], target=4.4)
-        self.assertEqual(a['size'], 2.0)
+    def test_two_cap_labels_never_leave_their_own_cap(self):
+        c1, c2 = (-14, -3, -2, 3), (2, -3, 14, 3)
+        a, b = lab('CUE', -8, 0, 1.5, inside=c1), lab('PLAY', 8, 0, 1.5, inside=c2)
+        boxes = self.run_fit([a, b], [c1, c2], max_size=5.0)
+        self.assertEqual(clash(boxes, 0.2), [])
 
     def test_side_anchors(self):
-        self.assertEqual(L.box(lab(0, 0, 1, 10, 'lm'))[0], 0)
-        self.assertEqual(L.box(lab(0, 0, 1, 10, 'rm'))[2], 0)
+        self.assertEqual(measure(lab('A', 0, 0, 10, anchor='lm'), 10, 'A')[0], 0)
+        self.assertEqual(measure(lab('A', 0, 0, 10, anchor='rm'), 10, 'A')[2], 0)
 
 
 if __name__ == '__main__':

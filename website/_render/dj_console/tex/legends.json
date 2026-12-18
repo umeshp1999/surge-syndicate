@@ -1,1481 +1,4121 @@
 {
  "labels": 294,
- "median_mm_before": 1.55,
- "median_mm_after": 4.29,
- "under_2mm_before": 240,
- "under_2mm_after": 6,
- "at_least_3mm_after": 246,
- "overlaps": 0,
+ "placed": 292,
+ "dropped_secondary": [
+  "TRANS",
+  "PHASER"
+ ],
+ "failed_primary": [],
+ "label_label_overlaps": 0,
+ "label_obstacle_overlaps": 0,
+ "primary_median_mm": 3.6,
+ "primary_min_mm": 2.0,
  "rows": [
   {
    "text": "MIC",
-   "mm_before": 2.4,
-   "mm_after": 4.72
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -251.0,
+   "cy": 123.85,
+   "box": [
+    -254.58,
+    122.07,
+    -247.42,
+    125.27
+   ]
   },
   {
    "text": "EQ",
-   "mm_before": 2.0,
-   "mm_after": 4.24
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -248.97,
+   "cy": 119.55,
+   "box": [
+    -251.66,
+    117.42,
+    -246.41,
+    120.97
+   ]
   },
   {
    "text": "LEVEL",
-   "mm_before": 2.0,
-   "mm_after": 3.44
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -188.87,
+   "cy": 120.05,
+   "box": [
+    -194.63,
+    118.27,
+    -183.11,
+    121.47
+   ]
   },
   {
    "text": "PAD MODE",
-   "mm_before": 1.9,
-   "mm_after": 3.66
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -234.69,
+   "cy": -140.37,
+   "box": [
+    -244.79,
+    -142.15,
+    -224.58,
+    -138.95
+   ]
   },
   {
    "text": "HOT CUE  [DELETE]",
-   "mm_before": 1.7,
-   "mm_after": 3.06
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -234.69,
+   "cy": -222.12,
+   "box": [
+    -251.83,
+    -224.25,
+    -217.54,
+    -220.7
+   ]
   },
   {
    "text": "- REV",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -303.19,
+   "cy": -116.23,
+   "box": [
+    -308.05,
+    -118.01,
+    -298.33,
+    -114.81
+   ]
   },
   {
    "text": "FWD +",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -163.19,
+   "cy": -116.23,
+   "box": [
+    -169.2,
+    -118.01,
+    -157.18,
+    -114.81
+   ]
   },
   {
    "text": "DECK 1",
-   "mm_before": 2.4,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -233.19,
+   "cy": 40.27,
+   "box": [
+    -240.1,
+    38.49,
+    -226.28,
+    41.69
+   ]
   },
   {
    "text": "CALL",
-   "mm_before": 1.6,
-   "mm_after": 2.88
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -204.65,
+   "cy": 59.05,
+   "box": [
+    -209.51,
+    57.27,
+    -199.79,
+    60.47
+   ]
   },
   {
    "text": "LOOP",
-   "mm_before": 1.6,
-   "mm_after": 2.8
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -204.65,
+   "cy": 51.65,
+   "box": [
+    -209.77,
+    49.87,
+    -199.66,
+    53.07
+   ]
   },
   {
    "text": "PAD MODE",
-   "mm_before": 1.9,
-   "mm_after": 3.66
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 230.3,
+   "cy": -140.37,
+   "box": [
+    220.19,
+    -142.15,
+    240.41,
+    -138.95
+   ]
   },
   {
    "text": "HOT CUE  [DELETE]",
-   "mm_before": 1.7,
-   "mm_after": 3.06
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 230.3,
+   "cy": -222.12,
+   "box": [
+    213.15,
+    -224.25,
+    247.45,
+    -220.7
+   ]
   },
   {
    "text": "- REV",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 163.65,
+   "cy": -116.23,
+   "box": [
+    158.79,
+    -118.01,
+    168.51,
+    -114.81
+   ]
   },
   {
    "text": "FWD +",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 303.65,
+   "cy": -116.23,
+   "box": [
+    297.64,
+    -118.01,
+    309.66,
+    -114.81
+   ]
   },
   {
    "text": "DECK 2",
-   "mm_before": 2.4,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 233.65,
+   "cy": 40.27,
+   "box": [
+    226.74,
+    38.49,
+    240.56,
+    41.69
+   ]
   },
   {
    "text": "CALL",
-   "mm_before": 1.6,
-   "mm_after": 2.8
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 263.0,
+   "cy": 59.05,
+   "box": [
+    258.14,
+    57.27,
+    267.87,
+    60.47
+   ]
   },
   {
    "text": "LOOP",
-   "mm_before": 1.6,
-   "mm_after": 2.72
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 263.0,
+   "cy": 51.65,
+   "box": [
+    257.89,
+    49.87,
+    268.0,
+    53.07
+   ]
   },
   {
    "text": "OFF",
-   "mm_before": 1.35,
-   "mm_after": 3.27
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -320.62,
+   "cy": 116.41,
+   "box": [
+    -324.33,
+    114.63,
+    -317.04,
+    117.83
+   ]
   },
   {
    "text": "ON",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -311.62,
+   "cy": 120.01,
+   "box": [
+    -314.56,
+    118.23,
+    -308.68,
+    121.43
+   ]
   },
   {
    "text": "TALK OVER",
-   "mm_before": 1.35,
-   "mm_after": 3.11
+   "tier": 2,
+   "placed": true,
+   "mm": 2.3,
+   "cx": -302.62,
+   "cy": 115.91,
+   "box": [
+    -309.53,
+    114.67,
+    -295.84,
+    116.98
+   ]
   },
   {
    "text": "MIC",
-   "mm_before": 1.7,
-   "mm_after": 5.38
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -311.62,
+   "cy": 126.81,
+   "box": [
+    -315.2,
+    125.03,
+    -308.04,
+    128.23
+   ]
   },
   {
    "text": "LOW",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -264.05,
+   "cy": 119.44,
+   "box": [
+    -268.4,
+    117.85,
+    -259.7,
+    120.87
+   ]
   },
   {
    "text": "-12",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -271.19,
+   "cy": 97.13,
+   "box": [
+    -274.39,
+    95.35,
+    -267.99,
+    98.55
+   ]
   },
   {
    "text": "+12",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -256.91,
+   "cy": 97.13,
+   "box": [
+    -260.37,
+    95.35,
+    -253.46,
+    98.55
+   ]
   },
   {
    "text": "HI",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -233.89,
+   "cy": 119.44,
+   "box": [
+    -235.68,
+    117.85,
+    -232.23,
+    120.69
+   ]
   },
   {
    "text": "-12",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -241.03,
+   "cy": 97.13,
+   "box": [
+    -244.23,
+    95.35,
+    -237.83,
+    98.55
+   ]
   },
   {
    "text": "+12",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -226.75,
+   "cy": 97.13,
+   "box": [
+    -230.21,
+    95.35,
+    -223.3,
+    98.55
+   ]
   },
   {
    "text": "MIC 1",
-   "mm_before": 1.9,
-   "mm_after": 3.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -203.95,
+   "cy": 119.44,
+   "box": [
+    -208.81,
+    117.85,
+    -199.09,
+    120.87
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -211.09,
+   "cy": 97.63,
+   "box": [
+    -213.39,
+    95.67,
+    -208.78,
+    98.34
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -196.81,
+   "cy": 97.13,
+   "box": [
+    -198.22,
+    95.35,
+    -195.53,
+    98.55
+   ]
   },
   {
    "text": "MIC 2",
-   "mm_before": 1.9,
-   "mm_after": 3.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -173.79,
+   "cy": 119.44,
+   "box": [
+    -178.65,
+    117.85,
+    -168.93,
+    120.87
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -180.93,
+   "cy": 97.63,
+   "box": [
+    -183.23,
+    95.67,
+    -178.62,
+    98.34
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -166.65,
+   "cy": 97.13,
+   "box": [
+    -168.06,
+    95.35,
+    -165.37,
+    98.55
+   ]
   },
   {
    "text": "OFF",
-   "mm_before": 1.35,
-   "mm_after": 3.35
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -89.28,
+   "cy": 18.5,
+   "box": [
+    -92.99,
+    16.72,
+    -85.7,
+    19.92
+   ]
   },
   {
    "text": "LINE",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.28,
+   "cy": 22.09,
+   "box": [
+    -84.5,
+    20.32,
+    -76.19,
+    23.52
+   ]
   },
   {
-   "text": "PORTABLE",
-   "mm_before": 1.35,
-   "mm_after": 3.19
+   "text": "PORT",
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": -70.28,
+   "cy": 18.5,
+   "box": [
+    -75.01,
+    16.9,
+    -65.55,
+    19.56
+   ]
   },
   {
    "text": "AUX",
-   "mm_before": 1.7,
-   "mm_after": 5.38
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.28,
+   "cy": 26.89,
+   "box": [
+    -84.5,
+    25.12,
+    -76.19,
+    28.32
+   ]
   },
   {
    "text": "SIGNAL",
-   "mm_before": 1.3,
-   "mm_after": 2.18
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -98.49,
+   "cy": -9.45,
+   "box": [
+    -105.53,
+    -11.23,
+    -91.45,
+    -8.03
+   ]
   },
   {
    "text": "TRIM",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -80.28,
+   "cy": -3.3,
+   "box": [
+    -84.76,
+    -4.9,
+    -75.8,
+    -2.06
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -87.56,
+   "cy": -25.54,
+   "box": [
+    -89.86,
+    -27.5,
+    -85.26,
+    -24.83
+   ]
   },
   {
    "text": "+9",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -73.0,
+   "cy": -26.54,
+   "box": [
+    -75.3,
+    -28.32,
+    -70.82,
+    -25.12
+   ]
   },
   {
    "text": "SOURCE",
-   "mm_before": 2.0,
-   "mm_after": 4.88
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -90.49,
+   "cy": 217.3,
+   "box": [
+    -98.42,
+    215.52,
+    -82.56,
+    218.72
+   ]
   },
   {
    "text": "BROWSE",
-   "mm_before": 2.0,
-   "mm_after": 4.48
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -54.76,
+   "cy": 217.3,
+   "box": [
+    -63.46,
+    215.52,
+    -46.06,
+    218.72
+   ]
   },
   {
    "text": "TAG LIST",
-   "mm_before": 2.0,
-   "mm_after": 4.64
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -18.79,
+   "cy": 217.3,
+   "box": [
+    -27.24,
+    215.52,
+    -10.47,
+    218.72
+   ]
   },
   {
    "text": "PLAYLIST",
-   "mm_before": 2.0,
-   "mm_after": 4.24
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 17.17,
+   "cy": 217.3,
+   "box": [
+    8.08,
+    215.52,
+    26.13,
+    218.72
+   ]
   },
   {
    "text": "SEARCH",
-   "mm_before": 2.0,
-   "mm_after": 4.8
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 53.13,
+   "cy": 217.3,
+   "box": [
+    45.2,
+    215.52,
+    61.06,
+    218.72
+   ]
   },
   {
    "text": "UTILITY",
-   "mm_before": 1.5,
-   "mm_after": 4.78
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 85.85,
+   "cy": 224.61,
+   "box": [
+    78.81,
+    222.83,
+    92.89,
+    226.03
+   ]
   },
   {
    "text": "MENU",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 85.85,
+   "cy": 217.3,
+   "box": [
+    79.96,
+    215.52,
+    91.61,
+    218.72
+   ]
   },
   {
    "text": "BACK",
-   "mm_before": 1.5,
-   "mm_after": 3.42
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 126.92,
+   "cy": 177.62,
+   "box": [
+    121.42,
+    175.84,
+    132.29,
+    179.04
+   ]
   },
   {
    "text": "TAG",
-   "mm_before": 1.5,
-   "mm_after": 4.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 145.48,
+   "cy": 179.62,
+   "box": [
+    141.39,
+    177.84,
+    149.45,
+    181.04
+   ]
   },
   {
    "text": "TRACK",
-   "mm_before": 1.5,
-   "mm_after": 2.78
+   "tier": 1,
+   "placed": true,
+   "mm": 3.2,
+   "cx": 145.48,
+   "cy": 175.62,
+   "box": [
+    139.47,
+    174.02,
+    151.37,
+    176.69
+   ]
   },
   {
    "text": "TRACK",
-   "mm_before": 1.5,
-   "mm_after": 2.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 130.86,
+   "cy": 118.83,
+   "box": [
+    124.59,
+    117.23,
+    137.13,
+    120.25
+   ]
   },
   {
    "text": "FILTER",
-   "mm_before": 1.5,
-   "mm_after": 2.7
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 130.86,
+   "cy": 114.83,
+   "box": [
+    124.97,
+    113.23,
+    136.75,
+    116.07
+   ]
   },
   {
    "text": "SHORT",
-   "mm_before": 1.5,
-   "mm_after": 2.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 146.41,
+   "cy": 118.83,
+   "box": [
+    140.01,
+    117.23,
+    152.68,
+    120.25
+   ]
   },
   {
    "text": "CUT",
-   "mm_before": 1.5,
-   "mm_after": 4.3
+   "tier": 1,
+   "placed": true,
+   "mm": 3.2,
+   "cx": 146.41,
+   "cy": 114.83,
+   "box": [
+    142.7,
+    113.23,
+    149.99,
+    115.9
+   ]
   },
   {
    "text": "1",
-   "mm_before": 1.55,
-   "mm_after": 4.91
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 132.02,
+   "cy": 96.64,
+   "box": [
+    130.61,
+    94.86,
+    133.3,
+    98.06
+   ]
   },
   {
    "text": "2",
-   "mm_before": 1.55,
-   "mm_after": 4.91
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 146.64,
+   "cy": 96.64,
+   "box": [
+    145.23,
+    94.86,
+    147.92,
+    98.06
+   ]
   },
   {
    "text": "USB STOP",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 254.3,
+   "cy": 98.39,
+   "box": [
+    244.57,
+    96.61,
+    263.9,
+    99.81
+   ]
   },
   {
    "text": "USB STOP",
-   "mm_before": 1.65,
-   "mm_after": 4.29
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 297.93,
+   "cy": 98.39,
+   "box": [
+    288.2,
+    96.61,
+    307.53,
+    99.81
+   ]
   },
   {
    "text": "MASTER REC",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": 126.69,
+   "box": [
+    322.87,
+    124.91,
+    347.56,
+    128.11
+   ]
   },
   {
    "text": "WAKE UP",
-   "mm_before": 1.4,
-   "mm_after": 4.44
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": 110.98,
+   "box": [
+    326.32,
+    109.2,
+    344.24,
+    112.4
+   ]
   },
   {
    "text": "TRACK MARK",
-   "mm_before": 1.65,
-   "mm_after": 4.13
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": 98.39,
+   "box": [
+    322.61,
+    96.61,
+    347.82,
+    99.81
+   ]
   },
   {
    "text": "IN / 4 BEAT",
-   "mm_before": 1.65,
-   "mm_after": 4.45
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -314.86,
+   "cy": 71.7,
+   "box": [
+    -324.97,
+    69.92,
+    -304.75,
+    73.12
+   ]
   },
   {
    "text": "IN ADJUST",
-   "mm_before": 1.4,
-   "mm_after": 2.84
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -314.86,
+   "cy": 47.16,
+   "box": [
+    -324.97,
+    45.39,
+    -304.75,
+    48.59
+   ]
   },
   {
    "text": "OUT",
-   "mm_before": 1.65,
-   "mm_after": 4.53
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -289.57,
+   "cy": 71.7,
+   "box": [
+    -293.66,
+    69.92,
+    -285.6,
+    73.12
+   ]
   },
   {
    "text": "OUT ADJUST",
-   "mm_before": 1.4,
-   "mm_after": 2.84
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -289.57,
+   "cy": 47.16,
+   "box": [
+    -301.73,
+    45.39,
+    -277.41,
+    48.59
+   ]
   },
   {
    "text": "RELOOP / EXIT",
-   "mm_before": 1.65,
-   "mm_after": 4.29
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -258.02,
+   "cy": 69.14,
+   "box": [
+    -271.07,
+    67.36,
+    -245.1,
+    70.56
+   ]
   },
   {
    "text": "CUE/LOOP CALL",
-   "mm_before": 1.65,
-   "mm_after": 4.21
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -204.65,
+   "cy": 67.73,
+   "box": [
+    -219.37,
+    65.95,
+    -190.06,
+    69.15
+   ]
   },
   {
    "text": "1/2X",
-   "mm_before": 1.4,
-   "mm_after": 2.52
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -215.32,
+   "cy": 51.57,
+   "box": [
+    -219.93,
+    49.8,
+    -210.84,
+    53.0
+   ]
   },
   {
    "text": "<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -215.32,
+   "cy": 59.05,
+   "box": [
+    -216.34,
+    57.27,
+    -214.3,
+    60.29
+   ]
   },
   {
    "text": "2X",
-   "mm_before": 1.4,
-   "mm_after": 3.96
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -193.98,
+   "cy": 51.57,
+   "box": [
+    -196.67,
+    49.8,
+    -191.29,
+    53.0
+   ]
   },
   {
    "text": ">",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -193.98,
+   "cy": 59.05,
+   "box": [
+    -195.0,
+    57.27,
+    -192.96,
+    60.29
+   ]
   },
   {
    "text": "DELETE",
-   "mm_before": 1.65,
-   "mm_after": 3.17
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -170.77,
+   "cy": 69.14,
+   "box": [
+    -178.06,
+    67.36,
+    -163.6,
+    70.56
+   ]
   },
   {
    "text": "MEMORY",
-   "mm_before": 1.65,
-   "mm_after": 3.09
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -150.59,
+   "cy": 66.83,
+   "box": [
+    -159.29,
+    65.05,
+    -141.89,
+    68.25
+   ]
   },
   {
    "text": "SLIP",
-   "mm_before": 1.65,
-   "mm_after": 4.77
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.75,
+   "cy": 36.66,
+   "box": [
+    -339.84,
+    34.88,
+    -331.66,
+    38.08
+   ]
   },
   {
    "text": "QUANTIZE",
-   "mm_before": 1.65,
-   "mm_after": 4.77
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -309.3,
+   "cy": 36.66,
+   "box": [
+    -319.03,
+    34.53,
+    -299.7,
+    38.08
+   ]
   },
   {
    "text": "DIRECTION",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.98,
+   "cy": 9.05,
+   "box": [
+    -346.09,
+    7.27,
+    -325.87,
+    10.47
+   ]
   },
   {
    "text": "REV",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.98,
+   "cy": 0.35,
+   "box": [
+    -339.82,
+    -1.43,
+    -332.14,
+    1.77
+   ]
   },
   {
    "text": "TRACK SEARCH",
-   "mm_before": 1.65,
-   "mm_after": 3.97
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.75,
+   "cy": -24.59,
+   "box": [
+    -350.59,
+    -26.36,
+    -321.03,
+    -23.16
+   ]
   },
   {
    "text": "|<<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -344.1,
+   "cy": -35.15,
+   "box": [
+    -346.28,
+    -37.28,
+    -341.92,
+    -33.73
+   ]
   },
   {
    "text": ">>|",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -327.39,
+   "cy": -35.15,
+   "box": [
+    -329.57,
+    -37.28,
+    -325.21,
+    -33.73
+   ]
   },
   {
    "text": "SEARCH",
-   "mm_before": 1.65,
-   "mm_after": 4.93
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.75,
+   "cy": -54.52,
+   "box": [
+    -343.68,
+    -56.29,
+    -327.81,
+    -53.09
+   ]
   },
   {
    "text": "<<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -344.1,
+   "cy": -65.08,
+   "box": [
+    -346.02,
+    -66.86,
+    -342.18,
+    -63.84
+   ]
   },
   {
    "text": ">>",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -327.39,
+   "cy": -65.08,
+   "box": [
+    -329.31,
+    -66.86,
+    -325.47,
+    -63.84
+   ]
   },
   {
    "text": "SHIFT",
-   "mm_before": 2.0,
-   "mm_after": 4.56
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -335.75,
+   "cy": -101.98,
+   "box": [
+    -341.25,
+    -103.76,
+    -330.25,
+    -100.56
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 4.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -329.48,
+   "cy": -151.86,
+   "box": [
+    -333.45,
+    -153.64,
+    -325.51,
+    -150.44
+   ]
   },
   {
    "text": "PLAY / PAUSE",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -329.48,
+   "cy": -177.74,
+   "box": [
+    -342.4,
+    -179.52,
+    -316.68,
+    -176.32
+   ]
   },
   {
    "text": "BEAT SYNC",
-   "mm_before": 1.65,
-   "mm_after": 4.13
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -132.38,
+   "cy": -17.16,
+   "box": [
+    -142.87,
+    -18.76,
+    -121.88,
+    -15.74
+   ]
   },
   {
    "text": "INST.DOUBLES",
-   "mm_before": 1.4,
-   "mm_after": 2.52
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": -140.38,
+   "cy": -36.2,
+   "box": [
+    -152.79,
+    -37.8,
+    -128.1,
+    -35.13
+   ]
   },
   {
    "text": "SYNC",
-   "mm_before": 2.0,
-   "mm_after": 2.24
+   "tier": 1,
+   "placed": true,
+   "mm": 3.1,
+   "cx": -140.38,
+   "cy": -27.03,
+   "box": [
+    -145.24,
+    -28.63,
+    -135.65,
+    -25.96
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.45,
-   "mm_after": 1.53
+   "tier": 1,
+   "placed": true,
+   "mm": 2.0,
+   "cx": -124.37,
+   "cy": -27.03,
+   "box": [
+    -128.98,
+    -28.1,
+    -119.76,
+    -26.14
+   ]
   },
   {
    "text": "TEMPO",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": -49.65,
+   "box": [
+    -139.04,
+    -51.43,
+    -125.48,
+    -48.23
+   ]
   },
   {
    "text": "6/10/16/WIDE",
-   "mm_before": 1.4,
-   "mm_after": 4.2
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": -65.36,
+   "box": [
+    -145.44,
+    -67.14,
+    -119.08,
+    -63.94
+   ]
   },
   {
    "text": "MASTER TEMPO",
-   "mm_before": 1.65,
-   "mm_after": 3.57
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": -71.92,
+   "box": [
+    -147.49,
+    -73.7,
+    -117.03,
+    -70.5
+   ]
   },
   {
    "text": "TEMPO",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": -218.21,
+   "box": [
+    -139.04,
+    -219.98,
+    -125.48,
+    -216.78
+   ]
   },
   {
    "text": "+",
-   "mm_before": 2.4,
-   "mm_after": 5.04
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -141.76,
+   "cy": -99.47,
+   "box": [
+    -142.78,
+    -101.07,
+    -140.86,
+    -98.59
+   ]
   },
   {
    "text": "\u2013",
-   "mm_before": 2.4,
-   "mm_after": 5.04
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -141.76,
+   "cy": -211.21,
+   "box": [
+    -142.66,
+    -212.98,
+    -140.99,
+    -211.38
+   ]
   },
   {
    "text": "JOG ADJUST",
-   "mm_before": 1.9,
-   "mm_after": 3.34
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -168.69,
+   "cy": 39.16,
+   "box": [
+    -180.08,
+    37.57,
+    -157.43,
+    40.59
+   ]
   },
   {
    "text": "LIGHT",
-   "mm_before": 1.35,
-   "mm_after": 2.95
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -175.97,
+   "cy": 15.93,
+   "box": [
+    -181.47,
+    14.15,
+    -170.6,
+    17.35
+   ]
   },
   {
    "text": "HEAVY",
-   "mm_before": 1.35,
-   "mm_after": 2.95
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -161.41,
+   "cy": 16.43,
+   "box": [
+    -167.68,
+    14.83,
+    -155.14,
+    17.67
+   ]
   },
   {
    "text": "VINYL SPEED ADJ.",
-   "mm_before": 1.65,
-   "mm_after": 3.09
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": 36.89,
+   "box": [
+    -149.02,
+    35.11,
+    -115.5,
+    38.31
+   ]
   },
   {
    "text": "JOG MODE",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": 9.05,
+   "box": [
+    -142.24,
+    7.27,
+    -122.41,
+    10.47
+   ]
   },
   {
    "text": "VINYL",
-   "mm_before": 2.0,
-   "mm_after": 4.64
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -132.26,
+   "cy": 0.35,
+   "box": [
+    -137.89,
+    -1.43,
+    -126.63,
+    1.77
+   ]
   },
   {
    "text": "GATE CUE",
-   "mm_before": 1.45,
-   "mm_after": 3.77
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -279.83,
+   "cy": -156.08,
+   "box": [
+    -289.3,
+    -157.86,
+    -270.49,
+    -154.66
+   ]
   },
   {
    "text": "HOT CUE",
-   "mm_before": 1.55,
-   "mm_after": 3.71
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -279.83,
+   "cy": -149.77,
+   "box": [
+    -288.15,
+    -151.55,
+    -271.64,
+    -148.35
+   ]
   },
   {
    "text": "BEAT LOOP 2",
-   "mm_before": 1.45,
-   "mm_after": 3.29
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -249.73,
+   "cy": -156.08,
+   "box": [
+    -261.89,
+    -157.86,
+    -237.7,
+    -154.66
+   ]
   },
   {
    "text": "BEAT LOOP",
-   "mm_before": 1.55,
-   "mm_after": 2.91
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -249.73,
+   "cy": -149.77,
+   "box": [
+    -260.22,
+    -151.55,
+    -239.24,
+    -148.35
+   ]
   },
   {
    "text": "RELEASE FX",
-   "mm_before": 1.45,
-   "mm_after": 3.13
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -219.64,
+   "cy": -156.08,
+   "box": [
+    -231.03,
+    -157.86,
+    -208.25,
+    -154.66
+   ]
   },
   {
    "text": "SLIP LOOP",
-   "mm_before": 1.55,
-   "mm_after": 3.23
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -219.64,
+   "cy": -149.77,
+   "box": [
+    -229.11,
+    -151.55,
+    -210.3,
+    -148.35
+   ]
   },
   {
    "text": "BEAT JUMP 2",
-   "mm_before": 1.45,
-   "mm_after": 3.13
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -189.54,
+   "cy": -156.08,
+   "box": [
+    -202.08,
+    -157.86,
+    -177.0,
+    -154.66
+   ]
   },
   {
    "text": "BEAT JUMP",
-   "mm_before": 1.55,
-   "mm_after": 2.83
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -189.54,
+   "cy": -149.77,
+   "box": [
+    -200.55,
+    -151.55,
+    -178.66,
+    -148.35
+   ]
   },
   {
    "text": "IN / 4 BEAT",
-   "mm_before": 1.65,
-   "mm_after": 4.45
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 152.68,
+   "cy": 71.7,
+   "box": [
+    142.57,
+    69.92,
+    162.79,
+    73.12
+   ]
   },
   {
    "text": "IN ADJUST",
-   "mm_before": 1.4,
-   "mm_after": 2.84
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 152.68,
+   "cy": 47.16,
+   "box": [
+    142.57,
+    45.39,
+    162.79,
+    48.59
+   ]
   },
   {
    "text": "OUT",
-   "mm_before": 1.65,
-   "mm_after": 4.53
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 177.97,
+   "cy": 71.7,
+   "box": [
+    173.88,
+    69.92,
+    181.94,
+    73.12
+   ]
   },
   {
    "text": "OUT ADJUST",
-   "mm_before": 1.4,
-   "mm_after": 2.84
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 177.97,
+   "cy": 47.16,
+   "box": [
+    165.81,
+    45.39,
+    190.13,
+    48.59
+   ]
   },
   {
    "text": "RELOOP / EXIT",
-   "mm_before": 1.65,
-   "mm_after": 4.13
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 208.59,
+   "cy": 69.14,
+   "box": [
+    195.54,
+    67.36,
+    221.51,
+    70.56
+   ]
   },
   {
    "text": "CUE/LOOP CALL",
-   "mm_before": 1.65,
-   "mm_after": 4.21
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 263.0,
+   "cy": 67.73,
+   "box": [
+    248.29,
+    65.95,
+    277.59,
+    69.15
+   ]
   },
   {
    "text": "1/2X",
-   "mm_before": 1.4,
-   "mm_after": 2.6
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 252.45,
+   "cy": 51.57,
+   "box": [
+    248.1,
+    49.98,
+    256.67,
+    53.0
+   ]
   },
   {
    "text": "<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 252.45,
+   "cy": 59.05,
+   "box": [
+    251.43,
+    57.27,
+    253.47,
+    60.29
+   ]
   },
   {
    "text": "2X",
-   "mm_before": 1.4,
-   "mm_after": 4.04
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 273.56,
+   "cy": 51.57,
+   "box": [
+    270.87,
+    49.8,
+    276.25,
+    53.0
+   ]
   },
   {
    "text": ">",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 273.56,
+   "cy": 59.05,
+   "box": [
+    272.54,
+    57.27,
+    274.58,
+    60.29
+   ]
   },
   {
    "text": "DELETE",
-   "mm_before": 1.65,
-   "mm_after": 3.09
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 297.0,
+   "cy": 69.14,
+   "box": [
+    289.71,
+    67.36,
+    304.17,
+    70.56
+   ]
   },
   {
    "text": "MEMORY",
-   "mm_before": 1.65,
-   "mm_after": 3.09
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 316.95,
+   "cy": 66.83,
+   "box": [
+    308.25,
+    65.05,
+    325.65,
+    68.25
+   ]
   },
   {
    "text": "SLIP",
-   "mm_before": 1.65,
-   "mm_after": 4.77
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": 36.66,
+   "box": [
+    127.47,
+    34.88,
+    135.65,
+    38.08
+   ]
   },
   {
    "text": "QUANTIZE",
-   "mm_before": 1.65,
-   "mm_after": 4.77
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 158.01,
+   "cy": 36.66,
+   "box": [
+    148.28,
+    34.53,
+    167.61,
+    38.08
+   ]
   },
   {
    "text": "DIRECTION",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": 9.05,
+   "box": [
+    121.45,
+    7.27,
+    141.67,
+    10.47
+   ]
   },
   {
    "text": "REV",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": 0.35,
+   "box": [
+    127.72,
+    -1.43,
+    135.4,
+    1.77
+   ]
   },
   {
    "text": "TRACK SEARCH",
-   "mm_before": 1.65,
-   "mm_after": 3.89
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": -24.59,
+   "box": [
+    116.72,
+    -26.36,
+    146.28,
+    -23.16
+   ]
   },
   {
    "text": "|<<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 123.21,
+   "cy": -35.15,
+   "box": [
+    121.03,
+    -37.28,
+    125.39,
+    -33.73
+   ]
   },
   {
    "text": ">>|",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 139.91,
+   "cy": -35.15,
+   "box": [
+    137.73,
+    -37.28,
+    142.09,
+    -33.73
+   ]
   },
   {
    "text": "SEARCH",
-   "mm_before": 1.65,
-   "mm_after": 4.93
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": -54.52,
+   "box": [
+    123.63,
+    -56.29,
+    139.49,
+    -53.09
+   ]
   },
   {
    "text": "<<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 123.21,
+   "cy": -65.08,
+   "box": [
+    121.29,
+    -66.86,
+    125.13,
+    -63.84
+   ]
   },
   {
    "text": ">>",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 139.91,
+   "cy": -65.08,
+   "box": [
+    137.99,
+    -66.86,
+    141.83,
+    -63.84
+   ]
   },
   {
    "text": "SHIFT",
-   "mm_before": 2.0,
-   "mm_after": 4.56
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 131.56,
+   "cy": -101.98,
+   "box": [
+    126.06,
+    -103.76,
+    137.06,
+    -100.56
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 4.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 138.06,
+   "cy": -151.86,
+   "box": [
+    134.09,
+    -153.64,
+    142.03,
+    -150.44
+   ]
   },
   {
    "text": "PLAY / PAUSE",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 138.06,
+   "cy": -177.74,
+   "box": [
+    125.14,
+    -179.52,
+    150.86,
+    -176.32
+   ]
   },
   {
    "text": "BEAT SYNC",
-   "mm_before": 1.65,
-   "mm_after": 4.13
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 335.16,
+   "cy": -17.16,
+   "box": [
+    324.67,
+    -18.76,
+    345.66,
+    -15.74
+   ]
   },
   {
    "text": "INST.DOUBLES",
-   "mm_before": 1.4,
-   "mm_after": 2.68
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": 327.39,
+   "cy": -36.2,
+   "box": [
+    314.98,
+    -37.8,
+    339.67,
+    -35.13
+   ]
   },
   {
    "text": "SYNC",
-   "mm_before": 2.0,
-   "mm_after": 2.24
+   "tier": 1,
+   "placed": true,
+   "mm": 3.1,
+   "cx": 327.39,
+   "cy": -27.03,
+   "box": [
+    322.53,
+    -28.63,
+    332.12,
+    -25.96
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.45,
-   "mm_after": 1.53
+   "tier": 1,
+   "placed": true,
+   "mm": 2.0,
+   "cx": 342.94,
+   "cy": -27.03,
+   "box": [
+    338.33,
+    -28.1,
+    347.55,
+    -26.14
+   ]
   },
   {
    "text": "TEMPO",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": -49.65,
+   "box": [
+    328.5,
+    -51.43,
+    342.06,
+    -48.23
+   ]
   },
   {
    "text": "6/10/16/WIDE",
-   "mm_before": 1.4,
-   "mm_after": 4.36
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": -65.36,
+   "box": [
+    322.1,
+    -67.14,
+    348.46,
+    -63.94
+   ]
   },
   {
    "text": "MASTER TEMPO",
-   "mm_before": 1.65,
-   "mm_after": 3.73
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 335.28,
+   "cy": -71.92,
+   "box": [
+    320.05,
+    -73.7,
+    350.51,
+    -70.5
+   ]
   },
   {
    "text": "TEMPO",
-   "mm_before": 2.0,
-   "mm_after": 5.36
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 334.59,
+   "cy": -218.21,
+   "box": [
+    327.81,
+    -219.98,
+    341.37,
+    -216.78
+   ]
   },
   {
    "text": "+",
-   "mm_before": 2.4,
-   "mm_after": 5.04
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 325.09,
+   "cy": -99.47,
+   "box": [
+    324.07,
+    -101.07,
+    325.99,
+    -98.59
+   ]
   },
   {
    "text": "\u2013",
-   "mm_before": 2.4,
-   "mm_after": 5.04
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 325.09,
+   "cy": -211.21,
+   "box": [
+    324.19,
+    -212.98,
+    325.86,
+    -211.38
+   ]
   },
   {
    "text": "JOG ADJUST",
-   "mm_before": 1.9,
-   "mm_after": 3.34
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 298.16,
+   "cy": 39.16,
+   "box": [
+    286.77,
+    37.57,
+    309.42,
+    40.59
+   ]
   },
   {
    "text": "LIGHT",
-   "mm_before": 1.35,
-   "mm_after": 2.95
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 290.88,
+   "cy": 15.93,
+   "box": [
+    285.38,
+    14.15,
+    296.25,
+    17.35
+   ]
   },
   {
    "text": "HEAVY",
-   "mm_before": 1.35,
-   "mm_after": 2.95
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 305.44,
+   "cy": 16.43,
+   "box": [
+    299.17,
+    14.83,
+    311.71,
+    17.67
+   ]
   },
   {
    "text": "VINYL SPEED ADJ.",
-   "mm_before": 1.65,
-   "mm_after": 3.09
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 334.59,
+   "cy": 36.89,
+   "box": [
+    317.83,
+    35.11,
+    351.35,
+    38.31
+   ]
   },
   {
    "text": "JOG MODE",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 334.59,
+   "cy": 9.05,
+   "box": [
+    324.61,
+    7.27,
+    344.44,
+    10.47
+   ]
   },
   {
    "text": "VINYL",
-   "mm_before": 2.0,
-   "mm_after": 4.64
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 334.59,
+   "cy": 0.35,
+   "box": [
+    328.96,
+    -1.43,
+    340.22,
+    1.77
+   ]
   },
   {
    "text": "GATE CUE",
-   "mm_before": 1.45,
-   "mm_after": 3.77
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 185.16,
+   "cy": -156.08,
+   "box": [
+    175.69,
+    -157.86,
+    194.5,
+    -154.66
+   ]
   },
   {
    "text": "HOT CUE",
-   "mm_before": 1.55,
-   "mm_after": 3.71
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 185.16,
+   "cy": -149.77,
+   "box": [
+    176.84,
+    -151.55,
+    193.35,
+    -148.35
+   ]
   },
   {
    "text": "BEAT LOOP 2",
-   "mm_before": 1.45,
-   "mm_after": 3.29
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 215.25,
+   "cy": -156.08,
+   "box": [
+    203.09,
+    -157.86,
+    227.28,
+    -154.66
+   ]
   },
   {
    "text": "BEAT LOOP",
-   "mm_before": 1.55,
-   "mm_after": 2.91
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 215.25,
+   "cy": -149.77,
+   "box": [
+    204.76,
+    -151.55,
+    225.74,
+    -148.35
+   ]
   },
   {
    "text": "RELEASE FX",
-   "mm_before": 1.45,
-   "mm_after": 3.13
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 245.35,
+   "cy": -156.08,
+   "box": [
+    233.96,
+    -157.86,
+    256.74,
+    -154.66
+   ]
   },
   {
    "text": "SLIP LOOP",
-   "mm_before": 1.55,
-   "mm_after": 3.23
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 245.35,
+   "cy": -149.77,
+   "box": [
+    235.88,
+    -151.55,
+    254.69,
+    -148.35
+   ]
   },
   {
    "text": "BEAT JUMP 2",
-   "mm_before": 1.45,
-   "mm_after": 3.13
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 275.44,
+   "cy": -156.08,
+   "box": [
+    262.9,
+    -157.86,
+    287.98,
+    -154.66
+   ]
   },
   {
    "text": "BEAT JUMP",
-   "mm_before": 1.55,
-   "mm_after": 2.83
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 275.44,
+   "cy": -149.77,
+   "box": [
+    264.43,
+    -151.55,
+    286.32,
+    -148.35
+   ]
   },
   {
    "text": "DECK",
-   "mm_before": 1.35,
-   "mm_after": 3.67
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -89.28,
+   "cy": 45.63,
+   "box": [
+    -94.65,
+    43.86,
+    -84.03,
+    47.06
+   ]
   },
   {
    "text": "LINE",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -80.28,
+   "cy": 49.73,
+   "box": [
+    -84.25,
+    48.14,
+    -76.44,
+    50.98
+   ]
   },
   {
    "text": "PHONO",
-   "mm_before": 1.35,
-   "mm_after": 3.59
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -71.28,
+   "cy": 45.63,
+   "box": [
+    -78.19,
+    43.86,
+    -64.5,
+    47.06
+   ]
   },
   {
    "text": "INPUT",
-   "mm_before": 1.7,
-   "mm_after": 5.38
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.28,
+   "cy": 54.03,
+   "box": [
+    -86.04,
+    52.26,
+    -74.52,
+    55.46
+   ]
   },
   {
    "text": "TRIM",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -35.04,
+   "cy": 51.68,
+   "box": [
+    -39.52,
+    50.09,
+    -30.56,
+    52.93
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.07
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -42.32,
+   "cy": 29.45,
+   "box": [
+    -44.62,
+    27.49,
+    -40.02,
+    30.16
+   ]
   },
   {
    "text": "+9",
-   "mm_before": 1.35,
-   "mm_after": 4.15
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -27.76,
+   "cy": 28.45,
+   "box": [
+    -30.06,
+    26.67,
+    -25.58,
+    29.87
+   ]
   },
   {
    "text": "HI",
-   "mm_before": 1.9,
-   "mm_after": 3.74
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -35.04,
+   "cy": 26.63,
+   "box": [
+    -36.83,
+    25.03,
+    -33.38,
+    27.87
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -43.11,
+   "cy": 2.54,
+   "box": [
+    -46.31,
+    0.76,
+    -39.91,
+    3.96
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -27.47,
+   "cy": 2.54,
+   "box": [
+    -29.77,
+    0.76,
+    -25.29,
+    3.96
+   ]
   },
   {
    "text": "MID",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -35.04,
+   "cy": -0.98,
+   "box": [
+    -38.5,
+    -2.58,
+    -31.71,
+    0.26
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": -42.61,
+   "cy": -24.57,
+   "box": [
+    -45.56,
+    -26.17,
+    -39.8,
+    -23.51
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -26.97,
+   "cy": -25.07,
+   "box": [
+    -29.27,
+    -26.85,
+    -24.79,
+    -23.65
+   ]
   },
   {
    "text": "LOW",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -35.04,
+   "cy": -28.82,
+   "box": [
+    -39.39,
+    -30.42,
+    -30.69,
+    -27.4
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -42.61,
+   "cy": -52.91,
+   "box": [
+    -45.81,
+    -54.69,
+    -39.41,
+    -51.49
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -27.47,
+   "cy": -52.91,
+   "box": [
+    -29.77,
+    -54.69,
+    -25.29,
+    -51.49
+   ]
   },
   {
    "text": "COLOR",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -35.04,
+   "cy": -58.99,
+   "box": [
+    -41.18,
+    -60.58,
+    -28.9,
+    -57.56
+   ]
   },
   {
    "text": "LOW",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": -44.36,
+   "cy": -88.2,
+   "box": [
+    -48.58,
+    -89.8,
+    -40.26,
+    -87.13
+   ]
   },
   {
    "text": "HI",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -25.72,
+   "cy": -88.2,
+   "box": [
+    -27.51,
+    -89.8,
+    -24.06,
+    -86.96
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -35.04,
+   "cy": -98.73,
+   "box": [
+    -39.01,
+    -100.51,
+    -31.07,
+    -97.31
+   ]
   },
   {
    "text": "1",
-   "mm_before": 5.0,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -35.04,
+   "cy": -112.74,
+   "box": [
+    -36.45,
+    -114.51,
+    -33.76,
+    -111.31
+   ]
   },
   {
    "text": "DECK",
-   "mm_before": 1.35,
-   "mm_after": 3.67
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 70.82,
+   "cy": 45.63,
+   "box": [
+    65.45,
+    43.86,
+    76.07,
+    47.06
+   ]
   },
   {
    "text": "LINE",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 79.82,
+   "cy": 49.73,
+   "box": [
+    75.85,
+    48.14,
+    83.66,
+    50.98
+   ]
   },
   {
    "text": "PHONO",
-   "mm_before": 1.35,
-   "mm_after": 3.59
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 88.82,
+   "cy": 45.63,
+   "box": [
+    81.91,
+    43.86,
+    95.6,
+    47.06
+   ]
   },
   {
    "text": "INPUT",
-   "mm_before": 1.7,
-   "mm_after": 5.38
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 79.82,
+   "cy": 54.03,
+   "box": [
+    74.06,
+    52.26,
+    85.58,
+    55.46
+   ]
   },
   {
    "text": "TRIM",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 34.8,
+   "cy": 51.68,
+   "box": [
+    30.32,
+    50.09,
+    39.28,
+    52.93
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.07
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 27.52,
+   "cy": 29.45,
+   "box": [
+    25.22,
+    27.49,
+    29.82,
+    30.16
+   ]
   },
   {
    "text": "+9",
-   "mm_before": 1.35,
-   "mm_after": 4.15
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 42.08,
+   "cy": 28.45,
+   "box": [
+    39.78,
+    26.67,
+    44.26,
+    29.87
+   ]
   },
   {
    "text": "HI",
-   "mm_before": 1.9,
-   "mm_after": 3.74
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 34.8,
+   "cy": 26.63,
+   "box": [
+    33.01,
+    25.03,
+    36.46,
+    27.87
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 26.73,
+   "cy": 2.54,
+   "box": [
+    23.53,
+    0.76,
+    29.93,
+    3.96
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 42.37,
+   "cy": 2.54,
+   "box": [
+    40.07,
+    0.76,
+    44.55,
+    3.96
+   ]
   },
   {
    "text": "MID",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 34.8,
+   "cy": -0.98,
+   "box": [
+    31.34,
+    -2.58,
+    38.13,
+    0.26
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": 27.23,
+   "cy": -24.57,
+   "box": [
+    24.28,
+    -26.17,
+    30.04,
+    -23.51
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 42.87,
+   "cy": -25.07,
+   "box": [
+    40.57,
+    -26.85,
+    45.05,
+    -23.65
+   ]
   },
   {
    "text": "LOW",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 34.8,
+   "cy": -28.82,
+   "box": [
+    30.45,
+    -30.42,
+    39.15,
+    -27.4
+   ]
   },
   {
    "text": "-26",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 27.23,
+   "cy": -52.91,
+   "box": [
+    24.03,
+    -54.69,
+    30.43,
+    -51.49
+   ]
   },
   {
    "text": "+6",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 42.37,
+   "cy": -52.91,
+   "box": [
+    40.07,
+    -54.69,
+    44.55,
+    -51.49
+   ]
   },
   {
    "text": "COLOR",
-   "mm_before": 1.9,
-   "mm_after": 4.94
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 34.8,
+   "cy": -58.99,
+   "box": [
+    28.66,
+    -60.58,
+    40.94,
+    -57.56
+   ]
   },
   {
    "text": "LOW",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.2,
+   "cx": 25.48,
+   "cy": -88.2,
+   "box": [
+    21.26,
+    -89.8,
+    29.58,
+    -87.13
+   ]
   },
   {
    "text": "HI",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 44.12,
+   "cy": -88.2,
+   "box": [
+    42.33,
+    -89.8,
+    45.78,
+    -86.96
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 34.8,
+   "cy": -98.73,
+   "box": [
+    30.83,
+    -100.51,
+    38.77,
+    -97.31
+   ]
   },
   {
    "text": "2",
-   "mm_before": 5.0,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 34.8,
+   "cy": -112.74,
+   "box": [
+    33.39,
+    -114.51,
+    36.08,
+    -111.31
+   ]
   },
   {
    "text": "LEVEL",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -0.23,
+   "cy": 52.15,
+   "box": [
+    -5.73,
+    50.55,
+    5.14,
+    53.39
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.8,
+   "cy": 29.06,
+   "box": [
+    -10.11,
+    27.1,
+    -5.5,
+    29.77
+   ]
   },
   {
    "text": "+5",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 7.34,
+   "cy": 28.56,
+   "box": [
+    5.17,
+    26.96,
+    9.39,
+    29.8
+   ]
   },
   {
    "text": "CLIP",
-   "mm_before": 1.3,
-   "mm_after": 4.1
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -0.23,
+   "cy": 14.75,
+   "box": [
+    -4.32,
+    12.97,
+    3.86,
+    16.17
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -0.23,
+   "cy": -91.19,
+   "box": [
+    -8.42,
+    -92.97,
+    7.96,
+    -89.77
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -0.23,
+   "cy": -98.73,
+   "box": [
+    -4.2,
+    -100.51,
+    3.74,
+    -97.31
+   ]
   },
   {
    "text": "THRU",
-   "mm_before": 1.35,
-   "mm_after": 3.67
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -9.23,
+   "cy": -139.29,
+   "box": [
+    -14.6,
+    -141.06,
+    -3.98,
+    -137.86
+   ]
   },
   {
    "text": "SMOOTH",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -0.23,
+   "cy": -135.19,
+   "box": [
+    -8.29,
+    -136.78,
+    7.83,
+    -133.76
+   ]
   },
   {
    "text": "SHARP",
-   "mm_before": 1.35,
-   "mm_after": 3.59
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 8.77,
+   "cy": -139.29,
+   "box": [
+    2.12,
+    -141.06,
+    15.42,
+    -137.86
+   ]
   },
   {
    "text": "CROSSFADER CURVE",
-   "mm_before": 1.7,
-   "mm_after": 3.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -0.23,
+   "cy": -155.69,
+   "box": [
+    -20.06,
+    -157.47,
+    19.6,
+    -154.27
+   ]
   },
   {
    "text": "< A",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -33.23,
+   "cy": -209.64,
+   "box": [
+    -36.05,
+    -211.42,
+    -30.54,
+    -208.22
+   ]
   },
   {
    "text": "B >",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 32.77,
+   "cy": -209.64,
+   "box": [
+    29.95,
+    -211.42,
+    35.46,
+    -208.22
+   ]
   },
   {
    "text": "SPACE",
-   "mm_before": 1.55,
-   "mm_after": 2.35
+   "tier": 1,
+   "placed": true,
+   "mm": 3.1,
+   "cx": -97.22,
+   "cy": -65.32,
+   "box": [
+    -102.85,
+    -66.92,
+    -91.59,
+    -64.25
+   ]
   },
   {
    "text": "DUB",
-   "mm_before": 1.55,
-   "mm_after": 3.71
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.51,
+   "cy": -63.32,
+   "box": [
+    -84.73,
+    -65.1,
+    -76.29,
+    -61.9
+   ]
   },
   {
    "text": "ECHO",
-   "mm_before": 1.55,
-   "mm_after": 2.91
+   "tier": 1,
+   "placed": true,
+   "mm": 3.2,
+   "cx": -80.51,
+   "cy": -67.32,
+   "box": [
+    -85.37,
+    -68.92,
+    -75.78,
+    -66.25
+   ]
   },
   {
    "text": "SWEEP",
-   "mm_before": 1.55,
-   "mm_after": 2.11
+   "tier": 1,
+   "placed": true,
+   "mm": 2.9,
+   "cx": -63.81,
+   "cy": -65.32,
+   "box": [
+    -69.57,
+    -66.74,
+    -58.18,
+    -64.25
+   ]
   },
   {
    "text": "NOISE",
-   "mm_before": 1.55,
-   "mm_after": 2.67
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -97.22,
+   "cy": -85.04,
+   "box": [
+    -103.11,
+    -86.82,
+    -91.46,
+    -83.62
+   ]
   },
   {
    "text": "CRUSH",
-   "mm_before": 1.55,
-   "mm_after": 2.19
+   "tier": 1,
+   "placed": true,
+   "mm": 3.1,
+   "cx": -80.51,
+   "cy": -85.04,
+   "box": [
+    -86.4,
+    -86.64,
+    -74.75,
+    -83.97
+   ]
   },
   {
    "text": "FILTER",
-   "mm_before": 1.55,
-   "mm_after": 2.43
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -63.81,
+   "cy": -85.04,
+   "box": [
+    -69.7,
+    -86.64,
+    -57.92,
+    -83.8
+   ]
   },
   {
    "text": "PARAMETER",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -80.28,
+   "cy": -95.41,
+   "box": [
+    -91.54,
+    -97.01,
+    -69.02,
+    -94.17
+   ]
   },
   {
    "text": "BEAT",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 69.61,
+   "cy": -7.19,
+   "box": [
+    64.36,
+    -8.97,
+    74.73,
+    -5.77
+   ]
   },
   {
    "text": "<",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 69.61,
+   "cy": -14.27,
+   "box": [
+    68.59,
+    -16.05,
+    70.63,
+    -13.03
+   ]
   },
   {
    "text": ">",
-   "mm_before": 2.6,
-   "mm_after": 5.4
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 89.33,
+   "cy": -14.27,
+   "box": [
+    88.31,
+    -16.05,
+    90.35,
+    -13.03
+   ]
   },
   {
    "text": "AUTO",
-   "mm_before": 1.4,
-   "mm_after": 4.44
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 79.82,
+   "cy": -43.78,
+   "box": [
+    74.45,
+    -45.56,
+    85.19,
+    -42.36
+   ]
   },
   {
    "text": "TAP",
-   "mm_before": 2.6,
-   "mm_after": 5.0
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 79.82,
+   "cy": -33.06,
+   "box": [
+    75.85,
+    -34.84,
+    83.66,
+    -31.64
+   ]
   },
   {
    "text": "DELAY",
-   "mm_before": 1.22,
-   "mm_after": 3.14
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 73.79,
+   "cy": -72.37,
+   "box": [
+    61.12,
+    -74.15,
+    73.92,
+    -70.95
+   ]
   },
   {
    "text": "ECHO",
-   "mm_before": 1.22,
-   "mm_after": 3.14
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 71.14,
+   "cy": -68.08,
+   "box": [
+    60.64,
+    -69.86,
+    71.26,
+    -66.66
+   ]
   },
   {
    "text": "PING PONG",
-   "mm_before": 1.22,
-   "mm_after": 2.58
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 69.33,
+   "cy": -63.78,
+   "box": [
+    50.01,
+    -65.38,
+    69.46,
+    -62.36
+   ]
   },
   {
    "text": "SPIRAL",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 69.16,
+   "cy": -59.57,
+   "box": [
+    55.85,
+    -61.35,
+    69.29,
+    -58.15
+   ]
   },
   {
    "text": "REVERB",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 70.65,
+   "cy": -55.13,
+   "box": [
+    55.55,
+    -56.91,
+    70.78,
+    -53.71
+   ]
   },
   {
    "text": "TRANS",
-   "mm_before": 1.22,
-   "mm_after": 1.7
+   "tier": 2,
+   "placed": false,
+   "mm": 1.22,
+   "cx": 74.07,
+   "cy": -54.1,
+   "box": null
   },
   {
    "text": "FILTER",
-   "mm_before": 1.22,
-   "mm_after": 1.62
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 77.94,
+   "cy": -50.45,
+   "box": [
+    65.53,
+    -52.23,
+    78.07,
+    -49.03
+   ]
   },
   {
    "text": "FLANGER",
-   "mm_before": 1.22,
-   "mm_after": 1.7
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 83.16,
+   "cy": -51.95,
+   "box": [
+    83.03,
+    -53.73,
+    100.69,
+    -50.53
+   ]
   },
   {
    "text": "PHASER",
-   "mm_before": 1.22,
-   "mm_after": 1.62
+   "tier": 2,
+   "placed": false,
+   "mm": 1.22,
+   "cx": 86.03,
+   "cy": -54.1,
+   "box": null
   },
   {
    "text": "PITCH",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 89.45,
+   "cy": -57.13,
+   "box": [
+    89.32,
+    -58.91,
+    100.58,
+    -55.71
+   ]
   },
   {
    "text": "SLIP ROLL",
-   "mm_before": 1.22,
-   "mm_after": 3.46
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 90.94,
+   "cy": -61.57,
+   "box": [
+    90.81,
+    -63.35,
+    109.11,
+    -60.15
+   ]
   },
   {
    "text": "ROLL",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 90.77,
+   "cy": -65.78,
+   "box": [
+    90.64,
+    -67.56,
+    100.24,
+    -64.36
+   ]
   },
   {
    "text": "BRAKE",
-   "mm_before": 1.22,
-   "mm_after": 3.14
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 88.96,
+   "cy": -70.08,
+   "box": [
+    88.84,
+    -71.86,
+    101.89,
+    -68.66
+   ]
   },
   {
    "text": "HELIX",
-   "mm_before": 1.22,
-   "mm_after": 3.14
+   "tier": 2,
+   "placed": true,
+   "mm": 2.5,
+   "cx": 85.31,
+   "cy": -73.87,
+   "box": [
+    85.18,
+    -75.3,
+    92.73,
+    -73.16
+   ]
   },
   {
    "text": "A",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 69.38,
+   "cy": -92.4,
+   "box": [
+    66.57,
+    -94.18,
+    69.51,
+    -90.98
+   ]
   },
   {
    "text": "B",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 69.51,
+   "cy": -86.52,
+   "box": [
+    66.7,
+    -88.29,
+    69.64,
+    -85.09
+   ]
   },
   {
    "text": "MIC",
-   "mm_before": 1.22,
-   "mm_after": 2.66
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 71.78,
+   "cy": -81.62,
+   "box": [
+    64.75,
+    -83.39,
+    71.91,
+    -80.2
+   ]
   },
   {
    "text": "AUX",
-   "mm_before": 1.22,
-   "mm_after": 2.58
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 78.68,
+   "cy": -77.25,
+   "box": [
+    70.49,
+    -79.02,
+    78.8,
+    -75.82
+   ]
   },
   {
    "text": "1",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 85.5,
+   "cy": -79.64,
+   "box": [
+    85.37,
+    -81.42,
+    88.06,
+    -78.22
+   ]
   },
   {
    "text": "2",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 89.43,
+   "cy": -84.02,
+   "box": [
+    89.3,
+    -85.8,
+    91.99,
+    -82.6
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.22,
-   "mm_after": 3.86
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 91.08,
+   "cy": -89.68,
+   "box": [
+    90.95,
+    -91.46,
+    107.33,
+    -88.26
+   ]
   },
   {
    "text": "TIME",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 80.05,
+   "cy": -106.79,
+   "box": [
+    75.7,
+    -108.39,
+    84.4,
+    -105.55
+   ]
   },
   {
    "text": "LEVEL / DEPTH",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 80.05,
+   "cy": -143.22,
+   "box": [
+    67.38,
+    -144.81,
+    92.59,
+    -141.97
+   ]
   },
   {
    "text": "MIN",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 72.62,
+   "cy": -166.38,
+   "box": [
+    69.04,
+    -167.98,
+    76.08,
+    -165.13
+   ]
   },
   {
    "text": "MAX",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 87.48,
+   "cy": -166.38,
+   "box": [
+    83.12,
+    -167.98,
+    91.83,
+    -165.13
+   ]
   },
   {
    "text": "ON / OFF",
-   "mm_before": 1.65,
-   "mm_after": 5.25
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 79.82,
+   "cy": -173.1,
+   "box": [
+    71.89,
+    -174.88,
+    87.63,
+    -171.68
+   ]
   },
   {
    "text": "LINK",
-   "mm_before": 1.65,
-   "mm_after": 4.53
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -97.68,
+   "cy": -127.38,
+   "box": [
+    -102.03,
+    -129.16,
+    -93.46,
+    -125.96
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 2.6,
-   "mm_after": 3.0
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -97.68,
+   "cy": -134.46,
+   "box": [
+    -101.65,
+    -136.24,
+    -93.71,
+    -133.04
+   ]
   },
   {
    "text": "MIXING",
-   "mm_before": 1.9,
-   "mm_after": 4.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -80.28,
+   "cy": -138.8,
+   "box": [
+    -86.68,
+    -140.4,
+    -73.88,
+    -137.38
+   ]
   },
   {
    "text": "CUE",
-   "mm_before": 1.35,
-   "mm_after": 3.03
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -87.56,
+   "cy": -162.04,
+   "box": [
+    -91.53,
+    -163.82,
+    -83.59,
+    -160.62
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.35,
-   "mm_after": 2.87
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -73.0,
+   "cy": -162.04,
+   "box": [
+    -81.19,
+    -163.82,
+    -64.81,
+    -160.62
+   ]
   },
   {
    "text": "LEVEL",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -80.28,
+   "cy": -167.34,
+   "box": [
+    -85.78,
+    -168.94,
+    -74.91,
+    -166.1
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -87.56,
+   "cy": -189.58,
+   "box": [
+    -89.86,
+    -191.54,
+    -85.26,
+    -188.87
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -73.0,
+   "cy": -190.58,
+   "box": [
+    -74.41,
+    -192.36,
+    -71.72,
+    -189.16
+   ]
   },
   {
    "text": "BOOTH MONITOR",
-   "mm_before": 1.9,
-   "mm_after": 5.26
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 79.82,
+   "cy": 28.49,
+   "box": [
+    64.72,
+    26.89,
+    94.79,
+    29.91
+   ]
   },
   {
    "text": "-\u221e",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 72.25,
+   "cy": 5.4,
+   "box": [
+    69.94,
+    3.44,
+    74.55,
+    6.11
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.35,
-   "mm_after": 4.31
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 87.39,
+   "cy": 4.4,
+   "box": [
+    85.98,
+    2.62,
+    88.67,
+    5.82
+   ]
   },
   {
    "text": "15",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": 3.11,
+   "box": [
+    -10.19,
+    1.33,
+    -5.07,
+    4.53
+   ]
   },
   {
    "text": "15",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": 3.11,
+   "box": [
+    4.37,
+    1.33,
+    9.49,
+    4.53
+   ]
   },
   {
    "text": "12",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -3.15,
+   "box": [
+    -10.19,
+    -4.93,
+    -5.07,
+    -1.73
+   ]
   },
   {
    "text": "12",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -3.15,
+   "box": [
+    4.37,
+    -4.93,
+    9.49,
+    -1.73
+   ]
   },
   {
    "text": "9",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -9.41,
+   "box": [
+    -9.04,
+    -11.19,
+    -6.35,
+    -7.99
+   ]
   },
   {
    "text": "9",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -9.41,
+   "box": [
+    5.52,
+    -11.19,
+    8.21,
+    -7.99
+   ]
   },
   {
    "text": "6",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -15.67,
+   "box": [
+    -9.04,
+    -17.45,
+    -6.35,
+    -14.25
+   ]
   },
   {
    "text": "6",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -15.67,
+   "box": [
+    5.52,
+    -17.45,
+    8.21,
+    -14.25
+   ]
   },
   {
    "text": "3",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -21.43,
+   "box": [
+    -9.04,
+    -23.21,
+    -6.35,
+    -20.01
+   ]
   },
   {
    "text": "3",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -21.43,
+   "box": [
+    5.52,
+    -23.21,
+    8.21,
+    -20.01
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.25,
-   "mm_after": 2.61
+   "tier": 2,
+   "placed": true,
+   "mm": 3.4,
+   "cx": -7.13,
+   "cy": -28.19,
+   "box": [
+    -8.41,
+    -29.79,
+    -5.85,
+    -26.77
+   ]
   },
   {
    "text": "0",
-   "mm_before": 1.25,
-   "mm_after": 2.61
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.43,
+   "cy": -28.19,
+   "box": [
+    5.02,
+    -29.97,
+    7.71,
+    -26.77
+   ]
   },
   {
    "text": "-3",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -34.45,
+   "box": [
+    -9.68,
+    -36.23,
+    -5.71,
+    -33.03
+   ]
   },
   {
    "text": "-3",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -34.45,
+   "box": [
+    4.88,
+    -36.23,
+    8.85,
+    -33.03
+   ]
   },
   {
    "text": "-6",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -40.71,
+   "box": [
+    -9.68,
+    -42.49,
+    -5.71,
+    -39.29
+   ]
   },
   {
    "text": "-6",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -40.71,
+   "box": [
+    4.88,
+    -42.49,
+    8.85,
+    -39.29
+   ]
   },
   {
    "text": "-9",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -46.97,
+   "box": [
+    -9.68,
+    -48.75,
+    -5.71,
+    -45.55
+   ]
   },
   {
    "text": "-9",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -46.97,
+   "box": [
+    4.88,
+    -48.75,
+    8.85,
+    -45.55
+   ]
   },
   {
    "text": "-15",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -53.23,
+   "box": [
+    -10.83,
+    -55.01,
+    -4.43,
+    -51.81
+   ]
   },
   {
    "text": "-15",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -53.23,
+   "box": [
+    3.73,
+    -55.01,
+    10.13,
+    -51.81
+   ]
   },
   {
    "text": "-24",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -7.63,
+   "cy": -59.49,
+   "box": [
+    -10.96,
+    -61.27,
+    -4.43,
+    -58.07
+   ]
   },
   {
    "text": "-24",
-   "mm_before": 1.25,
-   "mm_after": 3.97
+   "tier": 2,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 6.93,
+   "cy": -59.49,
+   "box": [
+    3.6,
+    -61.27,
+    10.13,
+    -58.07
+   ]
   },
   {
    "text": "CH1",
-   "mm_before": 1.45,
-   "mm_after": 2.65
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -13.23,
+   "cy": 18.57,
+   "box": [
+    -17.32,
+    16.79,
+    -9.26,
+    19.99
+   ]
   },
   {
    "text": "MASTER",
-   "mm_before": 1.45,
-   "mm_after": 2.57
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 0.27,
+   "cy": 19.07,
+   "box": [
+    -7.92,
+    17.29,
+    8.46,
+    20.49
+   ]
   },
   {
    "text": "CH2",
-   "mm_before": 1.45,
-   "mm_after": 2.49
+   "tier": 1,
+   "placed": true,
+   "mm": 3.4,
+   "cx": 13.53,
+   "cy": 18.57,
+   "box": [
+    9.69,
+    16.97,
+    17.37,
+    19.99
+   ]
   },
   {
    "text": "SOUND COLOR FX",
-   "mm_before": 1.9,
-   "mm_after": 4.54
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.28,
+   "cy": -75.18,
+   "box": [
+    -96.92,
+    -76.96,
+    -63.77,
+    -73.76
+   ]
   },
   {
    "text": "HEADPHONES",
-   "mm_before": 1.8,
-   "mm_after": 4.68
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": -80.28,
+   "cy": -122.96,
+   "box": [
+    -93.59,
+    -124.74,
+    -67.1,
+    -121.54
+   ]
   },
   {
    "text": "USB 1",
-   "mm_before": 1.9,
-   "mm_after": 5.34
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 254.3,
+   "cy": 133.75,
+   "box": [
+    248.54,
+    131.97,
+    260.06,
+    135.17
+   ]
   },
   {
    "text": "USB 2",
-   "mm_before": 1.9,
-   "mm_after": 5.34
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 297.93,
+   "cy": 133.75,
+   "box": [
+    292.17,
+    131.97,
+    303.69,
+    135.17
+   ]
   },
   {
    "text": "LOAD",
-   "mm_before": 1.7,
-   "mm_after": 5.38
+   "tier": 1,
+   "placed": true,
+   "mm": 3.6,
+   "cx": 139.32,
+   "cy": 104.24,
+   "box": [
+    134.07,
+    102.46,
+    144.57,
+    105.66
+   ]
   }
  ]
 }

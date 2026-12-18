@@ -3,6 +3,8 @@ import { W, H, scrollFor, visible, tempoLabel, timerLeft, TEMPO_RANGES } from '.
 import { keyCompatible } from './key-core.js';
 import { FX_CH_LABELS, FX_CH_ORDER } from './bind-core.js';
 
+// BLOOD is for graphics; text on black uses RED_TXT and text on a red tile uses white over RED_FILL (contrast >= 4.5, tested)
+const RED_TXT = '#ff4750', RED_FILL = '#c4101b';
 const BONE = '#ebe8e1', BLOOD = '#e3141f', STEEL = '#8d939c', INK = '#050507', PANEL = '#111116', LINE = '#2a2a32', BLUE = '#4a78ff';
 const FONT = "'Tektur','Michroma','Segoe UI',system-ui,sans-serif";
 const PAD_NAMES = { hotcue: 'HOT CUE', gatecue: 'GATE CUE', beatloop: 'BEAT LOOP', beatloop2: 'BEAT LOOP 2', sliploop: 'SLIP LOOP', releasefx: 'RELEASE FX', beatjump: 'BEAT JUMP', beatjump2: 'BEAT JUMP 2' };
@@ -38,8 +40,8 @@ export function createPainter(canvas) {
   };
 
   function button(r) {
-    box(r, r.active ? BLOOD : PANEL, r.active ? BLOOD : LINE);
-    const ink = r.active ? '#0a0203' : BONE, cx = r.x + r.w / 2;
+    box(r, r.active ? RED_FILL : PANEL, r.active ? RED_FILL : LINE);
+    const ink = r.active ? '#ffffff' : BONE, cx = r.x + r.w / 2;
     if (r.sub) {
       text(r.label, cx, r.y + r.h * 0.34, 26, ink, 'center', 500, r.w - 16);
       text(r.sub, cx, r.y + r.h * 0.7, 34, ink, 'center', 700, r.w - 16);
@@ -131,11 +133,11 @@ export function createPainter(canvas) {
     text(d.timeRemain ? 'REMAIN' : 'TIME', 1062, y + 58, 17, STEEL, 'right');
     const beats1 = d.loop.on ? Math.round((d.loop.out - d.loop.in) / d.len * d.seconds / (60 / (d.bpm || 120))) : 0;
     const flags = [d.loop.on ? `LOOP ${beats1 || ''}`.trim() : '', d.slip ? 'SLIP' : '', d.reverse ? 'REV' : ''].filter(Boolean).join(' ');
-    text(flags, 1090, y + 49, 19, d.loop.on ? '#ff9a1f' : BLOOD, 'left', 700, 84);
+    text(flags, 1090, y + 49, 19, d.loop.on ? '#ff9a1f' : RED_TXT, 'left', 700, 84);
     if (d.name) {
       text(`${String(d.trackNo).padStart(3, '0')}  ${d.playMode.replace('_', ' ').toUpperCase()}`, 1090, y + 16, 15, STEEL, 'left', 600, 86);
       const mx = model.state.mixer, side = n === 1 ? 1 - mx.xf : mx.xf;
-      if (model.ui.onAir !== false && d.playing && mx.ch[n - 1].fader > 0.02 && (mx.xfCurve === 0 || side > 0.02)) text('ON AIR', 1186, y + 16, 18, BLOOD, 'left', 700, 82);
+      if (model.ui.onAir !== false && d.playing && mx.ch[n - 1].fader > 0.02 && (mx.xfCurve === 0 || side > 0.02)) text('ON AIR', 1186, y + 16, 18, RED_TXT, 'left', 700, 82);
       const next = [...d.memory.map((m) => m.pos), ...d.hotcues.filter(Boolean).map((h) => h.pos)].filter((p) => p > d.pos).sort((a, b) => a - b)[0];
       if (next !== undefined) { const beats = Math.floor((next - d.pos) / d.len * d.seconds / (60 / (d.bpm || 120))); text(`${Math.floor(beats / 4)}.${beats % 4} BARS`, 900, y + 58, 16, STEEL, 'center', 600, 90); }
     }
@@ -147,12 +149,12 @@ export function createPainter(canvas) {
   function statusPanel(r, model) {
     const d = model.state.decks[r.deck - 1];
     box(r, PANEL, LINE);
-    text(`DECK ${r.deck}  ${PAD_NAMES[d.padMode]}`, r.x + 14, r.y + 22, 24, BLOOD, 'left', 700);
+    text(`DECK ${r.deck}  ${PAD_NAMES[d.padMode]}`, r.x + 14, r.y + 22, 24, RED_TXT, 'left', 700);
     PAD_LABELS[d.padMode].forEach((label, i) => {
       const tight = r.h < 120, x = r.x + 10 + (i % 4) * 153, y = r.y + (tight ? 36 : 42) + Math.floor(i / 4) * (tight ? 33 : 40);
       const set = d.padMode.includes('cue') ? !!d.hotcues[i] : d.padActive === i;
       const h = r.h < 120 ? 31 : 36, hot = model.ui.hotCueColor && d.padMode.includes('cue');
-      box({ x, y, w: 146, h }, set ? (hot ? HOT_CUE_COLORS[i] : d.padMode.includes('cue') ? '#1d6b45' : BLOOD) : '#1a1a21');
+      box({ x, y, w: 146, h }, set ? (hot ? HOT_CUE_COLORS[i] : d.padMode.includes('cue') ? '#1d6b45' : RED_FILL) : '#1a1a21');
       text(label, x + 73, y + h / 2 + 1, 22, set ? '#fff' : STEEL, 'center', 600, 140);
     });
   }
@@ -167,7 +169,7 @@ export function createPainter(canvas) {
     if (t.rating) text('*'.repeat(t.rating), r.x + r.w - 14, r.y + 18, 22, '#ffb000', 'right', 700);
     text(`${t.bpm.toFixed(0)} BPM`, r.x + r.w - 190, r.y + r.h / 2, 30, STEEL, 'right', 600);
     text(clock(t.seconds), r.x + r.w - 70, r.y + r.h / 2, 26, STEEL, 'right');
-    if (tagged) text('TAG', r.x + r.w - 14, r.y + r.h - 18, 18, BLOOD, 'right', 700);
+    if (tagged) text('TAG', r.x + r.w - 14, r.y + r.h - 18, 18, RED_TXT, 'right', 700);
   }
 
   // imported library row: folder / playlist, or a track with its BPM, key, length and prepared cues
@@ -175,7 +177,7 @@ export function createPainter(canvas) {
     const { kind, name, count, track: t, found } = r.row, cy = r.y + r.h / 2;
     box(r, r.active ? '#2a0b0f' : PANEL, r.active ? BLOOD : LINE);
     if (kind !== 'track') {
-      text(kind === 'folder' ? 'FOLDER' : 'LIST', r.x + 14, cy, 20, BLOOD, 'left', 700, 90);
+      text(kind === 'folder' ? 'FOLDER' : 'LIST', r.x + 14, cy, 20, RED_TXT, 'left', 700, 90);
       text(name.toUpperCase(), r.x + 124, cy, 30, BONE, 'left', 600, 860);
       text(`${count}  >`, r.x + r.w - 16, cy, 30, STEEL, 'right', 600, 200);
       return;
@@ -224,9 +226,9 @@ export function createPainter(canvas) {
       return;
     }
     const headY = ui.compact ? 56 : 36;
-    if (TITLES[s]) text(TITLES[s], 740, headY, 34, BLOOD, 'center', 700, 220);
-    if (model.rec) text(`REC ${clock(model.rec)}`, s === 'waveform' ? 668 : 925, headY, s === 'waveform' ? 22 : 26, BLOOD, 'center', 700, s === 'waveform' ? 118 : 130);
-    else if (s === 'waveform') text('SURGE', 668, headY, 30, BLOOD, 'center', 700, 118);
+    if (TITLES[s]) text(TITLES[s], 740, headY, 34, RED_TXT, 'center', 700, 220);
+    if (model.rec) text(`REC ${clock(model.rec)}`, s === 'waveform' ? 668 : 925, headY, s === 'waveform' ? 22 : 26, RED_TXT, 'center', 700, s === 'waveform' ? 118 : 130);
+    else if (s === 'waveform') text('SURGE', 668, headY, 30, RED_TXT, 'center', 700, 118);
     if (s === 'waveform') for (const r of regions) if (r.style === 'deck') deckStrip(model, r.deck, r.y);
     for (const r of regions) {
       if (r.style === 'zoomwave') zoomWave(r, state.decks[r.deck - 1], model.tracks[r.deck - 1], ui, model.t);
@@ -234,7 +236,7 @@ export function createPainter(canvas) {
       else if (r.style === 'timer') {
         const t = ui.timer, left = t ? timerLeft(t, model.t) : 0, red = t && left < 300;
         box(r, PANEL, red ? BLOOD : LINE);
-        text(t ? clock(left) : 'TIMER', r.x + r.w / 2, r.y + r.h / 2, t ? 30 : 22, red ? BLOOD : BONE, 'center', 700, r.w - 10);
+        text(t ? clock(left) : 'TIMER', r.x + r.w / 2, r.y + r.h / 2, t ? 30 : 22, red ? RED_TXT : BONE, 'center', 700, r.w - 10);
       } else if (r.style === 'star') {
         const rating = model.library[state.decks[ui.info - 1].trackNo - 1]?.rating || 0, on = r.star <= rating;
         box(r, on ? '#3a2a05' : PANEL, on ? '#ffb000' : LINE);
@@ -244,7 +246,7 @@ export function createPainter(canvas) {
         box(r, '#2a0b0f', BLOOD);
         text(state.lib.sort === 'name' ? `ALPHABET JUMP  ${name.charAt(0).toUpperCase()}` : `PAGE JUMP  ${state.lib.cursor + 1}`, r.x + r.w / 2, r.y + r.h / 2, 28, BONE, 'center', 700, r.w - 16);
       }
-      else if (r.style === 'deck') { box(r, ui.active === r.deck ? BLOOD : PANEL, LINE); text(`DECK ${r.deck}`, r.x + r.w / 2, r.y + r.h / 2, 30, BONE, 'center', 700); }
+      else if (r.style === 'deck') { box(r, ui.active === r.deck ? RED_FILL : PANEL, LINE); text(`DECK ${r.deck}`, r.x + r.w / 2, r.y + r.h / 2, 30, '#ffffff', 'center', 700); }
       else if (r.style === 'time') box(r, '#00000000', LINE, 1);
       else if (r.style === 'status') statusPanel(r, model);
       else if (r.style === 'deckstat') {

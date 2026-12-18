@@ -35,6 +35,7 @@ def font(mm):
     return _fc[k]
 
 
+LAST = {}   # the final layout of the last plate(): placed labels, obstacles, stats (the tests read it)
 LABELS, MARKS = [], []   # legends wait for the growth pass; MARKS = what they must not run into (mm rects)
 
 
@@ -42,8 +43,17 @@ def _rect(x0, y0, x1, y1, pad=0.2):
     return (min(x0, x1) - pad, min(y0, y1) - pad, max(x0, x1) + pad, max(y0, y1) + pad)
 
 
-def text(d, x, y, s, size=1.9, fill=BONE, anchor='mm'):
-    LABELS.append(dict(s=s, cx=x, cy=y, size=size, fill=fill, anchor=anchor, inside=None))
+CONDENSE = 0.72          # legends are Michroma squeezed to 72 % width: the same letterforms, 28 % less room
+STROKE = 1
+# shorter spellings tried when the full word cannot clear its neighbours (tier 1 only needs the name to be recognisable)
+ALTS = {'QUANTIZE': ['QUANT'], 'PORTABLE': ['PORT'], 'TALKOVER': ['TALK'], 'HEADPHONES': ['PHONES'], 'VINYL SPEED ADJ': ['SPEED ADJ'],
+        'JOG ADJUST': ['JOG ADJ'], 'TRACK SEARCH': ['SEARCH'], 'DIRECTION': ['DIR'], 'MASTER TEMPO': ['M.TEMPO'], 'HEADPHONES LINK': ['LINK'],
+        'CROSSFADER CURVE': ['CURVE'], 'PAD MODE': ['MODE'], 'HOT CUE  [DELETE]': ['DELETE'], 'SOUND COLOR FX': ['COLOR FX'],
+        'CUE/LOOP CALL': ['CALL'], 'RELOOP / EXIT': ['RELOOP']}
+
+
+def text(d, x, y, s, size=1.9, fill=BONE, anchor='mm', tier=1, **kw):
+    LABELS.append(dict(s=s, cx=x, cy=y, size=size, fill=fill, anchor=anchor, inside=None, tier=tier, alts=list(ALTS.get(s, [])), **kw))
 
 
 def line(d, pts, fill=BONE, w=2):
@@ -65,13 +75,15 @@ def footprints():
         if k == 'screen':
             continue
         if k in ('jog', 'jogdisp'):
-            r = cc.JOG_BASE_R
-            solid.append((x - r * .92, y - r * .92, x + r * .92, y + r * .92))
+            r = cc.JOG_BASE_R                    # a disc, as an octagon of three rects (a square would swallow the corner legends)
+            for hx, hy in ((.92, .38), (.38, .92), (.7, .7)):
+                solid.append((x - r * hx, y - r * hy, x + r * hx, y + r * hy))
             continue
         w, h = cc.kind_size(c)
         if k == 'knob':
-            r = w / 2 + 3.0                      # cap and its dot ring
-            solid.append((x - r, y - r, x + r, y + r))
+            r = w / 2 + 3.0                      # cap and its dot ring; the lower corners stay free for the range legends
+            solid.append((x - r, y - r * .62, x + r, y + r))
+            solid.append((x - w / 2 - .4, y - w / 2 - .4, x + w / 2 + .4, y + w / 2 + .4))
         else:
             solid.append((x - w / 2, y - h / 2, x + w / 2, y + h / 2))
         if k in ('btn', 'btn_big', 'pad'):
@@ -79,32 +91,59 @@ def footprints():
     return caps, solid
 
 
-def paint_labels(d, target=5.4):
-    """Grow every legend into the free room around it, then paint them a weight heavier."""
+def _px_box(a, size, s):
+    """ink box of a legend in texture pixels relative to its anchor point: (l, t, r, b), y down, condensed, stroke included."""
+    l, t, r, b = font(size).getbbox(s, anchor=a['anchor'], stroke_width=STROKE)
+    return l * CONDENSE, t, r * CONDENSE, b
+
+
+def ink_box(a, size, s):
+    """the same box in plate mm (y up) at the label's position."""
+    l, t, r, b = _px_box(a, size, s)
+    return (a['cx'] + l / PXMM, a['cy'] - b / PXMM, a['cx'] + r / PXMM, a['cy'] - t / PXMM)
+
+
+def draw_label(img, a):
+    """paint one legend: Michroma into a mask, squeezed to CONDENSE width, composited in the label colour."""
+    k, s = font(a['size']), a['s']
+    l, t, r, b = font(a['size']).getbbox(s, anchor=a['anchor'], stroke_width=STROKE)
+    m = Image.new('L', (r - l + 2, b - t + 2), 0)
+    ImageDraw.Draw(m).text((-l + 1, -t + 1), s, font=k, fill=255, anchor=a['anchor'], stroke_width=STROKE, stroke_fill=255)
+    m = m.resize((max(1, int(round(m.width * CONDENSE))), m.height), Image.LANCZOS)
+    px, py = P(a['cx'], a['cy'])
+    img.paste(Image.new('RGB', m.size, a['fill']), (int(round(px + (l - 1) * CONDENSE)), int(round(py + t - 1))), m)
+
+
+def paint_labels(img, target=3.6):
+    """Fit every legend into the free room around it (no label touches another label or a control), then paint."""
     caps, solid = footprints()
-    em = 100
-    probe = ImageFont.truetype(os.path.join(FONTS, MICH), em)
-    cap_h = probe.getbbox('H0')[3] - probe.getbbox('H0')[1]
     for a in LABELS:
-        bb = probe.getbbox(a['s'])
-        a['uw'], a['uh'] = (bb[2] - bb[0]) / em, cap_h / em
-        a['anchor'] = a['anchor'] if a['anchor'] in ('mm', 'lm', 'rm') else 'mm'
         a['inside'] = next((r for r in caps if r[0] < a['cx'] < r[2] and r[1] < a['cy'] < r[3]), None)
     before = [a['size'] for a in LABELS]
-    legend_core.grow(LABELS, solid + MARKS, target=target, max_factor=3.2)
+    obstacles = solid + MARKS
+    legend_core.fit(LABELS, obstacles, ink_box, max_size=target, pad=0.7, gap=1.0)
     for a in LABELS:
-        k = font(a['size'])
-        d.text(P(a['cx'], a['cy']), a['s'], font=k, fill=a['fill'], anchor=a['anchor'], stroke_width=1, stroke_fill=a['fill'])
-    after = [a['size'] for a in LABELS]
-    med = lambda v: sorted(v)[len(v) // 2]
-    stats = dict(labels=len(LABELS), median_mm_before=med(before), median_mm_after=round(med(after), 2),
-                 under_2mm_before=sum(v < 2 for v in before), under_2mm_after=sum(v < 2 for v in after),
-                 at_least_3mm_after=sum(v >= 3 for v in after),
-                 overlaps=sum(legend_core.hits(legend_core.box(a), legend_core.box(b), 0) for i, a in enumerate(LABELS) for b in LABELS[i + 1:]),
-                 rows=[dict(text=a['s'], mm_before=b, mm_after=round(a['size'], 2)) for a, b in zip(LABELS, before)])
+        if a['placed']:
+            draw_label(img, a)
+    # independent check of the result: ink boxes of the placed legends vs every other legend and every control / rule / logo
+    # (a legend inside its own button cap is allowed to overlap that cap, nothing else)
+    live = [a for a in LABELS if a['placed']]
+    boxes = [ink_box(a, a['size'], a['s']) for a in live]
+    pairs = [(live[i]['s'], live[j]['s']) for i in range(len(live)) for j in range(i + 1, len(live)) if legend_core.hits(boxes[i], boxes[j], 0.05)]
+    own = lambda a, o: a['inside'] and o[0] <= a['cx'] <= o[2] and o[1] <= a['cy'] <= o[3]
+    vs_obst = [(a['s'], k) for a, b in zip(live, boxes) for k, o in enumerate(obstacles) if legend_core.hits(b, o, 0.05) and not own(a, o)]
+    failed = [a['s'] for a in legend_core.failed(LABELS)]
+    after = [a['size'] for a in live if a['tier'] == 1]
+    med = lambda v: sorted(v)[len(v) // 2] if v else 0
+    stats = dict(labels=len(LABELS), placed=len(live), dropped_secondary=[a['s'] for a in LABELS if not a['placed'] and a['tier'] == 2],
+                 failed_primary=failed, label_label_overlaps=len(pairs), label_obstacle_overlaps=len(vs_obst),
+                 primary_median_mm=round(med(after), 2), primary_min_mm=round(min(after), 2) if after else 0,
+                 rows=[dict(text=a['s'], tier=a['tier'], placed=a['placed'], mm=a.get('size'), cx=round(a['cx'], 2), cy=round(a['cy'], 2),
+                            box=[round(v, 2) for v in ink_box(a, a['size'], a['s'])] if a['placed'] else None) for a in LABELS])
+    LAST.update(labels=list(live), obstacles=list(obstacles), stats=stats)
     with open(os.path.join(out, 'legends.json'), 'w', encoding='utf-8') as f:
         json.dump(stats, f, indent=1)
-    print('legends', {k: v for k, v in stats.items() if k != 'rows'})
+    print('legends', ascii({k: v for k, v in stats.items() if k != 'rows'}))
     LABELS.clear()
     MARKS.clear()
 
@@ -164,7 +203,7 @@ def plate(surge, synd):
         yb = C[p + 'pad_5']['y'] - 15.5
         for x0, x1 in ((a['x'] - 12, mid - 21), (mid + 21, b['x'] + 12)):
             line(d, [(x0, yb), (x1, yb)], DIM)
-        text(d, mid, yb, 'HOT CUE  [DELETE]', 1.7, GREY)
+        text(d, mid, yb, 'HOT CUE  [DELETE]', 1.7, GREY, tier=2)
         jog = C[p + 'jog_wheel']
         jx, jy = P(jog['x'], jog['y'])
         rr = (cc.JOG_BASE_R + 1.5) * PXMM
@@ -202,7 +241,7 @@ def plate(surge, synd):
                 if c['id'].endswith(suf):
                     for s, ang in ((a, -147), (b, 147)):
                         t = math.radians(ang)
-                        text(d, x + (r + 1.6) * math.sin(t) * 1.15, y + (r + 1.2) * math.cos(t), s, 1.35, GREY)
+                        text(d, x + (r + 1.6) * math.sin(t) * 1.15, y + (r + 1.2) * math.cos(t), s, 1.35, GREY, tier=2)
                     break
         elif k == 'selector':
             n = len(c['positions'])
@@ -212,7 +251,7 @@ def plate(surge, synd):
                 r = w / 2
                 line(d, [(x + (r + .8) * math.sin(a), y + (r + .8) * math.cos(a)), (x + (r + 2.2) * math.sin(a), y + (r + 2.2) * math.cos(a))])
                 anchor = 'mm' if abs(math.sin(a)) < .12 else ('rm' if math.sin(a) < 0 else 'lm')
-                text(d, x + (r + 3.1) * math.sin(a), y + (r + 3.1) * math.cos(a), ABBR.get(s, s), 1.22, anchor=anchor)
+                text(d, x + (r + 3.1) * math.sin(a), y + (r + 3.1) * math.cos(a), ABBR.get(s, s), 1.22, anchor=anchor, tier=2, min_size=0.95, max_nudge=2.4)
         elif k == 'fader':
             sl = c['slot'][1] if c['axis'] == 'y' else c['slot'][0]
             trav = sl / 2
@@ -245,19 +284,19 @@ def plate(surge, synd):
             bot = y - h / 2 - 2.6
             if c['zone'] in ('pads',):
                 if alt:
-                    text(d, x, bot, alt, 1.45, RED)
+                    text(d, x, bot, alt, 1.45, RED, tier=2)
             elif c['id'].startswith('load_'):
                 pass
             elif c['id'].startswith('br_') and c['zone'] == 'browse':
                 if alt:
-                    text(d, x, top, alt, 1.5, RED)
+                    text(d, x, top, alt, 1.5, RED, tier=2)
             else:
                 if lab:
                     dx = (C[c['id'].replace('call_prev', 'call_next').replace('track_prev', 'track_next').replace('search_rev', 'search_fwd').replace('sync', 'master')]['x'] - x) / 2 \
                         if c['deck'] and c['id'][3:] in ('call_prev', 'track_prev', 'search_rev', 'sync') else 0
                     text(d, x + dx, top + (0.9 if c['id'][3:] in ('call_prev', 'track_prev', 'search_rev', 'sync') else 0), lab, 1.65)
                 if alt:
-                    text(d, x, bot, alt, 1.4, RED)
+                    text(d, x, bot, alt, 1.4, RED, tier=2)
             if cap:
                 size = 4.6 if k == 'btn_big' else (2.6 if len(cap) <= 3 else 2.0 if len(cap) <= 6 else 1.55)
                 if len(cap) >= 6 and w < 13:
@@ -281,7 +320,7 @@ def plate(surge, synd):
         elif k == 'switch3':
             pos = c['positions']
             for j, s in enumerate(pos):
-                text(d, x + (j - 1) * 9.0, y + h / 2 + (6.2 if j == 1 else 2.6), s, 1.35, anchor='mm')
+                text(d, x + (j - 1) * 9.0, y + h / 2 + (6.2 if j == 1 else 2.6), s, 1.35, anchor='mm', tier=2)
                 px, py = P(x + (j - 1) * 3.0, y + h / 2 + .7)
                 d.ellipse([px - 2, py - 2, px + 2, py + 2], fill=BONE)
             text(d, x, y - h / 2 - 3.6 if c['id'] == 'xf_curve' else y + h / 2 + 11.0, lab, 1.7)
@@ -295,7 +334,7 @@ def plate(surge, synd):
     for j, v in enumerate(vals):
         yy = m['y'] + (5 - j) * m['pitch']
         for xx in (C['ch1_meter']['x'] + 5.6, C['ch2_meter']['x'] - 5.6):
-            text(d, xx, yy, v, 1.25, GREY)
+            text(d, xx, yy, v, 1.25, GREY, tier=2)
     top = m['y'] + 6 * m['pitch']
     for s, xx in (('CH1', C['ch1_meter']['x']), ('MASTER', 0 + C['master_meter']['x']), ('CH2', C['ch2_meter']['x'])):
         text(d, xx, top + 9.2, s, 1.45)
@@ -319,7 +358,7 @@ def plate(surge, synd):
     paste_logo(img, surge, lx, ly, 62)
     paste_logo(img, synd, lx + 6, ly - 17.5, 26)
     line(d, [(lx - 30, ly - 25), (lx + 30, ly - 25)], RED, 3)
-    paint_labels(d)
+    paint_labels(img)
     img.save(os.path.join(out, 'top_plate.png'), optimize=True)
 
 

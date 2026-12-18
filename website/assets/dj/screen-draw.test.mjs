@@ -91,3 +91,40 @@ test('external software mode: the screen says so, shows no internal tracks, and 
   const source = { state, library: [], tracks: [null, null], genres: [], crew: [], ui: { ...S.initUi(), screen: 'source' }, t: 0 };
   assert.ok(paint(source).some((o) => o.str === 'SOFTWARE CONTROL'), 'the way back');
 });
+
+// text must read on whatever tile it sits on: WCAG contrast >= 4.5 against the topmost filled rect under its anchor
+const HEX = /^#[0-9a-f]{6}$/i;
+const lum = (hex) => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+function inkCanvas(texts) {
+  const rects = [];
+  const g = {
+    font: '', textAlign: 'left', fillStyle: '', strokeStyle: '', lineWidth: 1, textBaseline: 'middle',
+    fillRect(x, y, w, h) { if (HEX.test(this.fillStyle)) rects.push({ x, y, w, h, c: this.fillStyle }); },
+    strokeRect() {},
+    fillText(str, x, y) {
+      if (!str || !HEX.test(this.fillStyle)) return;
+      const under = [...rects].reverse().find((r) => x >= r.x - 2 && x <= r.x + r.w + 2 && y >= r.y && y <= r.y + r.h);
+      if (under) texts.push({ str, ink: this.fillStyle, bg: under.c });
+    },
+  };
+  return { getContext: () => g };
+}
+
+test('text on every tile (active red, hot-cue colours, chips) has contrast >= 4.5', () => {
+  const state = setup().getState();
+  for (const d of state.decks) Object.assign(d, { autoCue: true, hotcueAutoload: true, quantize: true, sync: true, playing: true, slip: true, loop: { on: true, in: 0, out: d.len / 2 }, memory: [{ pos: 0 }] });
+  state.master = 1;
+  const bad = [];
+  for (const screen of S.SCREENS) {
+    const texts = [];
+    const model = { state, library: [{ name: 'SILENT SYNDICATE 01', bpm: 132, seconds: 218, key: 'D minor' }], tracks: [null, null], genres: [], crew: [], ui: { ...S.initUi(), screen, hotCueColor: true }, t: 0 };
+    createPainter(inkCanvas(texts))(model, S.layout(model).map((r) => ({ ...r, active: true })));
+    for (const t of texts) if (contrast(t.ink, t.bg) < 4.5) bad.push(`${screen}: "${t.str}" ${t.ink} on ${t.bg} = ${contrast(t.ink, t.bg).toFixed(2)}`);
+  }
+  assert.deepEqual([...new Set(bad)], []);
+});
