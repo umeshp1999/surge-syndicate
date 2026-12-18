@@ -252,12 +252,17 @@ function search(model, R) {
 function source(model, R) {
   const { ui } = model, c = ui.compact;
   // tapUp: act when the finger lifts, the only moment a touch screen lets a page open a file picker
-  const tile = (key, col, row, label, sub, app, arg, tapUp) => R.push({ key, x: 8 + col * 424, y: (c ? 112 : 84) + row * (c ? 228 : 236), w: 416, h: c ? 220 : 224, label, sub, tapUp, style: 'tile', fill: BACKGROUNDS[ui.bg], on: () => res([], ui, app, arg) });
+  // four rows of tiles: the last holds MY MUSIC FOLDER and MIC / LINE IN
+  const H = c ? 164 : 170, y0 = c ? 112 : 84;
+  const tile = (key, col, row, label, sub, app, arg, tapUp, wide) => R.push({ key, x: 8 + col * 424, y: y0 + row * (H + 8), w: wide ? 840 : 416, h: H, label, sub, tapUp, style: 'tile', fill: BACKGROUNDS[ui.bg], on: () => res([], ui, app, arg) });
   model.genres.forEach((g, i) => tile(`genre.${g.id}`, i % 3, Math.floor(i / 3), g.label.toUpperCase(), model.loading === g.id ? 'BUILDING...' : `${g.bpm} BPM  ENGINE`, 'genre', g.id));
   tile('crew', 2, 1, 'CREW TRACKS', `USB 1  -  ${model.crew.length} FILES`, 'crew');
   tile('file', 0, 2, 'LOAD YOUR OWN FILE', 'USB 2  -  STAYS ON THIS DEVICE', 'file', undefined, true);
   tile('midi', 1, 2, 'SOFTWARE CONTROL', 'WEBMIDI CONTROLLER', 'midi');
   tile('rekordbox', 2, 2, 'REKORDBOX LIBRARY', model.rb ? 'OPEN PLAYLISTS' : 'IMPORT XML  -  STAYS HERE', model.rb ? 'rbShow' : 'rbImport', undefined, true);
+  const mine = model.mine || 0;
+  tile('library', 0, 3, 'MY MUSIC FOLDER', mine ? `${mine} TRACKS  -  BPM + KEY READ` : 'PICK A FOLDER  -  STAYS ON THIS DEVICE', 'libFolder');
+  tile('mic', 1, 3, 'MIC / LINE IN', 'INPUT, EQ, ECHO, TALK OVER', 'micPanel');
 }
 
 function playlist(model, R) {

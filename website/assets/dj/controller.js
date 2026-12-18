@@ -8,6 +8,8 @@ import { encodeWav } from './wav-core.js';
 import { MidiLink } from './midi-link.js';
 import { createMidiPanel } from './midi-panel.js';
 import { createRekordbox } from './rekordbox-ui.js';
+import { createLibraryUi } from './library-ui.js';
+import { createMicPanel } from './mic-panel.js';
 
 const HOLD_MS = 500;
 const SETTINGS_KEY = 'surge-dj-settings';
@@ -43,6 +45,7 @@ export function createController({ fileInput, xmlInput, folderInput }) {
     saver: ui.saver && idleSeconds() > (dj.state?.decks.some((d) => d.name) ? 6000 : 300), // 100 min paused, 5 min with no track
     rec: recStart ? (performance.now() - recStart) / 1000 : 0,
     rb: rekordbox.view(),
+    mine: library.records.length,
   });
 
   const changed = () => { dirty = true; };
@@ -111,6 +114,11 @@ export function createController({ fileInput, xmlInput, folderInput }) {
 
   const rekordbox = createRekordbox({ dj, xmlInput, folderInput, say, decorate, sync,
     show: (screen) => { ui = { ...ui, screen, gridMode: false }; changed(); } });
+  // MY MUSIC (folder scan + crew crate) and MIC / LINE IN are page panels; one overlay at a time
+  const library = createLibraryUi({ dj, say, decorate, sync });
+  const mic = createMicPanel({ dj, say });
+  library.loadCrew(); // fills the CREW tile count (the manifest ships empty)
+  const only = (panel) => { for (const p of [library, mic, midiPanel]) if (p && p !== panel) (p.close ? p.close() : (p.root.hidden = true)); };
   // the imported tree takes over the rotary, LOAD and BACK while PLAYLIST is up
   const inTree = () => ui.screen === 'playlist' && !!rekordbox.view();
   const treePress = (id) => (id === 'br.load1' ? rekordbox.action('rbLoad', 1) : id === 'br.load2' ? rekordbox.action('rbLoad', 2)
@@ -132,14 +140,10 @@ export function createController({ fileInput, xmlInput, folderInput }) {
     }
     if (name === 'genre') return addGenre(arg);
     if (name === 'file') return fileInput?.click();
-    if (name === 'crew') {
-      say('READING CREW TRACKS...', 0);
-      const got = await dj.loadManifest();
-      got.forEach((i) => decorate(i)); dj.crew = got;
-      say(got.length ? `${got.length} CREW TRACKS ADDED` : 'NO CREW TRACKS YET  -  SEE assets/dj/tracks');
-      sync(); return;
-    }
+    if (name === 'crew' || name === 'libFolder') { only(library); library.open(); if (name === 'crew') library.root.querySelector('h3')?.scrollIntoView?.({ block: 'start' }); return; }
+    if (name === 'micPanel') { only(mic); mic.openPanel(); return; }
     if (name === 'midi') {
+      only(midiPanel);
       (midiPanel ||= createMidiPanel(midi)).toggle();
       const r = await dj.initMidi();
       say(r.ok ? `MIDI: ${r.inputs.join(', ') || 'NO DEVICE FOUND'}` : `MIDI: ${r.reason}`);
@@ -265,7 +269,7 @@ export function createController({ fileInput, xmlInput, folderInput }) {
     screenDown, screenMove, screenUp, busy,
     get ui() { return ui; }, set ui(v) { ui = v; changed(); },
     get started() { return !!started; },
-    rekordbox,
+    rekordbox, library, mic, only,
     on: (fn) => listeners.push(fn),
     start() {
       return (started ||= (async () => {

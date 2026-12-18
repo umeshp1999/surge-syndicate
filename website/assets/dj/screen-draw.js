@@ -272,14 +272,15 @@ export function createPainter(canvas) {
     }
     if (s === 'info') jumpPanel(model);
     if (s === 'playlist' && model.rb) {
-      text(model.rb.title.toUpperCase(), 14, 100, 24, STEEL, 'left', 600, 900);
-      text(model.rb.rows.length ? `${model.rb.cursor + 1} / ${model.rb.rows.length}` : 'EMPTY', 1266, 100, 22, STEEL, 'right', 600, 200);
+      const labelY = ui.compact ? 130 : 100; // phone: the header buttons are 104 tall, rows start at 152
+      text(model.rb.title.toUpperCase(), 14, labelY, 24, STEEL, 'left', 600, 900);
+      text(model.rb.rows.length ? `${model.rb.cursor + 1} / ${model.rb.rows.length}` : 'EMPTY', 1266, labelY, 22, STEEL, 'right', 600, 200);
     }
     if (s === 'search') text(`> ${(state.lib.query || '').toUpperCase()}_`, 30, ui.compact ? 130 : 110, ui.compact ? 32 : 40, BONE, 'left', 700);
     if ((s === 'browse' || s === 'tag_list' || s === 'search') && !visible(model).length && !state.lib.menu) {
       text(s === 'tag_list' ? 'TAG LIST IS EMPTY' : model.library.length ? 'NO MATCH' : 'NO TRACKS YET  -  OPEN SOURCE', 640, s === 'search' ? 250 : 320, 38, STEEL, 'center', 600);
     }
-    if (model.status) text(model.status, 640, ui.compact ? 678 : s === 'waveform' ? 660 : 682, 22, '#ffb000', 'center', 600, 1240);
+    // model.status is NOT painted here: it printed over tiles and waveforms. The page shows it in its own strip (dj.html #status).
   };
 }
 export { scrollFor, TEMPO_RANGES };

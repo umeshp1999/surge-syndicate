@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..700&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./assets/3d/three.module.min.js"}}</script>
 <style>
-  :root{--bone:#ebe8e1;--blood:#e3141f;--steel:#8d939c;--ink:#07070a}
+  :root{--bone:#ebe8e1;--blood:#e3141f;--steel:#8d939c;--ink:#07070a;--strip:28px}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;color:var(--bone);font:12px/1.2 Tektur,Michroma,system-ui,sans-serif;letter-spacing:.08em;-webkit-user-select:none;user-select:none}
   button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
   button:focus-visible,.p-ctl [tabindex]:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
   [hidden]{display:none!important}
-  #c{position:fixed;left:0;right:0;top:48px;bottom:0;width:100%;height:calc(100% - 48px);display:block}
+  #c{position:fixed;left:0;right:0;top:48px;bottom:var(--strip);width:100%;height:calc(100% - 48px - var(--strip));display:block}
   header{position:fixed;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #ebe8e11f;background:#07070af2;z-index:3}
   header a{display:flex;align-items:center;margin-right:6px}
   header img{height:30px;display:block}
@@ -25,7 +25,8 @@
   .h[aria-pressed=true]{background:var(--blood);border-color:var(--blood);color:#0a0203}
   /* fingers: header buttons are 44 px on phones and other touch screens */
   @media (max-width:760px),(pointer:coarse){.h{min-height:44px;min-width:44px}}
-  #status{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);color:var(--steel);font-size:11px;white-space:nowrap;pointer-events:none;z-index:2}
+  /* the message strip: its own reserved row under the console, never printed over the touchscreen or the controls */
+  #status{position:fixed;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;justify-content:center;padding:0 10px;color:#ffb000;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#07070a;border-top:1px solid #ebe8e11f;pointer-events:none;z-index:2}
   #gate{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#07070ae8;z-index:5;text-align:center;padding:24px}
   #gate img{width:min(340px,70vw)}
   #enter{min-height:54px;padding:0 30px;background:var(--blood);border:0;color:#0a0203;font-weight:700;font-size:15px}
@@ -36,7 +37,7 @@
   #help p{margin:0 0 8px}
 
   /* ---- phone layout */
-  #panel{position:fixed;left:0;right:0;top:48px;bottom:0;display:flex;flex-direction:column}
+  #panel{position:fixed;left:0;right:0;top:48px;bottom:var(--strip);display:flex;flex-direction:column}
   .p-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:2px}
   .p-tab{min-height:44px;border:1px solid #ebe8e126;background:#0c0c11;font-size:11px;padding:0}
   .p-tab[aria-pressed=true]{background:var(--blood);color:#0a0203;border-color:var(--blood)}
@@ -86,7 +87,8 @@
   .p-encrow .p-ctl{flex:none;width:76px}
   .p-note{margin:0;font-size:10px;color:var(--steel);line-height:1.5}
   @media (orientation:landscape){.p-note{display:none}.p-lcd{order:-1}}
-  @media (orientation:landscape) and (max-height:500px){#panel{bottom:18px}#status{bottom:2px;font-size:10px}}
+  @media (orientation:landscape) and (max-height:500px){:root{--strip:20px}#status{font-size:10px}}
+  @media (max-width:760px){header{gap:3px;padding:0 6px}header img{height:24px}.h{padding:0 7px}}
 </style>
 </head>
 <body>
@@ -103,6 +105,8 @@
   </nav>
   <span class="sp"></span>
   <button class="h" id="wav" hidden>SAVE WAV</button>
+  <button class="h" id="libbtn" aria-expanded="false" aria-label="My music folder and crew crate">MUSIC</button>
+  <button class="h" id="micbtn" aria-expanded="false" aria-label="Microphone and line input">MIC</button>
   <button class="h" id="mute" aria-pressed="false">MUTE</button>
   <button class="h" id="layout">FLAT</button>
   <button class="h" id="helpbtn" aria-expanded="false">?</button>
@@ -116,6 +120,7 @@
   <p><b>Keys</b> Deck 1: Z play, X cue, C sync, 1-4 and Q-R pads. Deck 2: M play, N cue, B sync, 7-0 and U-P pads. Arrows: crossfader, browse.</p>
   <p><b>Hold</b> MENU for utility, TRACK FILTER for filter settings, BEAT SYNC for instant doubles.</p>
   <p><b>rekordbox</b> File &gt; Export Collection in xml format, then SOURCE &gt; REKORDBOX LIBRARY on the screen (or drop the XML here) and pick your music folder. Grid, hot cues and memory cues come with each track.</p>
+  <p><b>MUSIC</b> picks or drops a whole folder: tempo, key and waveform are read on this device and remembered. The SURGE CREW crate lists tracks the crew has cleared. <b>MIC</b> opens a microphone or line input only when you press ENABLE; it starts muted.</p>
   <p>Files you load are read on this device only. Recording stops at 60 s and saves as WAV.</p>
 </div>
 <div id="status" role="status"></div>
@@ -181,7 +186,15 @@ $('enter').addEventListener('click', () => {
 });
 
 addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => { e.preventDefault(); if (ctl.started) ctl.loadFiles([...e.dataTransfer.files]); });
+addEventListener('drop', e => {
+  e.preventDefault(); if (!ctl.started) return;
+  const dt = e.dataTransfer, folder = [...(dt.items || [])].some(i => i.webkitGetAsEntry?.()?.isDirectory);
+  if (!folder) return void ctl.loadFiles([...dt.files]);
+  const entries = ctl.library.entriesFromDrop(dt); // a dropped folder: scan it into MY MUSIC
+  ctl.only(ctl.library); ctl.library.open(); entries.then(list => ctl.library.scan(list));
+});
+$('libbtn').addEventListener('click', () => { ctl.only(ctl.library); ctl.library.toggle(); $('libbtn').setAttribute('aria-expanded', String(!ctl.library.root.hidden)); });
+$('micbtn').addEventListener('click', () => { ctl.only(ctl.mic); ctl.mic.toggle(); $('micbtn').setAttribute('aria-expanded', String(!ctl.mic.root.hidden)); });
 
 await setMode(params.get('view') === 'flat' || (phone.matches && params.get('view') !== '3d') ? 'flat' : '3d');
 window.DJ = ctl;
