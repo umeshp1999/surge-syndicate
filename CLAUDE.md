@@ -108,3 +108,24 @@ All 16 picked:
 - Repo https://github.com/umeshp1999/surge-syndicate (main), made PUBLIC by the owner on 12 Dec 2026. Contents: website/ + build scripts, CLAUDE.md, _research, README. A whitelist .gitignore keeps out render outputs, .blend files, the client PDFs, WhatsApp/reference media, _swarm and _vggt.
 - Friend collaborator: eyeush-gif invited with write access (12 Dec 2026); pending until they accept.
 - Live preview (GitHub Pages, Actions workflow .github/workflows/pages.yml publishes website/ without _render on every push to main): https://umeshp1999.github.io/surge-syndicate/. Public; netlify.toml is unused.
+
+## Owner direction, 19 Dec 2026 (MCQ round 11: music sources, learning, console extras)
+- Wants easy access to any type of music: SoundCloud and more music stations as well as Spotify, so beginners can play.
+- MIXABLE on the decks: own files/folder library, rekordbox XML, genre engines, Audius search (artist credit + link + licence notice), SURGE crew crate (owner supplies files and confirms rights; repo is public), mic/line input.
+- LISTEN-ONLY, official players beside the console, never routed into decks, FX, analysis or recordings: Spotify embed, SoundCloud widget, internet radio (Radio Browser directory). Reason: Spotify's policy forbids mixing/overlapping; SoundCloud's API terms forbid modifying and saving without uploader consent. Never claim these can be mixed.
+- Set recordings exclude Audius audio until the owner clears the rights (the licence does not clearly cover exported mixes).
+- Learning (all picked): guided lessons, beginner mode, live coach, practice games with scores.
+- Extras (all picked): smart mix help, record + share set, mix drives the stage, phone play mode.
+
+## Owner direction, 19 Dec 2026 (MCQ round 12: zoom, iPad, wow features)
+- Zoom on the 3D console: free zoom + pan (pinch, Ctrl+scroll, +/- buttons, two-finger drag, reset), double-tap to focus, magnifier on touch, auto-follow camera (off by default). Plain scroll keeps turning the knob under the cursor.
+- iPad must be fully functional. It opens a TOUCH console (two jogs, mixer, pads, waveforms on one screen) with the 3D console one tap away. Installable as an app, genre engines offline.
+- Linked iPads: several people join one session, each takes a deck on THEIR OWN iPad and they mix together; an iPad can also control the console on a laptop/big screen. One host device makes the sound, the others send controls. A server needs the owner's OK on hosting and cost first; build and test locally only.
+- Safari on iPad has no Web MIDI: never claim controller support there.
+- Wow features: Ghost DJ + mix replay, look inside the console, club mode, hand-gesture FX (on-device camera, opt-in). Flash rules apply to all.
+
+## Owner direction, 19 Dec 2026 (MCQ round 13: professional mode, settings, AI teacher)
+- Modes: first visit asks LEARN or PROFESSIONAL, remembered after that, one-tap switch in the top bar. Professional = full console, no lessons, tips, glowing hints or voice.
+- Layout: one settings panel (gear: Audio, Decks, Mixer, Display, Controller, Learning + search), a customisable quick bar, saved setups (export/import as a file), hide-everything mode. The RX3-style touchscreen pages stay and share the same state.
+- AI teacher = smart teacher in the browser, no server, no paid AI, no key in the site. Answers come from a prepared DJ guide, not free chat: never present it as a chatbot or claim it is a language model.
+- Teacher skills: talks while you play (device voice, mutable), report after each mix, shows techniques by moving the real controls, personal 5-minute practice plan.
