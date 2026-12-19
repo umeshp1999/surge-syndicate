@@ -1,0 +1,542 @@
+{
+ "version": 1,
+ "task": 119,
+ "frame": {
+  "units": "m",
+  "scale": 1.0,
+  "height_m": 1.86,
+  "up": "Y (glTF)",
+  "front": "+Z (glTF), -Y in Blender",
+  "origin": "centre of the feet on the floor",
+  "pose": "A-pose, arms 35 deg out, forearms slightly forward",
+  "mannequin": "mannequin_worn.glb",
+  "note": "Every piece shares this origin, scale and pose: load all of them at (0,0,0) with no transform. Blender axes: x right, y back, z up."
+ },
+ "layer_note": "slot groups: top/bottom/shoes/headwear/gear. Higher layer = further from the skin (draw/overlap order). pieces with the same variant_group are alternatives of one product.",
+ "zones": [
+  "head",
+  "neck",
+  "shoulders",
+  "chest",
+  "back",
+  "belly",
+  "upper_arms",
+  "forearms",
+  "hands",
+  "hips",
+  "thighs",
+  "shins",
+  "feet"
+ ],
+ "pieces": [
+  {
+   "id": "tank",
+   "name": "SURGE x BAVA tank",
+   "slot": "top",
+   "layer": 1,
+   "file": "tank.glb",
+   "bytes": 348084,
+   "concept": false,
+   "hides": [
+    "chest",
+    "back",
+    "belly",
+    "shoulders"
+   ],
+   "size_m": [
+    0.592,
+    0.272,
+    0.721
+   ],
+   "tris": 14350,
+   "bbox_m": {
+    "min": [
+     -0.303,
+     -0.019,
+     0.867
+    ],
+    "max": [
+     0.289,
+     0.253,
+     1.588
+    ]
+   },
+   "alternatives": [
+    "tee_eye"
+   ],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 3.89,
+    "median_gap_mm": 7.1
+   }
+  },
+  {
+   "id": "tee_eye",
+   "name": "Numbered eye tee 027/100",
+   "slot": "top",
+   "layer": 1,
+   "file": "tee_eye.glb",
+   "bytes": 1173324,
+   "concept": true,
+   "hides": [
+    "chest",
+    "back",
+    "belly",
+    "shoulders",
+    "upper_arms"
+   ],
+   "size_m": [
+    0.9,
+    0.257,
+    0.711
+   ],
+   "tris": 32792,
+   "bbox_m": {
+    "min": [
+     -0.453,
+     -0.013,
+     0.882
+    ],
+    "max": [
+     0.447,
+     0.245,
+     1.593
+    ]
+   },
+   "alternatives": [
+    "tank"
+   ],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 3.94,
+    "median_gap_mm": 13.7
+   }
+  },
+  {
+   "id": "hoodie_raw",
+   "name": "Raw-cut hoodie (closed)",
+   "slot": "top",
+   "layer": 2,
+   "file": "hoodie_raw.glb",
+   "bytes": 2328044,
+   "concept": true,
+   "hides": [
+    "chest",
+    "back",
+    "belly",
+    "shoulders",
+    "upper_arms",
+    "forearms",
+    "neck"
+   ],
+   "size_m": [
+    1.249,
+    0.508,
+    0.848
+   ],
+   "tris": 67504,
+   "bbox_m": {
+    "min": [
+     -0.625,
+     -0.181,
+     0.816
+    ],
+    "max": [
+     0.624,
+     0.327,
+     1.664
+    ]
+   },
+   "variant_group": "hoodie_raw",
+   "alternatives": [
+    "hoodie_raw_open"
+   ],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 3.78,
+    "median_gap_mm": 19.3
+   }
+  },
+  {
+   "id": "hoodie_raw_open",
+   "name": "Raw-cut hoodie (open)",
+   "slot": "top",
+   "layer": 2,
+   "file": "hoodie_raw_open.glb",
+   "bytes": 2333356,
+   "concept": true,
+   "hides": [
+    "back",
+    "shoulders",
+    "upper_arms",
+    "forearms"
+   ],
+   "size_m": [
+    1.249,
+    0.508,
+    0.848
+   ],
+   "tris": 67504,
+   "bbox_m": {
+    "min": [
+     -0.625,
+     -0.181,
+     0.816
+    ],
+    "max": [
+     0.624,
+     0.327,
+     1.664
+    ]
+   },
+   "variant_group": "hoodie_raw",
+   "alternatives": [
+    "hoodie_raw"
+   ],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 3.78,
+    "median_gap_mm": 20.0
+   }
+  },
+  {
+   "id": "cargo_cage",
+   "name": "Cage cargo pants",
+   "slot": "bottom",
+   "layer": 1,
+   "file": "cargo_cage.glb",
+   "bytes": 1837336,
+   "concept": true,
+   "hides": [
+    "hips",
+    "thighs",
+    "shins",
+    "belly"
+   ],
+   "size_m": [
+    0.635,
+    0.295,
+    1.037
+   ],
+   "tris": 75688,
+   "bbox_m": {
+    "min": [
+     -0.314,
+     -0.029,
+     0.051
+    ],
+    "max": [
+     0.321,
+     0.266,
+     1.087
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 4.12,
+    "median_gap_mm": 45.8
+   }
+  },
+  {
+   "id": "gear_boots",
+   "name": "Steel-toe platform boots",
+   "slot": "shoes",
+   "layer": 1,
+   "file": "gear_boots.glb",
+   "bytes": 1443232,
+   "concept": true,
+   "hides": [
+    "feet",
+    "shins"
+   ],
+   "size_m": [
+    0.544,
+    0.335,
+    0.332
+   ],
+   "tris": 56916,
+   "bbox_m": {
+    "min": [
+     -0.272,
+     -0.106,
+     -0.063
+    ],
+    "max": [
+     0.272,
+     0.228,
+     0.269
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 0.24,
+    "median_gap_mm": 23.2
+   }
+  },
+  {
+   "id": "gear_gloves",
+   "name": "Fingerless chrome-knuckle gloves",
+   "slot": "gear",
+   "layer": 1,
+   "file": "gear_gloves.glb",
+   "bytes": 1109688,
+   "concept": true,
+   "hides": [
+    "hands"
+   ],
+   "size_m": [
+    0.119,
+    0.181,
+    0.155
+   ],
+   "tris": 27794,
+   "bbox_m": {
+    "min": [
+     -0.638,
+     -0.213,
+     0.976
+    ],
+    "max": [
+     -0.52,
+     -0.032,
+     1.13
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 0.62,
+    "median_gap_mm": 2.2
+   }
+  },
+  {
+   "id": "gear_balaclava",
+   "name": "Knit balaclava",
+   "slot": "headwear",
+   "layer": 1,
+   "file": "gear_balaclava.glb",
+   "bytes": 790008,
+   "concept": true,
+   "hides": [
+    "head",
+    "neck"
+   ],
+   "size_m": [
+    0.287,
+    0.205,
+    0.355
+   ],
+   "tris": 34810,
+   "bbox_m": {
+    "min": [
+     -0.143,
+     0.019,
+     1.511
+    ],
+    "max": [
+     0.143,
+     0.223,
+     1.866
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 2.26,
+    "median_gap_mm": 5.0
+   }
+  },
+  {
+   "id": "gear_visor",
+   "name": "Red shield visor",
+   "slot": "headwear",
+   "layer": 2,
+   "file": "gear_visor.glb",
+   "bytes": 296972,
+   "concept": true,
+   "hides": [],
+   "size_m": [
+    0.224,
+    0.21,
+    0.07
+   ],
+   "tris": 11568,
+   "bbox_m": {
+    "min": [
+     -0.112,
+     0.008,
+     1.713
+    ],
+    "max": [
+     0.112,
+     0.218,
+     1.783
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 10.4,
+    "median_gap_mm": 16.3
+   }
+  },
+  {
+   "id": "gear_earplug",
+   "name": "Chrome earplug pendant",
+   "slot": "gear",
+   "layer": 2,
+   "file": "gear_earplug.glb",
+   "bytes": 333600,
+   "concept": true,
+   "hides": [],
+   "size_m": [
+    0.13,
+    0.204,
+    0.335
+   ],
+   "tris": 8268,
+   "bbox_m": {
+    "min": [
+     -0.065,
+     -0.025,
+     1.276
+    ],
+    "max": [
+     0.065,
+     0.178,
+     1.611
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 2.18,
+    "median_gap_mm": 12.4
+   }
+  },
+  {
+   "id": "gear_harness",
+   "name": "Leather chain harness",
+   "slot": "gear",
+   "layer": 3,
+   "file": "gear_harness.glb",
+   "bytes": 1442228,
+   "concept": true,
+   "hides": [],
+   "size_m": [
+    0.333,
+    0.271,
+    0.544
+   ],
+   "tris": 41236,
+   "bbox_m": {
+    "min": [
+     -0.166,
+     -0.022,
+     1.046
+    ],
+    "max": [
+     0.166,
+     0.249,
+     1.59
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 1.31,
+    "median_gap_mm": 11.3
+   }
+  },
+  {
+   "id": "gear_chest_rig",
+   "name": "Webbing chest rig",
+   "slot": "gear",
+   "layer": 4,
+   "file": "gear_chest_rig.glb",
+   "bytes": 1406488,
+   "concept": true,
+   "hides": [],
+   "size_m": [
+    0.308,
+    0.312,
+    0.419
+   ],
+   "tris": 45332,
+   "bbox_m": {
+    "min": [
+     -0.154,
+     -0.061,
+     1.174
+    ],
+    "max": [
+     0.154,
+     0.251,
+     1.593
+    ]
+   },
+   "alternatives": [],
+   "fit": {
+    "under_skin_gt_2mm": 0,
+    "worst_under_skin_mm": 0.0,
+    "min_signed_mm": 1.38,
+    "median_gap_mm": 14.9
+   }
+  }
+ ],
+ "pending": [
+  {
+   "id": "belt_chain",
+   "file": "belt_chain.glb",
+   "reason": "product-frame hoop, not yet re-oriented and sized to the 32 x 22 cm waist"
+  },
+  {
+   "id": "belt_harness",
+   "file": "belt_harness.glb",
+   "reason": "product-frame hoop, not yet re-oriented and sized to the waist"
+  },
+  {
+   "id": "cap_thorn",
+   "file": "cap_thorn.glb",
+   "reason": "product frame; needs seating on the new round head"
+  },
+  {
+   "id": "sock_cage",
+   "file": "sock_cage.glb",
+   "reason": "single sock in product frame; needs a mirrored pair over the ankles, under the boots"
+  },
+  {
+   "id": "jewel_ring",
+   "file": "jewel_ring.glb",
+   "reason": "product frame; needs a finger position on the mannequin hand"
+  },
+  {
+   "id": "jewel_chain",
+   "file": "jewel_chain.glb",
+   "reason": "product frame; needs draping on the collarbones"
+  },
+  {
+   "id": "jewel_cuff",
+   "file": "jewel_cuff.glb",
+   "reason": "product frame; ear cuff needs an ear (the mannequin has none): wrist or neck placement to decide"
+  },
+  {
+   "id": "jewel_pendant",
+   "file": "jewel_pendant.glb",
+   "reason": "product frame; needs hanging from the neck chain"
+  }
+ ]
+}

@@ -10,7 +10,8 @@ import garment_core as G
 
 NAME = sys.argv[sys.argv.index('--') + 1]
 OUT = os.path.join(HERE, 'out', NAME)
-GLB = os.path.abspath(os.path.join(HERE, '..', '..', 'assets', '3d', NAME + '.glb'))
+FIX = os.environ.get('SURGE_FIX') == '1'      # task 119: the #30 review geometry fixes; writes assets/3d/worn/src/<name>.glb and render_fix.blend, shop GLBs untouched
+GLB = os.path.abspath(os.path.join(HERE, '..', '..', 'assets', '3d', *(['worn', 'src'] if FIX else []), NAME + '.glb'))
 g = G.garment(NAME)
 T = bpy.data.objects['Garment']
 for o in list(bpy.data.objects):
@@ -188,6 +189,15 @@ def fray(loop, down, count, mat, lo=0.006, hi=0.022, w=0.0007):
         L = random.uniform(lo, hi) * (1 if random.random() > 0.06 else 1.8)
         side = (pts[j] - pts[i]).normalized()
         d = (down + Vector((random.uniform(-.5, .5), random.uniform(-.5, .5), random.uniform(-.2, .3))) * 0.7).normalized()
+        if FIX:   # soft frayed thread: hair-thin, five segments, a lazy S-curl, tapering to nothing (no flat shards)
+            a = p + n * 0.0012; ww = w * 0.5; amp = random.uniform(0.15, 0.45) * L; ph = random.uniform(0, 6.28); k = len(V)
+            ring = []
+            for q in range(6):
+                u = q / 5; c_ = a + d * L * u + side * math.sin(ph + u * 4.2) * amp * u + n * math.sin(ph * 1.7 + u * 3.1) * amp * 0.5 * u
+                ring.append((c_, ww * (1 - u * 0.85)))
+            for c_, wq in ring: V += [c_ - side * wq, c_ + side * wq]
+            for q in range(5): F.append((k + 2 * q, k + 2 * q + 1, k + 2 * q + 3, k + 2 * q + 2))
+            continue
         a = p + n * 0.0012; b = a + d * L * 0.55 + side * random.uniform(-.004, .004); c = a + d * L + side * random.uniform(-.006, .006) + n * random.uniform(-.003, .004)
         k = len(V); V += [a - side * w, a + side * w, b + side * w * .7, b - side * w * .7, c]
         F += [(k, k + 1, k + 2, k + 3), (k + 3, k + 2, k + 4)]
@@ -260,7 +270,10 @@ if NAME == 'hoodie_raw':
     # cord channel: a padded folded band round the face opening, twin stitched
     rim_pts = [hp(i / 90, 1.0) for i in range(90)]
     rim_n = [n_in(i / 90, 1.0) for i in range(90)]
-    tube('hood_channel', rim_pts, 0.0125, shell, 12, closed=True, flat=0.6, normals=rim_n)
+    if FIX:   # a folded rib edge about 1 cm wide, not a 25 mm rubber hose
+        tube('hood_channel', rim_pts, 0.0055, rib, 10, closed=True, flat=0.42, normals=rim_n)
+    else:
+        tube('hood_channel', rim_pts, 0.0125, shell, 12, closed=True, flat=0.6, normals=rim_n)
     for s_ in (0.90, 0.855):   # outside only, and behind the shoulders
         line_ = [off(i / 90, s_, -0.0048) for i in range(16, 75)]
         tube('hood_stitch', line_, 0.0009, bone_thread, 4, normals=[n_in(i / 90, s_) for i in range(16, 75)])
@@ -409,9 +422,21 @@ if NAME == 'cargo_cage':
         radii = [mid if r is None else r for r in radii]
         radii = [max(radii[i], sum(radii[(i + k) % 32] for k in (-2, -1, 0, 1, 2)) / 5) + 0.005 for i in range(32)]
         ring_pts = [leg_c + Vector((math.cos(2 * math.pi * i / 32), math.sin(2 * math.pi * i / 32), 0)) * radii[i] for i in range(32)]
-        tube('ankle_strap', ring_pts, 0.012, webbing, 8, closed=True, flat=0.2, normals=[(q - leg_c).normalized() for q in ring_pts])
-        p = max(ring_pts, key=lambda q: sgn * q.x)
-        torus('ankle_ring', p + Vector((sgn * 0.006, 0, 0)), Vector((sgn, 0, 0)), 0.014, 0.003, chrome)
+        if FIX:   # a fabric drawcord channel (22 mm of the cargo cloth, turned and stitched) with the cord and a spring cord lock
+            tube('ankle_channel', ring_pts, 0.011, shell, 8, closed=True, flat=0.30, normals=[(q - leg_c).normalized() for q in ring_pts])
+            for off_ in (0.0035, -0.0035):
+                tube('ankle_stitch', [q + (q - leg_c).normalized() * 0.0019 + Vector((0, 0, off_ * 2.6)) for q in ring_pts], 0.0007, webbing, 4, closed=True, normals=[(q - leg_c).normalized() for q in ring_pts])
+            p = max(ring_pts, key=lambda q: sgn * q.x); out_ = Vector((sgn, 0, 0))
+            lock = p + out_ * 0.011 + Vector((0, 0, -0.004))
+            box('cord_lock', lock, 0.010, 0.012, 0.016, black_metal)
+            for dy in (-0.004, 0.004):   # two cord ends: out of the channel, through the lock, hanging with knotted tips
+                path = [p + out_ * 0.002 + Vector((0, dy, 0.003)), lock + Vector((0, dy, 0.006)), lock + Vector((out_.x * 0.004, dy * 2.4, -0.026)), lock + Vector((out_.x * 0.006, dy * 3.2, -0.052))]
+                tube('cord', path, 0.0016, webbing, 6)
+                torus('cord_tip', path[-1], Vector((0, 0, 1)), 0.0028, 0.0017, webbing, 10, 5)
+        else:
+            tube('ankle_strap', ring_pts, 0.012, webbing, 8, closed=True, flat=0.2, normals=[(q - leg_c).normalized() for q in ring_pts])
+            p = max(ring_pts, key=lambda q: sgn * q.x)
+            torus('ankle_ring', p + Vector((sgn * 0.006, 0, 0)), Vector((sgn, 0, 0)), 0.014, 0.003, chrome)
 
 # ---------------- cloth thickness, apply everything, save, export ----------------
 sol = T.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = {'tee_eye': 0.0016, 'hoodie_raw': 0.0032, 'cargo_cage': 0.0014}[NAME]; sol.offset = 0.0
@@ -434,12 +459,12 @@ for mname, objs in byname.items():
 T.name = NAME + '_body'
 meshes = [o for o in scn.collection.objects if o.type == 'MESH']
 tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'render.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'render_fix.blend' if FIX else 'render.blend'))
 for img in bpy.data.images:
     if img.size[0] > 1024: img.scale(1024, 1024); img.pack()
 os.makedirs(os.path.dirname(GLB), exist_ok=True)
 for o in bpy.data.objects: o.select_set(o.type == 'MESH')
 bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
                           export_image_format='JPEG', export_image_quality=80)
-json.dump(dict(tris=tris, objects=len(meshes), glb_bytes=os.path.getsize(GLB)), open(os.path.join(OUT, 'finish.json'), 'w'))
+json.dump(dict(tris=tris, objects=len(meshes), glb_bytes=os.path.getsize(GLB)), open(os.path.join(OUT, 'finish_fix.json' if FIX else 'finish.json'), 'w'))
 print('FINISH', NAME, 'tris', tris, 'objects', len(meshes), 'glb', os.path.getsize(GLB))
