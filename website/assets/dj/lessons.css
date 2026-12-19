@@ -1,0 +1,67 @@
+/* SURGE DJ lessons + beginner mode. Everything that teaches carries [data-teach]: professional mode hides all of it. */
+:root{--coach:0px;--amber:#ffb000}
+body[data-mode=pro] [data-teach]{display:none!important}
+#c{top:var(--head,48px);bottom:calc(var(--strip) + var(--coach));height:calc(100% - var(--head,48px) - var(--strip) - var(--coach))}
+#panel{top:var(--head,48px);bottom:calc(var(--strip) + var(--coach))}
+#help{top:calc(var(--head,48px) + 6px)}
+
+/* choice gate: shown once */
+#modegate{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:18px;background:#07070af2;padding:24px;text-align:center}
+#modegate h2{margin:0;font-size:16px;letter-spacing:.22em;font-weight:600}
+#modegate .choices{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#modegate button{width:min(260px,86vw);min-height:96px;padding:14px;border:1px solid #ebe8e144;background:#0c0c11;display:grid;gap:8px;align-content:center;text-align:center}
+#modegate button b{font-size:16px;letter-spacing:.2em}
+#modegate button span{color:var(--steel);line-height:1.5;letter-spacing:.06em}
+#modegate button:hover,#modegate button:focus-visible{border-color:var(--amber)}
+#modegate p{margin:0;color:var(--steel);max-width:46ch;line-height:1.6}
+
+/* coach card */
+#coach{position:fixed;z-index:4;width:min(340px,calc(100vw - 16px));padding:12px 14px 10px;background:#0b0b10fa;border:1px solid var(--amber);box-shadow:0 6px 28px #000c;line-height:1.5}
+#coach .c-top{display:flex;justify-content:space-between;gap:8px;color:var(--amber);font-size:10px;letter-spacing:.18em;margin-bottom:6px}
+#coach .c-text{margin:0 0 6px;font-size:13px;letter-spacing:.04em;color:var(--bone)}
+#coach .c-key{margin:0 0 6px;color:var(--steel);font-size:11px}
+#coach .c-key kbd{font:inherit;border:1px solid #ebe8e155;padding:0 5px;color:var(--bone)}
+#coach .c-hint{margin:0 0 8px;padding:6px 8px;border-left:3px solid var(--amber);background:#ffb00014;font-size:12px}
+#coach .c-btns{display:flex;flex-wrap:wrap;gap:4px}
+#coach .c-btns button,#lessons button,#coach .c-done button{min-height:44px;min-width:44px;padding:0 10px;border:1px solid #ebe8e133;background:#101016;font-size:11px}
+#coach .c-btns button:hover,#coach .c-done button:hover,#lessons button:hover{border-color:var(--amber)}
+#coach .c-done{display:grid;gap:6px}
+#coach .c-done button.go{background:var(--amber);border-color:var(--amber);color:#150d00;font-weight:700}
+#coach .x{margin-left:auto}
+body.coach-docked #coach{left:0!important;right:0;top:auto!important;bottom:var(--strip);width:auto;border-width:1px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* lessons menu */
+#lessons{position:fixed;right:10px;top:calc(var(--head,48px) + 6px);z-index:5;width:min(380px,calc(100vw - 20px));max-height:calc(100% - var(--head,48px) - var(--strip) - 16px);overflow:auto;padding:12px;background:#0b0b10f7;border:1px solid #ebe8e133}
+#lessons h2{margin:0 0 4px;font-size:12px;letter-spacing:.2em;color:var(--amber)}
+#lessons p{margin:0 0 8px;color:var(--steel);line-height:1.5}
+#lessons ol{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+#lessons ol button{width:100%;text-align:left;display:flex;gap:8px;align-items:center}
+#lessons ol button .tick{width:18px;color:var(--amber)}
+#lessons ol button small{margin-left:auto;color:var(--steel)}
+#lessons .row{display:flex;gap:4px;flex-wrap:wrap}
+
+/* guide: 3D scrim canvas and flat-layout classes */
+#guide{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.t-dim{opacity:.4}
+.t-glow{outline:3px solid var(--amber)!important;outline-offset:3px;box-shadow:0 0 0 7px #ffb00033,0 0 26px 4px #ffb000aa!important;position:relative;z-index:1;animation:t-pulse 2.4s ease-in-out infinite}
+.t-glow.t-hint{outline-width:4px;box-shadow:0 0 0 12px #ffb00044,0 0 36px 8px #ffb000dd!important}
+.p-tab.t-glow{animation:none}
+@keyframes t-pulse{50%{box-shadow:0 0 0 4px #ffb00022,0 0 14px 1px #ffb00066}}
+@media (prefers-reduced-motion:reduce){.t-glow{animation:none}}
+
+/* top bar additions */
+#modebtn{min-width:44px;letter-spacing:.12em}
+/* phones: the two teaching buttons get their own row under the top bar (learn mode only), so nothing is clipped */
+@media (max-width:760px){
+  header{flex-wrap:wrap;height:auto;min-height:48px;align-content:flex-start;padding-bottom:0}
+  header>*{align-self:center}
+  header img{height:20px}
+  header .h{padding:0 4px;font-size:10px;letter-spacing:.03em}
+  header{gap:3px}
+  #coach .c-btns{flex-wrap:nowrap}
+  #coach .c-btns button{padding:0 7px;min-width:44px}
+  #lessonsbtn,#simplebtn{order:9;flex:1 1 calc(50% - 3px);margin-bottom:3px}
+  body[data-mode=pro] header{height:48px}
+}
+#modebtn[aria-pressed=true]{background:#1d1300;border-color:var(--amber);color:var(--amber)}

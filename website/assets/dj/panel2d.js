@@ -92,6 +92,22 @@ export async function createPanel2D({ root, ctl }) {
       });
       for (const t of ['pointerup', 'pointercancel']) j.addEventListener(t, () => { if (s?.zone === 'top') ctl.release(`d${d}.jog_touch`); s = null; });
     }
+    // names for screen readers ("Deck 2 PLAY"), and arrow keys on every knob and fader
+    const who = c.deck ? `Deck ${c.deck} ` : c.channel ? `Channel ${c.channel} ` : '';
+    node.el.setAttribute('aria-label', who + (label ?? c.label ?? name.replace(/_/g, ' ')));
+    if (bind.kind === 'knob' || bind.kind === 'fader') {
+      const [lo, hi] = id.endsWith('.tempo') ? [-1, 1] : [0, 1], e = node.el;
+      e.tabIndex = 0; e.setAttribute('role', 'slider'); e.setAttribute('aria-valuemin', String(lo)); e.setAttribute('aria-valuemax', String(hi));
+      e.addEventListener('keydown', (ev) => {
+        const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[ev.key], jump = { Home: lo, End: hi, PageUp: null, PageDown: null }[ev.key];
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (d !== undefined) ctl.set(id, B.clamp(ctl.value(id) + d * (hi - lo) * (ev.shiftKey ? 0.01 : 0.05), lo, hi));
+        else if (jump !== undefined && jump !== null) ctl.set(id, jump);
+        else if (ev.key === 'Delete' || ev.key === 'Backspace') ctl.set(id, B.defaultValue(id));
+        else return;
+        ev.preventDefault(); ev.stopPropagation();
+      });
+    }
     nodes.push(node);
     return wrap;
   }
@@ -212,9 +228,10 @@ export async function createPanel2D({ root, ctl }) {
       const l = lv[n.name];
       if (n.kind === 'button') {
         if (l) { n.el.style.setProperty('--led', l.color ? PAD_CSS[l.color] : '#e3141f'); n.el.style.setProperty('--on', String(Math.min(1, l.level))); n.el.classList.toggle('lit', l.level > 0.5); }
-      } else if (n.kind === 'knob') n.pin.style.transform = `rotate(${B.motion(n.cfg, ctl.value(n.id)).rotateDeg}deg)`;
+      } else if (n.kind === 'knob') { const v = ctl.value(n.id); n.pin.style.transform = `rotate(${B.motion(n.cfg, v).rotateDeg}deg)`; n.el.setAttribute('aria-valuenow', v.toFixed(2)); }
       else if (n.kind === 'fader') {
         const v = ctl.value(n.id), t = n.id.endsWith('.tempo') ? (v + 1) / 2 : v;
+        n.el.setAttribute('aria-valuenow', v.toFixed(2));
         n.cap.style.setProperty('--t', String(t));
       } else if (n.kind === 'switch' || n.kind === 'selector') {
         const v = ctl.value(n.id), c = n.cfg;

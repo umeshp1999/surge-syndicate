@@ -16,7 +16,7 @@
   button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
   button:focus-visible,.p-ctl [tabindex]:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
   [hidden]{display:none!important}
-  #c{position:fixed;left:0;right:0;top:48px;bottom:var(--strip);width:100%;height:calc(100% - 48px - var(--strip));display:block}
+  #c{position:fixed;left:0;right:0;top:var(--head,48px);bottom:var(--strip);width:100%;height:calc(100% - 48px - var(--strip));display:block}
   header{position:fixed;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #ebe8e11f;background:#07070af2;z-index:3}
   header a{display:flex;align-items:center;margin-right:6px}
   header img{height:30px;display:block}
@@ -37,7 +37,7 @@
   #help p{margin:0 0 8px}
 
   /* ---- phone layout */
-  #panel{position:fixed;left:0;right:0;top:48px;bottom:var(--strip);display:flex;flex-direction:column}
+  #panel{position:fixed;left:0;right:0;top:var(--head,48px);bottom:var(--strip);display:flex;flex-direction:column}
   .p-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:2px}
   .p-tab{min-height:44px;border:1px solid #ebe8e126;background:#0c0c11;font-size:11px;padding:0}
   .p-tab[aria-pressed=true]{background:var(--blood);color:#0a0203;border-color:var(--blood)}
@@ -90,6 +90,7 @@
   @media (orientation:landscape) and (max-height:500px){:root{--strip:20px}#status{font-size:10px}}
   @media (max-width:760px){header{gap:3px;padding:0 6px}header img{height:24px}.h{padding:0 7px}}
 </style>
+<link rel="stylesheet" href="assets/dj/lessons.css">
 </head>
 <body>
 <header>
@@ -104,6 +105,9 @@
     <button class="h" id="orbit" aria-pressed="false">ORBIT</button>
   </nav>
   <span class="sp"></span>
+  <button class="h" id="lessonsbtn" data-teach aria-expanded="false" aria-label="Lessons">LESSONS</button>
+  <button class="h" id="simplebtn" data-teach aria-label="Switch between the simple console and the full console">FULL CONSOLE</button>
+  <button class="h" id="modebtn" aria-pressed="false" aria-label="Learn mode. Switch to professional">LEARN</button>
   <button class="h" id="wav" hidden>SAVE WAV</button>
   <button class="h" id="libbtn" aria-expanded="false" aria-label="My music folder and crew crate">MUSIC</button>
   <button class="h" id="micbtn" aria-expanded="false" aria-label="Microphone and line input">MIC</button>
@@ -134,6 +138,7 @@
 <input type="file" id="rbfolder" multiple hidden>
 <script type="module">
 import {createController} from './assets/dj/controller.js';
+import {createLessonsUi} from './assets/dj/lessons-ui.js';
 
 const $ = id => document.getElementById(id);
 const ctl = createController({fileInput: $('file'), xmlInput: $('rbxml'), folderInput: $('rbfolder')});
@@ -180,9 +185,32 @@ $('wav').addEventListener('click', () => {
 });
 ctl.on(what => { if (what === 'wav') $('wav').hidden = false; });
 
+// lessons + beginner mode (assets/dj/lessons-*.js). Targets are control ids; this maps an id to the current layout.
+const host = {
+  layout: () => mode === '3d' ? '3d' : 'flat',
+  rect(id) {
+    if (mode === '3d') return three?.items.has(id) ? three.rectOf(id) : null;
+    const e = $('panel').querySelector(`[data-ctl="${id}"]`), r = e?.getBoundingClientRect();
+    return r && r.width ? {x: r.left, y: r.top, w: r.width, h: r.height} : null;
+  },
+  reveal(id) {
+    if (mode !== 'flat') return;
+    const e = $('panel').querySelector(`[data-ctl="${id}"]`), page = e?.closest('.p-page');
+    const zone = page && [...page.classList].find(c => /^p-(deck1|deck2|mixer|fx|screen)$/.test(c))?.slice(2);
+    if (zone && page.hidden) flat.show(zone);
+    // phones scroll inside the page: bring the glowing control into the visible part, clear of the docked card
+    requestAnimationFrame(() => e?.scrollIntoView({block: 'center', inline: 'nearest'}));
+  },
+  view: () => { const cs = getComputedStyle(document.documentElement); return {w: innerWidth, h: innerHeight, top: parseInt(cs.getPropertyValue('--head')) || 48, bottom: parseInt(cs.getPropertyValue('--strip')) || 28}; },
+};
+const lessons = createLessonsUi({ctl, host});
+window.DJLESSONS = lessons;
+const forcedMode = ['learn', 'pro'].includes(params.get('mode')) ? params.get('mode') : null;
+
 $('enter').addEventListener('click', () => {
   $('gate').hidden = true;
   ctl.start().then(() => { window.DJREADY = true; }).catch(e => { console.error(e); ctl.say('AUDIO COULD NOT START', 0); });
+  lessons.onStart(forcedMode);
 });
 
 addEventListener('dragover', e => e.preventDefault());
@@ -200,6 +228,7 @@ await setMode(params.get('view') === 'flat' || (phone.matches && params.get('vie
 window.DJ = ctl;
 const loop = now => {
   if (mode === '3d') three.render(now); else flat.render(now);
+  lessons.frame(now);
   const s = ctl.model().status;
   if ($('status').textContent !== s) $('status').textContent = s;
   requestAnimationFrame(loop);
