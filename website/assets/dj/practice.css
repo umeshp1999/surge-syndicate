@@ -1,0 +1,33 @@
+/* SURGE DJ live coach tip + practice games. Carries [data-teach]: lessons.css hides it all in professional mode. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#livecoach,#gamecard{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--strip,28px) + 10px);z-index:4;width:min(520px,calc(100vw - 16px));padding:10px 14px;background:#0b0b10fa;border:1px solid var(--amber,#ffb000);box-shadow:0 6px 28px #000c;line-height:1.5}
+#livecoach[hidden],#gamecard[hidden],#games[hidden],#coachguide[hidden]{display:none}
+#livecoach .lc-top,#gamecard .g-top{display:flex;justify-content:space-between;gap:8px;color:var(--amber,#ffb000);font-size:10px;letter-spacing:.18em;margin-bottom:4px}
+#livecoach .lc-text,#gamecard .g-text{margin:0 0 6px;font-size:13px;letter-spacing:.03em;color:var(--bone,#ebe8e1)}
+#livecoach .lc-btns,#gamecard .g-btns,#games .row{display:flex;flex-wrap:wrap;gap:4px}
+#livecoach button,#gamecard button,#games button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #ebe8e133;background:#101016;font-size:11px}
+#livecoach button:hover,#gamecard button:hover,#games button:hover{border-color:var(--amber,#ffb000)}
+#livecoach button.go,#gamecard button.go,#games button.go{background:var(--amber,#ffb000);border-color:var(--amber,#ffb000);color:#150d00;font-weight:700}
+#gamecard .g-live{margin:0 0 6px;font-size:12px;color:var(--bone,#ebe8e1);font-variant-numeric:tabular-nums}
+#gamecard .g-bar{height:6px;background:#1a1a22;margin-bottom:8px}
+#gamecard .g-bar i{display:block;height:100%;width:0;background:var(--amber,#ffb000)}
+#gamecard .g-form,#games .g-form{margin:0 0 8px;font-size:11px;color:var(--steel,#8d939c);line-height:1.5}
+#gamecard .g-parts{margin:0 0 8px;padding-left:18px;font-size:12px;line-height:1.6}
+#games{position:fixed;right:10px;top:calc(var(--head,48px) + 6px);z-index:5;width:min(440px,calc(100vw - 20px));max-height:calc(100% - var(--head,48px) - var(--strip,28px) - 16px);overflow:auto;padding:12px;background:#0b0b10f7;border:1px solid #ebe8e133}
+#games h2{margin:0 0 6px;font-size:13px;letter-spacing:.22em;font-weight:600}
+#games .g-info{margin:0 0 10px;color:var(--steel,#8d939c);font-size:12px}
+#games .g-item{border-top:1px solid #ebe8e122;padding:10px 0;display:grid;gap:6px;justify-items:start}
+#games .g-item p{margin:0;font-size:12px;line-height:1.5}
+#games .g-h{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:12px}
+#games .g-best{color:var(--amber,#ffb000)}
+#coachguide{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.lc-glow{outline:3px solid var(--amber,#ffb000)!important;outline-offset:3px;box-shadow:0 0 0 7px #ffb00033,0 0 26px 4px #ffb000aa!important;position:relative;z-index:1}
+@media (max-width:760px){#livecoach,#gamecard{left:0;right:0;transform:none;width:auto;bottom:var(--strip,28px);border-width:1px 0 0}}
+@media (prefers-reduced-motion:reduce){#coachguide{transition:none}}
+/* two more header buttons: tighten the padding so the camera row stays on one line */
+@media (min-width:761px) and (max-width:1700px){header .h{padding:0 7px}header{gap:4px}}
+#gamecard .g-plain,#games .g-plain{margin:0 0 6px;font-size:12px;line-height:1.5;color:var(--bone,#ebe8e1)}
+#games .g-how summary{min-height:44px;display:flex;align-items:center;color:var(--steel,#8d939c);cursor:pointer;font-size:11px}
+#games .g-how{width:100%}
+#gamecard{width:min(380px,calc(100vw - 16px))}
+@media (max-width:760px){#gamecard{width:auto;padding:8px 12px}#gamecard .g-text{font-size:12px;line-height:1.4;margin-bottom:4px}#gamecard .g-live{margin-bottom:4px}#gamecard .g-bar{margin-bottom:6px}#gamecard .g-plain{font-size:11px;margin-bottom:4px}}

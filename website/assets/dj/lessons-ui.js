@@ -16,7 +16,7 @@ export function createLessonsUi({ ctl, host, store = localStorage, doc = documen
   let mode = loadMode(store), simple = store.getItem(SIMPLE_KEY) !== '0';
   let view = 'none';            // none | welcome | lesson | done | loading | paused
   let hinting = false, level = 1, lastSig = '', lastRect = null, started = false, prepping = false, menuOpen = false;
-  let lastState = null;
+  let lastState = null, extra = [];
 
   // ---- elements
   const modebtn = doc.getElementById('modebtn'), lessonsbtn = doc.getElementById('lessonsbtn'), simplebtn = doc.getElementById('simplebtn');
@@ -236,10 +236,11 @@ export function createLessonsUi({ ctl, host, store = localStorage, doc = documen
     if (mode === 'learn' && s.active && !s.paused && !s.finished && tutor.hintDue() && !hinting) { hinting = true; tutor.markHintShown(); renderCoach(); announce(`Hint: ${tutor.current().step.hint}`); }
     const l = levelFor(s.done.length);
     if (l !== level) { level = l; lastSig = ''; }
-    const set = controlsForLevel(level), layout = host.layout();
+    let set = controlsForLevel(level); const layout = host.layout();
+    if (extra.length && set !== 'all') set = new Set([...set, ...extra]);   // a practice game lights what it needs
     const useGuide = layout === '3d' && mode === 'learn';
     guide.hidden = !useGuide;
-    const sig = [mode, simple, level, layout, tg.join(), hinting, s.paused, view, s.step].join('|');
+    const sig = [mode, simple, level, layout, tg.join(), hinting, s.paused, view, s.step, extra.join()].join('|');
     if (layout === 'flat') {
       if (sig !== lastSig) { renderFlatClasses(set, tg, hinting); lastSig = sig; }
       placeFloating(tg, set);
@@ -276,6 +277,8 @@ export function createLessonsUi({ ctl, host, store = localStorage, doc = documen
   return {
     tutor, frame, snapshot: snap, get busy() { return prepping; }, get mode() { return mode; }, get simple() { return simple; }, get view() { return view; },
     setMode, setSimple, startLesson, openMenu, askMode,
+    /** Control ids a practice game needs: they stay lit (not dimmed) even in the simple console. */
+    setExtra(ids) { const next = [...(ids || [])]; if (next.join() !== extra.join()) { extra = next; lastSig = ''; } },
     /** Called when the practice tracks are loaded and the console is live. */
     onStart(forced) {
       started = true;

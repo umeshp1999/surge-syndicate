@@ -26,6 +26,15 @@
   /* MOVE lock: while on, the button glows and the console gets a frame, so it is obvious that controls are locked */
   #movelock[aria-pressed=true]{background:#ebe8e1;border-color:#ebe8e1;color:#0a0203;box-shadow:0 0 0 2px var(--blood),0 0 14px #e3141f99}
   #c.movelock{outline:3px solid var(--blood);outline-offset:-3px}
+  /* top bar: the camera views and the learning buttons live in two small menus; zoom and MOVE stay in the bar. The bar wraps rather than clips, and --head follows its real height */
+  header{height:auto;min-height:48px;flex-wrap:wrap;row-gap:3px;padding-top:3px;padding-bottom:3px}
+  #views{display:flex;align-items:center;gap:inherit}
+  .menu{position:relative}
+  .mbtn::after{content:"\25BE";margin-left:6px;font-size:10px}
+  .mbtn[aria-expanded=true]{border-color:var(--bone)}
+  .mpop{position:absolute;top:calc(100% + 4px);left:0;z-index:7;display:grid;gap:3px;min-width:160px;padding:4px;background:#0b0b10fa;border:1px solid #ebe8e144;box-shadow:0 8px 28px #000c}
+  .mpop.right{left:auto;right:0}
+  .mpop .h{width:100%;text-align:left;white-space:nowrap}
   /* fingers: header buttons are 44 px on phones and other touch screens */
   @media (max-width:760px),(pointer:coarse){.h{min-height:44px;min-width:44px}}
   /* the message strip: its own reserved row under the console, never printed over the touchscreen or the controls */
@@ -94,27 +103,40 @@
   @media (max-width:760px){header{gap:3px;padding:0 6px}header img{height:24px}.h{padding:0 7px}}
 </style>
 <link rel="stylesheet" href="assets/dj/lessons.css">
+<link rel="stylesheet" href="assets/dj/practice.css">
 </head>
 <body>
 <header>
   <a href="index.html" aria-label="Back to SURGE"><img src="assets/brand/surge-wordmark.svg" alt="SURGE"></a>
   <nav id="views" aria-label="Camera" hidden>
-    <button class="h" data-view="all" aria-pressed="true">ALL</button>
-    <button class="h" data-view="deck1" aria-pressed="false">DECK 1</button>
-    <button class="h" data-view="mixer" aria-pressed="false">MIXER</button>
-    <button class="h" data-view="deck2" aria-pressed="false">DECK 2</button>
-    <button class="h" data-view="screen" aria-pressed="false">SCREEN</button>
-    <button class="h" id="tilt" aria-pressed="false">TILT</button>
-    <button class="h" id="orbit" aria-pressed="false">ORBIT</button>
+    <div class="menu">
+      <button class="h mbtn" id="viewmenu" aria-haspopup="true" aria-expanded="false" aria-controls="viewpop">VIEW</button>
+      <div class="mpop" id="viewpop" role="group" aria-label="Camera views" hidden>
+        <button class="h" data-view="all" aria-pressed="true">ALL</button>
+        <button class="h" data-view="deck1" aria-pressed="false">DECK 1</button>
+        <button class="h" data-view="mixer" aria-pressed="false">MIXER</button>
+        <button class="h" data-view="deck2" aria-pressed="false">DECK 2</button>
+        <button class="h" data-view="screen" aria-pressed="false">SCREEN</button>
+        <button class="h" id="tilt" aria-pressed="false">TILT</button>
+        <button class="h" id="orbit" aria-pressed="false">ORBIT</button>
+        <button class="h" id="follow" aria-pressed="false" title="The camera drifts to the control you just used">FOLLOW</button>
+      </div>
+    </div>
     <button class="h" id="zout" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
     <button class="h" id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button>
     <button class="h" id="zfit" aria-label="Reset zoom" title="Reset zoom (Home)">FIT</button>
-    <button class="h" id="follow" aria-pressed="false" title="The camera drifts to the control you just used">FOLLOW</button>
     <button class="h" id="movelock" aria-pressed="false" title="MOVE: locks every control. One finger pans, two fingers zoom, anywhere (Esc switches it off)"><span aria-hidden="true">&#9995;</span> MOVE</button>
   </nav>
   <span class="sp"></span>
-  <button class="h" id="lessonsbtn" data-teach aria-expanded="false" aria-label="Lessons">LESSONS</button>
-  <button class="h" id="simplebtn" data-teach aria-label="Switch between the simple console and the full console">FULL CONSOLE</button>
+  <div class="menu" data-teach>
+    <button class="h mbtn" id="learnmenu" aria-haspopup="true" aria-expanded="false" aria-controls="learnpop">PRACTICE</button>
+    <div class="mpop right" id="learnpop" role="group" aria-label="Lessons, coach and games" hidden>
+      <button class="h" id="lessonsbtn" data-teach aria-expanded="false" aria-label="Lessons">LESSONS</button>
+      <button class="h" id="coachbtn" data-teach aria-pressed="false" aria-label="Live coach">COACH</button>
+      <button class="h" id="gamesbtn" data-teach aria-expanded="false" aria-label="Practice games">GAMES</button>
+      <button class="h" id="simplebtn" data-teach aria-label="Switch between the simple console and the full console">FULL CONSOLE</button>
+    </div>
+  </div>
   <button class="h" id="modebtn" aria-pressed="false" aria-label="Learn mode. Switch to professional">LEARN</button>
   <button class="h" id="wav" hidden>SAVE WAV</button>
   <button class="h" id="libbtn" aria-expanded="false" aria-label="My music folder and crew crate">MUSIC</button>
@@ -149,6 +171,7 @@
 <script type="module">
 import {createController} from './assets/dj/controller.js';
 import {createLessonsUi} from './assets/dj/lessons-ui.js';
+import {createPracticeUi} from './assets/dj/practice-ui.js';
 import {createProPanel} from './assets/dj/pro-panel.js';
 
 const $ = id => document.getElementById(id);
@@ -175,6 +198,17 @@ async function setMode(next) {
   $('layout').textContent = mode === '3d' ? 'FLAT' : '3D';
   window.DJMODE = mode;
 }
+
+// the two top-bar menus: one open at a time, close on a pick, outside click or Escape
+const menus = [...document.querySelectorAll('header .menu')];
+const closeMenus = (except) => { for (const m of menus) { if (m === except) continue; const pop = m.querySelector('.mpop'); pop.hidden = true; m.querySelector('.mbtn').setAttribute('aria-expanded', 'false'); } };
+for (const m of menus) {
+  const btn = m.querySelector('.mbtn'), pop = m.querySelector('.mpop');
+  btn.addEventListener('click', e => { e.stopPropagation(); closeMenus(m); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+  pop.addEventListener('click', e => { if (e.target.closest('button')) closeMenus(); });
+}
+addEventListener('click', e => { if (!e.target.closest('header .menu')) closeMenus(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menus.some(m => !m.querySelector('.mpop').hidden)) { const open = menus.find(m => !m.querySelector('.mpop').hidden); closeMenus(); open.querySelector('.mbtn').focus(); } });
 
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => {
   three.stage.setView(b.dataset.view);
@@ -224,6 +258,8 @@ const host = {
 };
 const lessons = createLessonsUi({ctl, host});
 window.DJLESSONS = lessons;
+const practice = createPracticeUi({ctl, host, lessons});
+window.DJPRACTICE = practice;
 const forcedMode = ['learn', 'pro'].includes(params.get('mode')) ? params.get('mode') : null;
 
 $('enter').addEventListener('click', () => {
@@ -251,6 +287,7 @@ window.DJ = ctl;
 const loop = now => {
   if (mode === '3d') three.render(now); else flat.render(now);
   lessons.frame(now);
+  practice.frame(now);
   const s = ctl.model().status;
   if ($('status').textContent !== s) $('status').textContent = s;
   requestAnimationFrame(loop);

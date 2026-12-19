@@ -54,14 +54,12 @@ body.coach-docked #coach{left:0!important;right:0;top:auto!important;bottom:var(
 #modebtn{min-width:44px;letter-spacing:.12em}
 /* phones: the two teaching buttons get their own row under the top bar (learn mode only), so nothing is clipped */
 @media (max-width:760px){
-  header{flex-wrap:wrap;height:auto;min-height:48px;align-content:flex-start;padding-bottom:0}
+  header{align-content:flex-start}
   header>*{align-self:center}
   header img{height:20px}
   header .h{padding:0 4px;font-size:10px;letter-spacing:.03em}
   header{gap:3px}
   #coach .c-btns{flex-wrap:nowrap}
   #coach .c-btns button{padding:0 7px;min-width:44px}
-  #lessonsbtn,#simplebtn{order:9;flex:1 1 calc(50% - 3px);margin-bottom:3px}
-  body[data-mode=pro] header{height:48px}
 }
 #modebtn[aria-pressed=true]{background:#1d1300;border-color:var(--amber);color:var(--amber)}
