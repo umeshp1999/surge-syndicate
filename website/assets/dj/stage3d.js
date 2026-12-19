@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from '../3d/GLTFLoader.js';
 import {fitCamera, glowLevels, FOV} from './stage-view-core.js';
+import {createZoom, maxZoomFor, projectionShift} from './zoom-core.js';
 
 const BG = 0x07070a, RED = 0xe3141f, BLUE = 0x2458ff;
 const ASSET = f => new URL('../3d/' + f, import.meta.url).href;
@@ -103,7 +104,8 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const pose = {pos: new THREE.Vector3(), target: new THREE.Vector3(), up: new THREE.Vector3()};
   const goal = {pos: new THREE.Vector3(), target: new THREE.Vector3(), up: new THREE.Vector3()};
-  let view = 'all', tilt = false, size = '', last = 0, moving = false, yaw = 0, pitch = 0;
+  let view = 'all', tilt = false, size = '', last = 0, moving = false, yaw = 0, pitch = 0, pxPerMm = 2;
+  const zoom = createZoom();
 
   function aim(snap) {
     const c = fitCamera(view, camera.aspect, {tilt});
@@ -137,7 +139,7 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
 
   function render(now = performance.now()) {
     resize();
-    const k = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 9);
+    const dt = Math.min(0.1, (now - last) / 1000), k = 1 - Math.exp(-dt * 9);
     last = now;
     if (moving) {
       for (const key in pose) pose[key].lerp(goal[key], k);
@@ -155,8 +157,16 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
       camera.position.copy(pose.target).add(off);
     }
     camera.lookAt(pose.target);
+    // zoom + pan window on top of the fitted view (projection only: the camera never moves, so ORBIT cannot enter the surface)
+    camera.updateProjectionMatrix();
+    pxPerMm = renderer.domElement.width / (2 * camera.position.distanceTo(pose.target) * Math.tan(FOV * Math.PI / 360) * camera.aspect * 1000);
+    zoom.setMax(maxZoomFor({fitPxPerMm: pxPerMm}));
+    const zooming = zoom.update(dt, still.matches);
+    const {sx, sy, tx, ty} = projectionShift(zoom.cur), e = camera.projectionMatrix.elements;
+    for (let c = 0; c < 4; c++) { e[c * 4] = sx * e[c * 4] + tx * e[c * 4 + 3]; e[c * 4 + 1] = sy * e[c * 4 + 1] + ty * e[c * 4 + 3]; }
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     renderer.render(scene, camera);
-    return moving;
+    return moving || zooming;
   }
 
   resize();
@@ -165,7 +175,9 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
     scene, camera, renderer, console: consoleGltf && consoleGltf.scene, surface, glow, render, resize, setGlow,
     get tilt() { return tilt; }, get view() { return view; }, get moving() { return moving; },
     setTilt(on) { tilt = !!on; aim(false); },
-    setView(name) { view = name; aim(false); },
+    setView(name) { view = name; zoom.reset(); aim(false); },
+    zoom,
+    get pxPerMm() { return pxPerMm; },
     setOrbit(y, p) { yaw = y; pitch = p; },
   };
 }

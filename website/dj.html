@@ -103,6 +103,10 @@
     <button class="h" data-view="screen" aria-pressed="false">SCREEN</button>
     <button class="h" id="tilt" aria-pressed="false">TILT</button>
     <button class="h" id="orbit" aria-pressed="false">ORBIT</button>
+    <button class="h" id="zout" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+    <button class="h" id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    <button class="h" id="zfit" aria-label="Reset zoom" title="Reset zoom (Home)">FIT</button>
+    <button class="h" id="follow" aria-pressed="false" title="The camera drifts to the control you just used">FOLLOW</button>
   </nav>
   <span class="sp"></span>
   <button class="h" id="lessonsbtn" data-teach aria-expanded="false" aria-label="Lessons">LESSONS</button>
@@ -122,6 +126,7 @@
   <p><b>Jog</b> drag the top to scratch or move, drag the rim to nudge the pitch.</p>
   <p><b>Rotary</b> drag or scroll to move, click to confirm, hold on the waveform screen for grid adjust.</p>
   <p><b>Keys</b> Deck 1: Z play, X cue, C sync, 1-4 and Q-R pads. Deck 2: M play, N cue, B sync, 7-0 and U-P pads. Arrows: crossfader, browse.</p>
+  <p><b>Zoom</b> pinch, Ctrl/Cmd + scroll, trackpad pinch or the + / &minus; keys. Drag empty plate (or two fingers) to pan, Home or FIT resets. Double-click or double-tap empty plate to focus that section, again to go back. Hold a control on a touch screen for a magnifier. FOLLOW drifts the camera to the control you used. Plain scroll still turns the knob under the cursor.</p>
   <p><b>Hold</b> MENU for utility, TRACK FILTER for filter settings, BEAT SYNC for instant doubles.</p>
   <p><b>rekordbox</b> File &gt; Export Collection in xml format, then SOURCE &gt; REKORDBOX LIBRARY on the screen (or drop the XML here) and pick your music folder. Grid, hot cues and memory cues come with each track.</p>
   <p><b>MUSIC</b> picks or drops a whole folder: tempo, key and waveform are read on this device and remembered. The SURGE CREW crate lists tracks the crew has cleared. <b>MIC</b> opens a microphone or line input only when you press ENABLE; it starts muted.</p>
@@ -175,6 +180,12 @@ const toggle = (id, fn) => $(id).addEventListener('click', () => {
 });
 toggle('tilt', on => three.stage.setTilt(on));
 toggle('orbit', on => three.orbit(on));
+toggle('follow', on => three.follow(on));
+$('zin').addEventListener('click', () => three.zoomBy(1.25));
+$('zout').addEventListener('click', () => three.zoomBy(0.8));
+$('zfit').addEventListener('click', () => three.resetZoom());
+// double-tap focus changes the view from inside the canvas: keep the ALL / DECK / MIXER buttons in step
+$('c').addEventListener('djview', e => { for (const o of document.querySelectorAll('[data-view]')) o.setAttribute('aria-pressed', String(o.dataset.view === e.detail.view)); });
 toggle('mute', on => { muted = on; if (ctl.dj.master) ctl.dj.master.gain.value = on ? 0 : 1; });
 $('layout').addEventListener('click', () => setMode(mode === '3d' ? 'flat' : '3d'));
 $('helpbtn').addEventListener('click', () => { $('help').hidden = !$('help').hidden; $('helpbtn').setAttribute('aria-expanded', String(!$('help').hidden)); });

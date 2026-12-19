@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { createDJStage } from './stage3d.js';
 import * as B from './bind-core.js';
 import { drawJog } from './jog-draw.js';
+import { pinchDelta, sectionAt, isDoubleTap, magnifierBox, labelOf, valueText } from './zoom-core.js';
 
 const RIG_URL = new URL('../3d/controls.json', import.meta.url);
 const PAD_COLORS = { red: 0xe3141f, green: 0x22e070, orange: 0xff7a10, blue: 0x2458ff, white: 0xebe8e1, pink: 0xff4fa0, yellow: 0xffd400, cyan: 0x22d3ee };
@@ -173,15 +174,98 @@ export async function createConsole3D({ canvas, ctl }) {
   const orbit = { on: false, yaw: 0, pitch: 0 };
   const lastTap = new Map();
 
+  // ---- camera: zoom + pan window (zoom-core.js), double-tap focus, auto-follow. A camera gesture only ever starts on EMPTY plate
+  // and only while no control is being played; touching a control cancels any camera gesture, so a pinch never changes a control.
+  const zoom = stage.zoom;
+  const ndcOf = (x, y) => { const r = canvas.getBoundingClientRect(); return { x: (x - r.left) / r.width * 2 - 1, y: 1 - (y - r.top) / r.height * 2 }; };
+  const controlActive = () => [...gestures.values()].some((g) => g.type !== 'cam');
+  let follow = false, lastUser = -1e9, lastEmptyTap = null, focusBack = null;
+  const userMoved = () => { lastUser = performance.now(); };
+  function zoomAtPx(x, y, factor) { if (controlActive()) return; userMoved(); const n = ndcOf(x, y); zoom.zoomAt(n.x, n.y, factor); }
+  function viewChanged() { canvas.dispatchEvent(new CustomEvent('djview', { detail: { view: stage.view, zoom: zoom.goal.z } })); }
+  /** Console section (deck1 / mixer / deck2 / screen) under a client point, or null off the console. */
+  function sectionUnder(x, y) {
+    const n = ndcOf(x, y);
+    ndc.set(n.x, n.y);
+    ray.setFromCamera(ndc, stage.camera);
+    const t = (0.03 - ray.ray.origin.y) / ray.ray.direction.y;                // the faceplate is ~3 cm above the feet
+    return t > 0 ? sectionAt((ray.ray.origin.x + ray.ray.direction.x * t) * 1000, -(ray.ray.origin.z + ray.ray.direction.z * t) * 1000) : null;
+  }
+  function focusAt(e) {
+    const section = sectionUnder(e.clientX, e.clientY);
+    if (!section) return;
+    if (stage.view === section && focusBack) { stage.setView(focusBack); focusBack = null; }
+    else { focusBack = stage.view === section ? 'all' : stage.view; stage.setView(section); }
+    userMoved(); viewChanged();
+  }
+  function startCam(e) {
+    if (controlActive()) return;                                             // another finger is playing: this one is not a camera finger
+    gestures.set(e.pointerId, { type: 'cam', x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: 0, pinched: false,
+      orbit: orbit.on && !e.shiftKey, yaw: orbit.yaw, pitch: orbit.pitch });
+  }
+  function moveCam(e, g) {
+    const prev = { x: g.lx, y: g.ly };
+    g.lx = e.clientX; g.ly = e.clientY;
+    const other = [...gestures.entries()].find(([id, o]) => o.type === 'cam' && id !== e.pointerId)?.[1];
+    if (other) {                                                             // two empty-plate fingers: pinch + two-finger drag
+      const d = pinchDelta([prev, { x: other.lx, y: other.ly }], [{ x: g.lx, y: g.ly }, { x: other.lx, y: other.ly }]);
+      const r = canvas.getBoundingClientRect(), n = ndcOf(d.mid.x, d.mid.y);
+      g.pinched = other.pinched = true; userMoved();
+      zoom.zoomAt(n.x, n.y, d.factor);
+      zoom.panBy(d.dx / r.width * 2, -d.dy / r.height * 2);
+      zoom.jump();                                                           // fingers drive it directly: no lag under the pinch
+      return;
+    }
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (g.orbit) { orbit.yaw = g.yaw - dx * 0.006; orbit.pitch = B.clamp(g.pitch + dy * 0.004, -0.15, 0.9); stage.setOrbit(orbit.yaw, orbit.pitch); }
+    else if (zoom.goal.z > 1.001 && g.moved > 3) { const r = canvas.getBoundingClientRect(); userMoved(); zoom.panBy((g.lx - prev.x) / r.width * 2, -(g.ly - prev.y) / r.height * 2); zoom.jump(); }
+  }
+  function followTo(it) {
+    if (!follow || performance.now() - lastUser < 5000) return;              // the user's own camera moves win: pause for 5 s
+    const r = rectOf(it.cfg.name), s = ndcOf(r.cx, r.cy), z = zoom.goal;
+    if (Math.abs(s.x) < 0.55 && Math.abs(s.y) < 0.55 && z.z >= 1.5) return;
+    zoom.centerOn(s.x / z.z + z.ox, s.y / z.z + z.oy, Math.max(z.z, Math.min(1.8, zoom.max)));
+  }
+
+  // ---- touch magnifier: hold a control and a live enlarged view with its value appears ABOVE the finger
+  const MAG = 150;
+  const mag = document.createElement('div');
+  mag.className = 'mag'; mag.hidden = true;
+  mag.innerHTML = `<canvas width="${MAG}" height="${MAG}"></canvas><b></b><i></i>`;
+  document.body.appendChild(mag);
+  const st = document.createElement('style');
+  st.textContent = `.mag{position:fixed;z-index:6;width:${MAG}px;pointer-events:none;background:#050508f2;border:1px solid #ebe8e155;box-shadow:0 6px 24px #000a}
+.mag[hidden]{display:none}.mag canvas{display:block;width:${MAG}px;height:${MAG}px}.mag b{display:block;padding:4px 6px 0;font-size:11px;font-weight:400;color:#ebe8e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mag i{display:block;padding:1px 6px 5px;font-style:normal;font-size:15px;color:#e3141f}`;
+  document.head.appendChild(st);
+  const magCtx = mag.querySelector('canvas').getContext('2d');
+  let magG = null;
+  const magKinds = ['knob', 'fader', 'switch', 'selector', 'encoder', 'button'];
+  function magShow(g) { if (gestures.get(g.pid) === g) { magG = g; mag.hidden = false; } }
+  function magHide(g) { if (!g || magG === g) { magG = null; mag.hidden = true; } }
+  function magDraw() {
+    if (!magG) return;
+    const g = magG, cfg = g.it.cfg, r = rectOf(cfg.name), cr = canvas.getBoundingClientRect(), k = canvas.width / cr.width;
+    const side = B.clamp(Math.max(r.w, r.h) * 2.6, 60, 240);
+    magCtx.fillStyle = '#050508'; magCtx.fillRect(0, 0, MAG, MAG);
+    magCtx.drawImage(canvas, (r.cx - side / 2 - cr.left) * k, (r.cy - side / 2 - cr.top) * k, side * k, side * k, 0, 0, MAG, MAG);
+    mag.querySelector('b').textContent = labelOf(cfg);
+    mag.querySelector('i').textContent = valueText(cfg, ctl.value(g.it.bind.ids[0])) || '\u00a0';
+    const box = magnifierBox({ finger: { x: g.lx, y: g.ly }, w: MAG + 2, h: MAG + 44, vw: innerWidth, vh: innerHeight });
+    mag.style.left = `${box.x}px`; mag.style.top = `${box.y}px`;
+  }
+
   function down(e) {
     if (e.button > 0 && e.button !== 2) return;
     const found = pick(e);
     canvas.setPointerCapture(e.pointerId);
-    if (!found) { if (orbit.on) gestures.set(e.pointerId, { type: 'orbit', x: e.clientX, y: e.clientY, yaw: orbit.yaw, pitch: orbit.pitch }); return; }
+    if (!found) { startCam(e); return; }
     e.preventDefault();
+    for (const [pid, o] of gestures) if (o.type === 'cam') gestures.delete(pid);   // a finger on a control ends every camera gesture
     const { it } = found, { bind, cfg } = it, id = bind.ids[0];
-    const g = { type: bind.kind, it, x: e.clientX, y: e.clientY, moved: 0 };
+    const g = { type: bind.kind, it, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0, pid: e.pointerId };
     gestures.set(e.pointerId, g);
+    if (e.pointerType !== 'mouse' && magKinds.includes(bind.kind) && cfg.name !== 'screen') g.magTimer = setTimeout(() => magShow(g), 220);
     if (cfg.name === 'screen') { const p = screenUV(e); g.type = 'screen'; if (p) ctl.screenDown(e.pointerId, p.x, p.y); return; }
     if (cfg.name.endsWith('_jog_display')) { g.it = items.get(cfg.name.replace('display', 'wheel')); startJog(g, e); return; }
     if (bind.kind === 'jog') { startJog(g, e); return; }
@@ -212,8 +296,9 @@ export async function createConsole3D({ canvas, ctl }) {
     if (!g) { hover(e); return; }
     const dx = e.clientX - g.x, dy = e.clientY - g.y;
     g.moved = Math.max(g.moved, Math.hypot(dx, dy));
-    if (g.type === 'orbit') { orbit.yaw = g.yaw - dx * 0.006; orbit.pitch = B.clamp(g.pitch + dy * 0.004, -0.15, 0.9); stage.setOrbit(orbit.yaw, orbit.pitch); }
-    else if (g.type === 'screen') { const p = screenUV(e); if (p) ctl.screenMove(e.pointerId, p.x, p.y); }
+    if (g.type === 'cam') { moveCam(e, g); return; }
+    g.lx = e.clientX; g.ly = e.clientY;
+    if (g.type === 'screen') { const p = screenUV(e); if (p) ctl.screenMove(e.pointerId, p.x, p.y); }
     else if (g.type === 'jog') {
       const a = Math.atan2(e.clientY - g.geo.y, e.clientX - g.geo.x), d = B.revs(g.a, a);
       g.a = a;
@@ -236,15 +321,31 @@ export async function createConsole3D({ canvas, ctl }) {
     const g = gestures.get(e.pointerId);
     if (!g) return;
     gestures.delete(e.pointerId);
+    clearTimeout(g.magTimer); magHide(g);
+    if (g.type === 'cam') {
+      const t = performance.now();
+      if (e.type === 'pointerup' && !g.pinched && g.moved < 8 && t - g.t < 450) {      // a tap on empty plate; two close taps focus a section
+        const tap = { t, x: e.clientX, y: e.clientY };
+        if (isDoubleTap(lastEmptyTap, tap)) { lastEmptyTap = null; focusAt(e); } else lastEmptyTap = tap;
+      }
+      return;
+    }
     if (g.type === 'screen') ctl.screenUp(e.pointerId);
     else if (g.type === 'button') { g.it.down--; ctl.release(g.id); }
     else if (g.type === 'encoder') { g.it.down--; if (g.moved <= 6) ctl.release('br.rotary_press'); }
     else if (g.type === 'jog') { if (g.zone === 'top') ctl.release(`d${g.n}.jog_touch`); }
     else if (g.type === 'switch' || g.type === 'selector') { if (g.moved < 6) ctl.set(g.id, B.nextStep(g.it.cfg, ctl.value(g.id), e.shiftKey || e.button === 2 ? -1 : 1)); }
     if (g.id) ctl.busy.delete(g.id);
+    if (g.it && !controlActive()) followTo(g.it);
   }
 
   function wheel(e) {
+    if (e.ctrlKey || e.metaKey) {                                            // Ctrl/Cmd + wheel and trackpad pinch: zoom toward the cursor
+      e.preventDefault();
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      zoomAtPx(e.clientX, e.clientY, Math.exp(-B.clamp(dy, -80, 80) * 0.006));
+      return;
+    }
     const found = pick(e);
     if (!found) return;
     const { it } = found, { bind } = it, id = bind.ids[0], dir = e.deltaY < 0 ? 1 : -1;
@@ -266,8 +367,8 @@ export async function createConsole3D({ canvas, ctl }) {
     const cfg = found?.it.cfg;
     tip.hidden = !cfg || cfg.name === 'screen';
     if (!tip.hidden) {
-      const d = cfg.deck ? `DECK ${cfg.deck}  ` : cfg.channel ? `CH ${cfg.channel}  ` : '';
-      tip.textContent = d + (cfg.label || cfg.name.replace(/^(d\d|ch\d)_/, '').replace(/_/g, ' ').toUpperCase());
+      const v = ['selector', 'switch'].includes(found.it.bind.kind) ? valueText(cfg, ctl.value(found.it.bind.ids[0])) : '';   // TRANS / PHASER etc. are not printed on the plate
+      tip.textContent = labelOf(cfg) + (v ? `  \u00b7  ${v}` : '');
       tip.style.left = `${e.clientX + 14}px`; tip.style.top = `${e.clientY + 16}px`;
     }
   }
@@ -280,16 +381,32 @@ export async function createConsole3D({ canvas, ctl }) {
   canvas.addEventListener('wheel', wheel, { passive: false });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
+  addEventListener('keydown', (e) => {                                       // + / - zoom, Home resets (Digit0 is a pad key; Ctrl/Cmd keep page zoom)
+    if (canvas.hidden || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
+    const f = { Equal: 1.25, NumpadAdd: 1.25, Minus: 0.8, NumpadSubtract: 0.8 }[e.code];
+    if (f) { e.preventDefault(); api.zoomBy(f); } else if (e.code === 'Home') { e.preventDefault(); api.resetZoom(); }
+  });
 
   let last = performance.now();
-  return {
-    stage, items, rectOf, jogGeo, slotEnds, screenPoint,
+  const api = {
+    stage, items, rectOf, jogGeo, slotEnds, screenPoint, zoom,
     orbit(on) { orbit.on = on; if (!on) { orbit.yaw = orbit.pitch = 0; stage.setOrbit(0, 0); } },
+    zoomBy(f) { if (controlActive()) return; userMoved(); zoom.zoomAt(0, 0, f); },
+    resetZoom() { if (controlActive()) return; userMoved(); focusBack = null; zoom.reset(); },
+    follow(on) { follow = !!on; },
+    sectionUnder,
+    /** Name of the control a pointer at (x, y) would grab, or null on empty plate (used by the pointer tests). */
+    pickAt(x, y, pointerType = 'mouse') { const f = pick({ clientX: x, clientY: y, pointerType }); return f ? f.it.cfg.name : null; },
+    get following() { return follow; },
+    get paused() { return follow && performance.now() - lastUser < 5000; },
+    get magnifier() { return magG ? { label: mag.querySelector('b').textContent, value: mag.querySelector('i').textContent, box: mag.getBoundingClientRect() } : null; },
     render(now) {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
       visuals(now, dt);
       if (ctl.frame(now)) screenTex.needsUpdate = true;
       stage.render(now);
+      magDraw();                                                             // same task as the render: the GL canvas is still readable
     },
   };
+  return api;
 }
