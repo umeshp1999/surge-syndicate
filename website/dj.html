@@ -23,6 +23,9 @@
   header .sp{flex:1}
   .h{min-height:34px;padding:0 11px;border:1px solid #ebe8e133;background:#0c0c11}
   .h[aria-pressed=true]{background:var(--blood);border-color:var(--blood);color:#0a0203}
+  /* MOVE lock: while on, the button glows and the console gets a frame, so it is obvious that controls are locked */
+  #movelock[aria-pressed=true]{background:#ebe8e1;border-color:#ebe8e1;color:#0a0203;box-shadow:0 0 0 2px var(--blood),0 0 14px #e3141f99}
+  #c.movelock{outline:3px solid var(--blood);outline-offset:-3px}
   /* fingers: header buttons are 44 px on phones and other touch screens */
   @media (max-width:760px),(pointer:coarse){.h{min-height:44px;min-width:44px}}
   /* the message strip: its own reserved row under the console, never printed over the touchscreen or the controls */
@@ -107,6 +110,7 @@
     <button class="h" id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button>
     <button class="h" id="zfit" aria-label="Reset zoom" title="Reset zoom (Home)">FIT</button>
     <button class="h" id="follow" aria-pressed="false" title="The camera drifts to the control you just used">FOLLOW</button>
+    <button class="h" id="movelock" aria-pressed="false" title="MOVE: locks every control. One finger pans, two fingers zoom, anywhere (Esc switches it off)"><span aria-hidden="true">&#9995;</span> MOVE</button>
   </nav>
   <span class="sp"></span>
   <button class="h" id="lessonsbtn" data-teach aria-expanded="false" aria-label="Lessons">LESSONS</button>
@@ -181,6 +185,8 @@ const toggle = (id, fn) => $(id).addEventListener('click', () => {
 toggle('tilt', on => three.stage.setTilt(on));
 toggle('orbit', on => three.orbit(on));
 toggle('follow', on => three.follow(on));
+toggle('movelock', on => three.moveLock(on));
+addEventListener('keydown', e => { if (e.key === 'Escape' && three?.moving) { $('movelock').setAttribute('aria-pressed', 'false'); three.moveLock(false); } });
 $('zin').addEventListener('click', () => three.zoomBy(1.25));
 $('zout').addEventListener('click', () => three.zoomBy(0.8));
 $('zfit').addEventListener('click', () => three.resetZoom());

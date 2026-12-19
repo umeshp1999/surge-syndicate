@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createDJStage } from './stage3d.js';
 import * as B from './bind-core.js';
 import { drawJog } from './jog-draw.js';
-import { pinchDelta, sectionAt, isDoubleTap, magnifierBox, labelOf, valueText } from './zoom-core.js';
+import { classifyPair, pinchDelta, sectionAt, isDoubleTap, magnifierBox, labelOf, valueText } from './zoom-core.js';
 
 const RIG_URL = new URL('../3d/controls.json', import.meta.url);
 const PAD_COLORS = { red: 0xe3141f, green: 0x22e070, orange: 0xff7a10, blue: 0x2458ff, white: 0xebe8e1, pink: 0xff4fa0, yellow: 0xffd400, cyan: 0x22d3ee };
@@ -198,14 +198,80 @@ export async function createConsole3D({ canvas, ctl }) {
     else { focusBack = stage.view === section ? 'all' : stage.view; stage.setView(section); }
     userMoved(); viewChanged();
   }
+  // MOVE lock: every finger is a camera finger (one pans, two zoom), whatever is under it.
+  let moveLock = false;
+  const camGesture = (e, extra = {}) => ({ type: 'cam', pid: e.pointerId, touch: e.pointerType === 'touch', x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(),
+    moved: 0, pinched: false, orbit: orbit.on && !e.shiftKey, yaw: orbit.yaw, pitch: orbit.pitch, ...extra });
   function startCam(e) {
     if (controlActive()) return;                                             // another finger is playing: this one is not a camera finger
-    gestures.set(e.pointerId, { type: 'cam', x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: 0, pinched: false,
-      orbit: orbit.on && !e.shiftKey, yaw: orbit.yaw, pitch: orbit.pitch });
+    gestures.set(e.pointerId, camGesture(e));
+  }
+
+  // ---- two fingers that land together: pinch or play? (classifyPair in zoom-core.js). A control touched by a finger that is
+  // younger than PAIR_AGE and still alone may turn out to be half of a pinch. Until the pair is decided, touch presses are held back
+  // (arm/fire) and drags are not applied, so a pinch never moves a value or sounds a button. A gesture that has been playing for
+  // longer than PAIR_AGE is never taken over.
+  const PAIR_AGE = 300, PAIR_SETTLE = 300, PRESS_HOLD = 50;
+  function arm(g, fn) {
+    if (!g.touch) { g.fired = true; fn(); return; }
+    g.pend = fn;
+    if (g.pair?.state !== 'wait') g.pendT = setTimeout(() => fire(g), PRESS_HOLD);   // a pair decides for itself (toPlay / toPinch)
+  }
+  function fire(g) {
+    clearTimeout(g.pendT);
+    const f = g.pend; g.pend = null;
+    if (f) { g.fired = true; f(); }
+  }
+  /** The one young touch gesture that a new finger could pair with, or null. */
+  function pairMate(e) {
+    if (e.pointerType !== 'touch' || moveLock || gestures.size !== 1) return null;
+    const [g] = gestures.values();
+    return g.touch && !g.pair && performance.now() - g.t < PAIR_AGE ? g : null;
+  }
+  function makePair(a, b) {
+    const pair = { a, b, state: 'wait' };
+    a.pair = b.pair = pair;
+    clearTimeout(a.pendT); clearTimeout(b.pendT);
+    pair.timer = setTimeout(() => {                                          // out of time: a slow pinch is still a pinch, anything else plays
+      const r = classifyPair({ x: pair.a.x, y: pair.a.y }, { x: pair.b.x, y: pair.b.y }, { x: pair.a.lx, y: pair.a.ly }, { x: pair.b.lx, y: pair.b.ly }, { min: 4, give: 1e9 });
+      if (r === 'pinch') toPinch(pair); else toPlay(pair);
+    }, PAIR_SETTLE);
+  }
+  function toPlay(pair) {
+    if (pair.state !== 'wait') return;
+    pair.state = 'play'; clearTimeout(pair.timer);
+    for (const g of [pair.a, pair.b]) if (g.type !== 'cam') fire(g);          // the held-back presses sound now
+  }
+  function toPinch(pair) {
+    if (pair.state !== 'wait') return;
+    pair.state = 'pinch'; clearTimeout(pair.timer);
+    for (const g of [pair.a, pair.b]) {
+      if (g.type === 'cam') { g.pinched = true; continue; }
+      clearTimeout(g.pendT); clearTimeout(g.magTimer); magHide(g); g.pend = null;
+      if (g.type === 'screen') { if (g.fired) ctl.screenUp(g.pid); }
+      else if (g.type === 'button') { g.it.down--; if (g.fired) ctl.release(g.id); }
+      else if (g.type === 'encoder') { g.it.down--; if (g.fired) ctl.release('br.rotary_press'); }
+      else if (g.type === 'jog') { if (g.zone === 'top' && g.fired) ctl.release(`d${g.n}.jog_touch`); }
+      if (g.id) { ctl.busy.delete(g.id); if (g.reset) ctl.set(g.id, g.orig); lastTap.delete(g.id); }  // put back a double-tap reset
+      gestures.set(g.pid, camGesture({ pointerId: g.pid, pointerType: 'touch', clientX: g.x, clientY: g.y, shiftKey: false }, { lx: g.lx, ly: g.ly, pinched: true, pair }));
+    }
+    const [a, b] = [gestures.get(pair.a.pid), gestures.get(pair.b.pid)];
+    pair.a = a; pair.b = b;
+    a.pair = b.pair = pair;
+    // catch the zoom up with what the fingers did while the pair was being decided (the fingers drive it directly)
+    const d = pinchDelta([{ x: a.x, y: a.y }, { x: b.x, y: b.y }], [{ x: a.lx, y: a.ly }, { x: b.lx, y: b.ly }]);
+    const n = ndcOf(d.mid.x, d.mid.y), r = canvas.getBoundingClientRect();
+    userMoved(); zoom.zoomAt(n.x, n.y, d.factor); zoom.panBy(d.dx / r.width * 2, -d.dy / r.height * 2); zoom.jump();
+  }
+  function judge(pair) {
+    const { a, b } = pair;
+    const r = classifyPair({ x: a.x, y: a.y }, { x: b.x, y: b.y }, { x: a.lx, y: a.ly }, { x: b.lx, y: b.ly });
+    if (r === 'pinch') toPinch(pair); else if (r === 'play') toPlay(pair);
   }
   function moveCam(e, g) {
     const prev = { x: g.lx, y: g.ly };
     g.lx = e.clientX; g.ly = e.clientY;
+    if (g.pair?.state === 'play') return;                                    // this finger rests on a plate while the other plays a control
     const other = [...gestures.entries()].find(([id, o]) => o.type === 'cam' && id !== e.pointerId)?.[1];
     if (other) {                                                             // two empty-plate fingers: pinch + two-finger drag
       const d = pinchDelta([prev, { x: other.lx, y: other.ly }], [{ x: g.lx, y: g.ly }, { x: other.lx, y: other.ly }]);
@@ -257,24 +323,33 @@ export async function createConsole3D({ canvas, ctl }) {
 
   function down(e) {
     if (e.button > 0 && e.button !== 2) return;
-    const found = pick(e);
+    const found = moveLock ? null : pick(e);
     canvas.setPointerCapture(e.pointerId);
-    if (!found) { startCam(e); return; }
+    const mate = pairMate(e);
+    if (!found) {
+      if (mate) {                                                            // a pinch finger on empty plate next to a young control finger
+        const cg = camGesture(e); gestures.set(e.pointerId, cg);
+        if (mate.type === 'cam') return;                                     // two camera fingers: the normal pinch
+        makePair(mate, cg); return;
+      }
+      startCam(e); return;
+    }
     e.preventDefault();
-    for (const [pid, o] of gestures) if (o.type === 'cam') gestures.delete(pid);   // a finger on a control ends every camera gesture
+    if (!mate) for (const [pid, o] of gestures) if (o.type === 'cam') gestures.delete(pid);   // a finger on a control ends every camera gesture
     const { it } = found, { bind, cfg } = it, id = bind.ids[0];
-    const g = { type: bind.kind, it, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0, pid: e.pointerId };
+    const g = { type: bind.kind, it, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0, pid: e.pointerId, touch: e.pointerType === 'touch', t: performance.now() };
     gestures.set(e.pointerId, g);
-    if (e.pointerType !== 'mouse' && magKinds.includes(bind.kind) && cfg.name !== 'screen') g.magTimer = setTimeout(() => magShow(g), 220);
-    if (cfg.name === 'screen') { const p = screenUV(e); g.type = 'screen'; if (p) ctl.screenDown(e.pointerId, p.x, p.y); return; }
+    if (mate) makePair(mate, g);
+    if (e.pointerType !== 'mouse' && magKinds.includes(bind.kind) && cfg.name !== 'screen') g.magTimer = setTimeout(() => magShow(g), mate ? PAIR_SETTLE + 20 : 220);
+    if (cfg.name === 'screen') { const p = screenUV(e); g.type = 'screen'; if (p) arm(g, () => ctl.screenDown(e.pointerId, p.x, p.y)); return; }
     if (cfg.name.endsWith('_jog_display')) { g.it = items.get(cfg.name.replace('display', 'wheel')); startJog(g, e); return; }
     if (bind.kind === 'jog') { startJog(g, e); return; }
-    if (bind.kind === 'button') { it.down++; g.id = id; ctl.press(id); return; }
-    if (bind.kind === 'encoder') { it.down++; g.steps = 0; g.a = e.clientX - e.clientY; ctl.press('br.rotary_press'); return; }
+    if (bind.kind === 'button') { it.down++; g.id = id; arm(g, () => ctl.press(id)); return; }
+    if (bind.kind === 'encoder') { it.down++; g.steps = 0; g.a = e.clientX - e.clientY; arm(g, () => ctl.press('br.rotary_press')); return; }
     if (e.button === 2 && /eq_(hi|mid|low)$/.test(id) && id.startsWith('mix.')) { ctl.press(id.replace('eq_', 'kill_')); gestures.delete(e.pointerId); return; }
-    ctl.busy.add(id); g.id = id; g.start = ctl.value(id);
+    ctl.busy.add(id); g.id = id; g.start = g.orig = ctl.value(id);
     const now = performance.now();
-    if ((bind.kind === 'knob' || bind.kind === 'fader') && now - (lastTap.get(id) || 0) < 320) { ctl.set(id, B.defaultValue(id)); g.start = B.defaultValue(id); g.locked = true; }
+    if ((bind.kind === 'knob' || bind.kind === 'fader') && !mate && now - (lastTap.get(id) || 0) < 320) { ctl.set(id, B.defaultValue(id)); g.start = B.defaultValue(id); g.locked = true; g.reset = true; }
     lastTap.set(id, now);
     if (bind.kind === 'fader') {
       [g.a, g.b] = slotEnds(it);
@@ -288,7 +363,7 @@ export async function createConsole3D({ canvas, ctl }) {
     const geo = jogGeo(g.it);
     g.geo = geo; g.a = Math.atan2(e.clientY - geo.y, e.clientX - geo.x);
     g.zone = B.jogZone(Math.hypot(e.clientX - geo.x, e.clientY - geo.y) / geo.r) || 'ring';
-    if (g.zone === 'top') ctl.press(`d${g.n}.jog_touch`);
+    if (g.zone === 'top') arm(g, () => ctl.press(`d${g.n}.jog_touch`));
   }
 
   function move(e) {
@@ -296,6 +371,12 @@ export async function createConsole3D({ canvas, ctl }) {
     if (!g) { hover(e); return; }
     const dx = e.clientX - g.x, dy = e.clientY - g.y;
     g.moved = Math.max(g.moved, Math.hypot(dx, dy));
+    if (g.pair?.state === 'wait') {                                          // pinch or play? nothing is applied until it is decided
+      g.lx = e.clientX; g.ly = e.clientY;
+      judge(g.pair);
+      if (g.pair.state === 'wait') return;
+      if (g.pair.state === 'pinch') { const ng = gestures.get(e.pointerId); if (ng) moveCam(e, ng); return; }
+    }
     if (g.type === 'cam') { moveCam(e, g); return; }
     g.lx = e.clientX; g.ly = e.clientY;
     if (g.type === 'screen') { const p = screenUV(e); if (p) ctl.screenMove(e.pointerId, p.x, p.y); }
@@ -320,6 +401,9 @@ export async function createConsole3D({ canvas, ctl }) {
   function up(e) {
     const g = gestures.get(e.pointerId);
     if (!g) return;
+    if (g.pair?.state === 'wait') toPlay(g.pair);                            // a finger lifted before it was a pinch: both are plain taps
+    if (g.pend) { if (e.type === 'pointercancel') { clearTimeout(g.pendT); g.pend = null; } else fire(g); }
+    if (g.pair?.state === 'play') { const o = g.pair.a === g ? g.pair.b : g.pair.a; if (o) o.pair = null; }
     gestures.delete(e.pointerId);
     clearTimeout(g.magTimer); magHide(g);
     if (g.type === 'cam') {
@@ -346,7 +430,7 @@ export async function createConsole3D({ canvas, ctl }) {
       zoomAtPx(e.clientX, e.clientY, Math.exp(-B.clamp(dy, -80, 80) * 0.006));
       return;
     }
-    const found = pick(e);
+    const found = moveLock ? null : pick(e);
     if (!found) return;
     const { it } = found, { bind } = it, id = bind.ids[0], dir = e.deltaY < 0 ? 1 : -1;
     e.preventDefault();
@@ -362,8 +446,8 @@ export async function createConsole3D({ canvas, ctl }) {
   tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
   function hover(e) {
     if (e.pointerType !== 'mouse') return;
-    const found = pick(e);
-    canvas.style.cursor = found ? (['knob', 'fader', 'jog', 'encoder'].includes(found.it.bind.kind) ? 'grab' : 'pointer') : orbit.on ? 'move' : 'default';
+    const found = moveLock ? null : pick(e);
+    canvas.style.cursor = moveLock ? 'grab' : found ? (['knob', 'fader', 'jog', 'encoder'].includes(found.it.bind.kind) ? 'grab' : 'pointer') : orbit.on ? 'move' : 'default';
     const cfg = found?.it.cfg;
     tip.hidden = !cfg || cfg.name === 'screen';
     if (!tip.hidden) {
@@ -380,6 +464,18 @@ export async function createConsole3D({ canvas, ctl }) {
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', wheel, { passive: false });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Safari on Mac: a trackpad pinch arrives as gesturestart / gesturechange (scale), not as wheel. Block page zoom only over the console.
+  // Touch screens also fire these while our own pointer pinch runs: those are ignored (one source of zoom at a time).
+  let gScale = 1;
+  const touching = () => [...gestures.values()].some((g) => g.touch);
+  canvas.addEventListener('gesturestart', (e) => { e.preventDefault(); gScale = 1; });
+  canvas.addEventListener('gesturechange', (e) => {
+    e.preventDefault();
+    if (touching() || !(e.scale > 0)) return;
+    zoomAtPx(e.clientX ?? innerWidth / 2, e.clientY ?? innerHeight / 2, e.scale / gScale);
+    gScale = e.scale;
+  });
+  canvas.addEventListener('gestureend', (e) => e.preventDefault());
   canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
   addEventListener('keydown', (e) => {                                       // + / - zoom, Home resets (Digit0 is a pad key; Ctrl/Cmd keep page zoom)
     if (canvas.hidden || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
@@ -394,6 +490,8 @@ export async function createConsole3D({ canvas, ctl }) {
     zoomBy(f) { if (controlActive()) return; userMoved(); zoom.zoomAt(0, 0, f); },
     resetZoom() { if (controlActive()) return; userMoved(); focusBack = null; zoom.reset(); },
     follow(on) { follow = !!on; },
+    moveLock(on) { moveLock = !!on; canvas.classList.toggle('movelock', moveLock); canvas.style.cursor = moveLock ? 'grab' : 'default'; },
+    get moving() { return moveLock; },
     sectionUnder,
     /** Name of the control a pointer at (x, y) would grab, or null on empty plate (used by the pointer tests). */
     pickAt(x, y, pointerType = 'mouse') { const f = pick({ clientX: x, clientY: y, pointerType }); return f ? f.it.cfg.name : null; },

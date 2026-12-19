@@ -64,6 +64,25 @@ export function pinchDelta(prev, next) {
   return { factor: d0 > 8 && d1 > 8 ? d1 / d0 : 1, mid, dx: mid.x - m0.x, dy: mid.y - m0.y };
 }
 
+/**
+ * Two fingers that landed together, a0/b0 -> a1/b1 (px since landing): is it a pinch, two controls being played, or too early to tell?
+ * A pinch = the distance along the line between the fingers changes clearly, and more than the sideways travel.
+ * Both fingers sliding the same way (two faders, two jogs) keeps the distance and is play.
+ */
+export function classifyPair(a0, b0, a1, b1, { min = 10, give = 28 } = {}) {
+  const da = { x: a1.x - a0.x, y: a1.y - a0.y }, db = { x: b1.x - b0.x, y: b1.y - b0.y };
+  const la = Math.hypot(da.x, da.y), lb = Math.hypot(db.x, db.y);
+  if (Math.max(la, lb) < min) return 'wait';
+  let ux = b0.x - a0.x, uy = b0.y - a0.y;
+  const L = Math.hypot(ux, uy);
+  if (L < 8) { ux = b1.x - a1.x; uy = b1.y - a1.y; const L1 = Math.hypot(ux, uy); if (L1 < 1e-6) return 'play'; ux /= L1; uy /= L1; }
+  else { ux /= L; uy /= L; }
+  const pa = da.x * ux + da.y * uy, pb = db.x * ux + db.y * uy;
+  const change = Math.abs(pb - pa), lateral = Math.abs(da.x * uy - da.y * ux) + Math.abs(db.x * uy - db.y * ux);
+  if (change >= min && change >= 1.5 * lateral && change >= 0.6 * (la + lb)) return 'pinch';
+  return Math.max(la, lb) >= give ? 'play' : 'wait';
+}
+
 /** Which console section a plate point (mm, x right, y away from the DJ) belongs to, or null. */
 export function sectionAt(x, y) {
   for (const name of ['screen', 'deck1', 'deck2', 'mixer']) {

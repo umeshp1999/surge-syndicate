@@ -129,3 +129,11 @@ All 16 picked:
 - Layout: one settings panel (gear: Audio, Decks, Mixer, Display, Controller, Learning + search), a customisable quick bar, saved setups (export/import as a file), hide-everything mode. The RX3-style touchscreen pages stay and share the same state.
 - AI teacher = smart teacher in the browser, no server, no paid AI, no key in the site. Answers come from a prepared DJ guide, not free chat: never present it as a chatbot or claim it is a language model.
 - Teacher skills: talks while you play (device voice, mutable), report after each mix, shows techniques by moving the real controls, personal 5-minute practice plan.
+
+## Owner direction, 19 Dec 2026 (MCQ round 14: chrome mannequin fit builder)
+- Order: right after the console's touch zoom (#118) and the cut-off buttons (#105), before the iPad console.
+- Dressing: drag a piece from the rail onto the body (body part glows, piece settles), pull a worn piece off to remove it, and layering (tank under an open hoodie with the harness on top). Tap and keyboard do the same.
+- The mannequin turns a full 360 degrees so the whole outfit can be checked from every side, by mouse, touch and keyboard.
+- Poses, body types, finishes and size matching were offered and NOT picked: don't build them until asked.
+- Touch zoom on the DJ console must work on touch laptops and iPad alike.
+- Console sharpness (owner, 19 Dec): the 3D console must look crisp and detailed at EVERY zoom level, judged on the owner's own screen: 2880x1800 at 200% (1440x900 CSS, device scale 2).
