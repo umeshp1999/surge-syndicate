@@ -131,6 +131,7 @@ export function leds(s, t = 0, still = false, opts = {}) {
       const name = `${D}_pad_${i + 1}`;
       if (!has) put(name, 0, 'red');
       else if (mode === 'hotcue' || mode === 'gatecue') { const h = d.hotcues[i]; put(name, h ? 1 : 0, opts.hotCueColor ? HOT_PADS[i] : h?.loop ? 'orange' : 'green'); }
+      else if (mode === 'stems') { const k = ['drums', 'bass', 'melody', 'fx'][i % 4], on = i < 4 ? d.stems?.mute[k] : d.stems?.solo[k]; put(name, on ? 1 : 0.3, i < 4 ? 'red' : 'white'); }
       else {
         const color = mode.startsWith('beatloop') ? 'red' : mode === 'sliploop' ? 'blue' : mode === 'releasefx' ? 'red' : 'white';
         put(name, d.padActive === i ? (mode.startsWith('beatloop') ? blink() : 1) : 0.3, color);

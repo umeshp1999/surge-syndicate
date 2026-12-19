@@ -962,6 +962,22 @@
         <midino>0x23</midino>
         <options><script-binding/></options>
       </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>SurgeDJ.input</key>
+        <description>d1.pm_stems</description>
+        <status>0x90</status>
+        <midino>0x30</midino>
+        <options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>SurgeDJ.input</key>
+        <description>d2.pm_stems</description>
+        <status>0x91</status>
+        <midino>0x30</midino>
+        <options><script-binding/></options>
+      </control>
     </controls>
     <outputs/>
   </controller>

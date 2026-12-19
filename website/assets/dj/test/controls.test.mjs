@@ -179,6 +179,16 @@ for (const n of [1, 2]) {
     [k('vsa_mode')]: () => { const stop = (m) => { const c = fresh(); c.set(k('vsa_mode'), m); c.press(k('play')); run(c, 1); c.press(k('play')); run(c, 0.05); return c.d(n).sp; }; const t = stop('touch'), r = stop('release'); ok(t > 0.5 && r < 0.05, `${t} ${r}`); return `speed 50 ms after stop: TOUCH ${fmt(t, 2)}, RELEASE ${fmt(r, 2)}`; },
   });
 }
+// ---------------- pro extras (task 65): stem mute / solo per deck, pad mode STEMS
+const stemTrack = () => { const n = 20 * SR, mk = (f, a) => { const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = a * Math.sin(2 * Math.PI * f * i / SR); return x; };
+  const st = { drums: mk(1000, 0.2), bass: mk(110, 0.2), melody: mk(440, 0.15), fx: mk(3000, 0.1) }, L = new Float32Array(n);
+  for (const a of Object.values(st)) for (let i = 0; i < n; i++) L[i] += a[i];
+  return { name: 'stems', bpm: 120, firstBeat: 0, sr: SR, L, R: L.slice(), stems: Object.fromEntries(Object.entries(st).map(([q, a]) => [q, { L: a, R: a.slice() }])) }; };
+for (const n of [1, 2]) {
+  const k = (s) => `d${n}.${s}`, mkc = () => { const c = new Core({ sr: SR }); c.loadTrack(n, stemTrack()); return c; };
+  for (const q of ['drums', 'bass', 'melody', 'fx']) checks[k('stem_' + q)] = () => { const c = mkc(), d = c.d(n); press(c, k('stem_' + q)); ok(d.stm.mute[q] === true, 'mute'); ok(c.getState().decks[n - 1].stems.mute[q], 'state shows it'); press(c, k('stem_' + q)); ok(!d.stm.mute[q], 'unmute'); c.press(k('shift')); press(c, k('stem_' + q)); c.release(k('shift')); ok(d.stm.solo[q] === true, 'SHIFT solos'); return 'press mutes, SHIFT+press solos, press again clears (audio levels: test/stems.test.mjs)'; };
+  checks[k('pm_stems')] = () => { const c = mkc(), d = c.d(n); press(c, k('pm_stems')); ok(d.padMode === 'stems', 'mode'); press(c, k('pad3')); ok(d.stm.mute.melody, 'pad 3 mutes melody'); press(c, k('pad8')); ok(d.stm.solo.fx, 'pad 8 solos fx'); return 'pads 1-4 mute, pads 5-8 solo'; };
+}
 Object.assign(checks, {
   'br.rating': () => { const c = fresh(); c.set('br.rating', [2, 9]); ok(c.library[2].rating === 5, 'clamped to 5'); c.set('br.rating', [2, 3]); ok(c.library[2].rating === 3, 'set'); return 'stars stored per track, 0..5'; },
   'br.filter_bpm': () => { const c = fresh(); c.press('d1.play'); run(c, 0.2); press(c, 'br.track_filter'); const a = c.visibleLibrary().length; press(c, 'br.filter_bpm'); const b = c.visibleLibrary().length; ok(b > a, `${a} ${b}`); return `BPM condition off: ${a} -> ${b} tracks`; },

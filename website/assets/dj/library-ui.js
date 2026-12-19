@@ -200,7 +200,7 @@ export function createLibraryUi({ dj, say, decorate, sync, kv = idbKV(), manifes
       say(`READING ${rec.name.toUpperCase().slice(0, 40)}...`, 0);
       try {
         const audio = await dj.decode(await (await e.read()).arrayBuffer());
-        idx = await dj.addTrack({ name: rec.name, bpm: rec.bpm || undefined, firstBeat: rec.firstBeat, key: rec.camelot || undefined, ...audio });
+        idx = await dj.addTrack({ name: rec.name, bpm: rec.bpm || undefined, firstBeat: rec.firstBeat, keyEst: rec.camelot ? { camelot: rec.camelot, name: rec.key, confidence: rec.keyConfidence } : undefined, ...audio }); // an audio guess is keyEst, never key: suggest-core.js decides if it is trusted
         decorate(idx, rec.camelot); onDeck.set(rec.fp, idx);
       } catch (err) { console.warn(err); return say(`CANNOT READ ${rec.name.toUpperCase().slice(0, 40)}`); }
     }

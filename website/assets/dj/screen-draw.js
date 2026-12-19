@@ -7,13 +7,14 @@ import { FX_CH_LABELS, FX_CH_ORDER } from './bind-core.js';
 const RED_TXT = '#ff4750', RED_FILL = '#c4101b';
 const BONE = '#ebe8e1', BLOOD = '#e3141f', STEEL = '#8d939c', INK = '#050507', PANEL = '#111116', LINE = '#2a2a32', BLUE = '#4a78ff';
 const FONT = "'Tektur','Michroma','Segoe UI',system-ui,sans-serif";
-const PAD_NAMES = { hotcue: 'HOT CUE', gatecue: 'GATE CUE', beatloop: 'BEAT LOOP', beatloop2: 'BEAT LOOP 2', sliploop: 'SLIP LOOP', releasefx: 'RELEASE FX', beatjump: 'BEAT JUMP', beatjump2: 'BEAT JUMP 2' };
+const PAD_NAMES = { hotcue: 'HOT CUE', gatecue: 'GATE CUE', beatloop: 'BEAT LOOP', beatloop2: 'BEAT LOOP 2', sliploop: 'SLIP LOOP', releasefx: 'RELEASE FX', beatjump: 'BEAT JUMP', beatjump2: 'BEAT JUMP 2', stems: 'STEMS' };
 export const PAD_LABELS = {
   hotcue: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], gatecue: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
   beatloop: ['1/4', '1/2', '1', '2', '4', '8', '16', '32'], beatloop2: ['3/4', '1', '3/2', '3', '5', '6', '7', '9'],
   sliploop: ['1/16', '1/8', '1/4', '1/2', '1', '2', '1/3', '3/4'],
   releasefx: ['V.BRAKE S', 'B.SPIN S', 'ECHO OUT', 'MUTE', 'V.BRAKE L', 'B.SPIN L', 'BUILD UP', 'DUCK'],
   beatjump: ['<1', '1>', '<2', '2>', '<4', '4>', '<8', '8>'], beatjump2: ['<1/2', '1/2>', '<2', '2>', '<4', '4>', '<16', '16>'],
+  stems: ['DRUMS', 'BASS', 'MELODY', 'FX', 'S DRUMS', 'S BASS', 'S MELODY', 'S FX'], // pads 1-4 mute, 5-8 solo (task 65)
 };
 
 const WAVE_PALETTES = { '3band': [BLOOD, '#8f2f38', BONE], rgb: ['#ff3b30', '#35d07f', '#4a78ff'], blue: ['#1d3fbf', '#4a78ff', '#b9ccff'] };

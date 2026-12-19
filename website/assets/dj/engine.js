@@ -10,6 +10,7 @@ import { CONTROLS } from './core.js';
 import { analyze } from './dsp.js';
 import { detectBpm } from './bpm-detect.js';
 import { parseMidi, MidiMap, defaultMapping } from './midi-core.js';
+import { resolveKey } from './suggest-core.js';
 
 export { CONTROLS };
 export const REC_LIMIT_S = 60;
@@ -58,14 +59,20 @@ export class SurgeDJ {
   // the worklet holds its own copy of the library, so a rating is kept on both sides (_audio: re-sent on a late start)
   rate(index, stars) { const t = this.library[index]; if (!t) return; t.rating = t._audio.rating = Math.max(0, Math.min(5, stars | 0)); this.emit('library', this.library); }
   press(id) { this.send(id, 'press'); } release(id) { this.send(id, 'release'); } set(id, v) { this.send(id, 'set', v); } turn(id, d) { this.send(id, 'turn', d); }
+  // auto-mix moves: same controls, tagged so the console does not count them as a person's hands
+  sendAuto(id, k, v) { if (this.node) this.node.port.postMessage({ t: 'c', id, k, v, auto: true }); }
+  watchInput(on) { if (this.node) this.node.port.postMessage({ t: 'watch', on: !!on }); }
+  setPcmTap(on) { if (this.node) this.node.port.postMessage({ t: 'pcmtap', on: !!on }); }
   requestState() { if (this.node) this.node.port.postMessage({ t: 'state' }); }
   // ---- library
   async addTrack(t) {
     const sr = t.sr || (this.ctx && this.ctx.sampleRate) || 44100;
     if (!t.bpm) Object.assign(t, analyze(t.L, t.R, sr));
-    const key = typeof t.key === 'string' ? t.key : t.key?.name || t.key?.camelot || ''; // the SAME KEY filter runs in the worklet
-    const meta = { name: t.name, bpm: t.bpm, firstBeat: t.firstBeat, id: t.id, grid: t.grid, cues: t.cues, key }; // id/grid/cues: imported (rekordbox) tracks
-    const entry = { ...meta, seconds: t.L.length / sr, peaks: computePeaks(t.L, t.R), _audio: { ...meta, sr, L: t.L, R: t.R } };
+    try { const o = JSON.parse(localStorage.getItem('surge-dj-keys') || '{}'); if (o[t.name] && !t.manualKey) t.manualKey = o[t.name]; } catch { /* no storage */ }
+    const rk = resolveKey(t), raw = typeof t.key === 'string' ? t.key : t.key?.name || t.key?.camelot || '';
+    const key = rk.source === 'manual' ? rk.camelot : raw || (rk.trusted ? rk.camelot : ''); // the SAME KEY filter runs in the worklet; a weak audio guess is not a key
+    const meta = { name: t.name, bpm: t.bpm, firstBeat: t.firstBeat, id: t.id, grid: t.grid, cues: t.cues, key, keyLabel: rk.label, keySource: rk.source, engineKey: t.engineKey, keyEst: t.keyEst, manualKey: t.manualKey, tagKey: t.tagKey, rekordboxKey: t.rekordboxKey, audiusKey: t.audiusKey, genre: t.genre, source: t.source }; // id/grid/cues: imported (rekordbox) tracks
+    const entry = { ...meta, seconds: t.L.length / sr, peaks: computePeaks(t.L, t.R), _audio: { ...meta, sr, L: t.L, R: t.R, stems: t.stems } };
     this.library.push(entry); const index = this.library.length - 1;
     if (this.node) this.node.port.postMessage({ t: 'addTrack', track: entry._audio }); // structured clone: audio stays valid for re-send on late start
     this.emit('library', this.library); return index;
@@ -97,7 +104,8 @@ export class SurgeDJ {
   // Its BPM/grid are exact (synthesised), so analysis is skipped. Sample-rate conversion to the context rate happens in core.load().
   async addGenreTrack(genre, seed = 1, opts = {}) {
     const { getTrack } = await import('./genres.js'); const t = await getTrack(genre, seed, opts);
-    return this.addTrack({ name: t.name, bpm: t.bpm, firstBeat: (t.beatgrid && t.beatgrid.offset) || 0, sr: t.sampleRate, L: t.left, R: t.right });
+    const stems = t.stems && Object.fromEntries(Object.entries(t.stems).map(([k, v]) => [k, { L: v.left, R: v.right }]));
+    return this.addTrack({ name: t.name, bpm: t.bpm, firstBeat: (t.beatgrid && t.beatgrid.offset) || 0, sr: t.sampleRate, L: t.left, R: t.right, engineKey: t.key && t.key.camelot, key: t.key && t.key.camelot, genre: t.genre, stems });
   }
   // any module exposing render(sampleRate) -> [{name,bpm,firstBeat,L,R}] can also be added in bulk
   async useGenres(g) { const list = typeof g.render === 'function' ? await g.render(this.ctx ? this.ctx.sampleRate : 44100) : g.tracks || []; const out = []; for (const t of list) out.push(await this.addTrack(t)); return out; }

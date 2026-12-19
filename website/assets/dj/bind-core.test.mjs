@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { CONTROLS, Core } from './core.js';
 import * as B from './bind-core.js';
 import { SCREEN_IDS } from './screen-core.js';
+import { PRO_PANEL_IDS } from './pro-ids.js';
 
 const rig = JSON.parse(fs.readFileSync(new URL('../3d/controls.json', import.meta.url))).controls;
 const by = Object.fromEntries(rig.map((c) => [c.name, c]));
@@ -12,7 +13,7 @@ const ids = new Set(CONTROLS.map((c) => c.id));
 
 test('every engine control id is reachable from a mesh or from the touchscreen', () => {
   const mesh = new Set(rig.flatMap((c) => B.meshBinding(c).ids));
-  const missing = [...ids].filter((id) => !mesh.has(id) && !SCREEN_IDS.includes(id));
+  const missing = [...ids].filter((id) => !mesh.has(id) && !SCREEN_IDS.includes(id) && !PRO_PANEL_IDS.includes(id));
   assert.deepEqual(missing, []);
 });
 

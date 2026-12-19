@@ -4,7 +4,7 @@
 //   t.buffer (stereo AudioBuffer, 44.1 kHz), t.bpm, t.beatgrid, t.key, t.name, t.waveformPeaks
 // The audio is synthesised sample by sample in genres-core.js (no samples, no network). It runs in a Web Worker
 // (main-thread fallback) and the result is wrapped into an AudioBuffer, so a deck can use it like a loaded file.
-import { GENRES, STRUCTURE, renderTrackData, trackName } from './genres-core.js';
+import { GENRES, STRUCTURE, STEM_NAMES, renderTrackData, trackName, quantiseStems } from './genres-core.js';
 export { GENRES, STRUCTURE, trackName };
 
 export const GENRE_INFO = {
@@ -38,12 +38,12 @@ let noWorker = false;
 
 function renderData(genre, seed, opts) {
   return new Promise((resolve, reject) => {
-    const mainThread = () => setTimeout(() => { try { resolve(renderTrackData(genre, seed, { sections: opts.sections, onProgress: opts.onProgress })); } catch (e) { reject(e); } }, 0);
+    const mainThread = () => setTimeout(() => { try { const t = renderTrackData(genre, seed, { sections: opts.sections, stems: !!opts.stems, onProgress: opts.onProgress }); if (t.stems) t.stems = quantiseStems(t.stems); resolve(t); } catch (e) { reject(e); } }, 0);
     const w = noWorker ? null : getWorker();
     if (!w) return mainThread();
     const id = nextId++;
     pending.set(id, { resolve, reject, onProgress: opts.onProgress, fallback: mainThread });
-    w.postMessage({ id, genre, seed, sections: opts.sections });
+    w.postMessage({ id, genre, seed, sections: opts.sections, stems: !!opts.stems });
   });
 }
 
@@ -54,10 +54,11 @@ export function toAudioBuffer(t, ctx) {
   return buffer;
 }
 
-/** Render (or fetch from cache) a full track. `opts.sections` overrides the 120-bar structure (tests). */
+/** Render (or fetch from cache) a full track. `opts.sections` overrides the 120-bar structure (tests).
+ *  `opts.stems` also returns t.stems = {drums,bass,melody,fx} of 16-bit {left,right} (~160 MB for a full track: desktop only). */
 export async function getTrack(genre, seed = 1, opts = {}) {
   if (!GENRES.includes(genre)) throw new Error('unknown genre: ' + genre);
-  const key = `${genre}:${seed}:${opts.sections ? JSON.stringify(opts.sections) : ''}`;
+  const key = `${genre}:${seed}:${opts.sections ? JSON.stringify(opts.sections) : ''}:${opts.stems ? 'stems' : ''}`;
   if (cache.has(key)) return cache.get(key);
   const p = (async () => {
     const t = await renderData(genre, seed, opts);

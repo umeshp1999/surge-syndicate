@@ -5,6 +5,7 @@
 export const SAMPLE_RATE = 44100;
 export const GENRES = ['groove', 'hard', 'psy', 'industrial', 'dark'];
 export const TARGET_LUFS = -10;
+export const STEM_NAMES = ['drums', 'bass', 'melody', 'fx'];
 export const CEILING = Math.pow(10, -0.5 / 20); // -0.5 dBFS sample ceiling
 // intro 16 -> build 8 -> main 32 -> break 16 -> main 32 -> outro 16 = 120 bars (3:06 at 155, 3:45 at 128)
 export const STRUCTURE = [['intro', 16], ['build', 8], ['main', 32], ['break', 16], ['main', 32], ['outro', 16]];
@@ -580,10 +581,39 @@ function sidechainMix(c) {
     L[i] += b + tl[i] * gt; R[i] += b + tr[i] * gt;
   }
 }
+/** 16-bit copy of the stems (what a deck holds: half the memory, ~160 MB for a 3:45 track). Divide by 32768 to read. */
+export function quantiseStems(stems) {
+  const q = (a) => { const o = new Int16Array(a.length); for (let i = 0; i < a.length; i++) { const v = a[i] * 32767; o[i] = v > 32767 ? 32767 : v < -32767 ? -32767 : Math.round(v); } return o; };
+  const out = {};
+  for (const n of STEM_NAMES) { out[n] = { left: q(stems[n].left), right: q(stems[n].right) }; }
+  return out;
+}
+// Same ducking as sidechainMix, but each part stays on its own: drums (everything stamped on the master bus, kick included),
+// bass (mono), melody (the dry top bus) and fx (delay + reverb of the top bus). Returns pre-filter stereo arrays.
+function stemParts(c, drums, dry, wet) {
+  const { N, sr, kicks } = c, d = c.cfg.duck, att = Math.round(0.002 * sr);
+  const bassGain = new Float32Array(N), topGain = new Float32Array(N); let ki = -1;
+  for (let i = 0; i < N; i++) {
+    while (ki + 1 < kicks.length && kicks[ki + 1] - att <= i) ki++;
+    let e = 0; if (ki >= 0) e = Math.exp(-Math.max(0, i - kicks[ki]) / (d.tau * sr)) * Math.min(1, (i - (kicks[ki] - att)) / att);
+    bassGain[i] = 1 - d.bass * e; topGain[i] = 1 - d.top * e;
+  }
+  const bass = new Float32Array(N); for (let i = 0; i < N; i++) bass[i] = c.bass[i] * bassGain[i];
+  const duck = (src) => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = src[i] * topGain[i]; return o; };
+  return {
+    drums: [drums[0], drums[1]], bass: [bass, bass],
+    melody: [duck(dry[0]), duck(dry[1])], fx: [duck(wet[0]), duck(wet[1])],
+  };
+}
 function highpass(buf, fc, sr) { const f = new SVF(); f.set(Math.tan(Math.PI * fc / sr), Math.SQRT2); for (let i = 0; i < buf.length; i++) { f.tick(buf[i]); buf[i] = f.hp; } }
-function finalise(c) {
+function finalise(c, parts) {
   const { sr } = c, L = c.master[0], R = c.master[1], N = L.length;
   highpass(L, 26, sr); highpass(R, 26, sr);
+  let preL = null, preR = null;
+  if (parts) { // the master filter is linear, so each stem is filtered alone; the saturator/limiter are not, so keep the pre-sat sum
+    for (const n of STEM_NAMES) { const [a, b] = parts[n]; highpass(a, 26, sr); if (b !== a) highpass(b, 26, sr); }
+    preL = L.slice(); preR = R.slice();
+  }
   const sat = c.cfg.master.sat;
   if (sat > 1) for (let i = 0; i < N; i++) { L[i] = Math.tanh(L[i] * sat) / Math.tanh(sat); R[i] = Math.tanh(R[i] * sat) / Math.tanh(sat); }
   const fi = Math.floor(0.03 * sr); for (let i = 0; i < fi; i++) { const g = i / fi; L[N - 1 - i] *= g; R[N - 1 - i] *= g; } // end fade
@@ -597,7 +627,19 @@ function finalise(c) {
     if (Math.abs(err) < 0.2) break;
     gainDb += err * 0.9;
   }
-  return { left: out[0], right: out[1], lufs };
+  let stems;
+  if (parts) { // stem = filtered part x (final / pre-sat sum) per sample, so the four add back to the mix
+    stems = {}; for (const n of STEM_NAMES) stems[n] = { left: new Float32Array(N), right: new Float32Array(N) };
+    const ratio = (pre, fin, ch) => {
+      let g = 1; const eps = 1e-5;
+      for (let i = 0; i < N; i++) {
+        if (Math.abs(pre[i]) > eps) g = fin[i] / pre[i];
+        for (const n of STEM_NAMES) { const side = ch ? 'right' : 'left'; stems[n][side][i] = parts[n][ch][i] * g; }
+      }
+    };
+    ratio(preL, out[0], 0); ratio(preR, out[1], 1);
+  }
+  return { left: out[0], right: out[1], lufs, stems };
 }
 
 function waveformPeaks(L, R, sr) {
@@ -621,17 +663,20 @@ export function renderTrackData(genre, seed = 1, opts = {}) {
     build(c, P, pat, b, plan);
     if (opts.onProgress && (b & 3) === 0) opts.onProgress(b / c.bars * 0.8);
   }
+  const dry = opts.stems ? [c.top[0].slice(), c.top[1].slice()] : null, drums = opts.stems ? [c.master[0].slice(), c.master[1].slice()] : null;
   applyFX(c.top[0], c.top[1], c.sr, { delay: { ...c.cfg.fx.delay, time: c.s16 * 3 }, reverb: c.cfg.fx.reverb });
   if (opts.onProgress) opts.onProgress(0.85);
+  let parts = null;
+  if (opts.stems) { const wet = [c.top[0].map((v, i) => v - dry[0][i]), c.top[1].map((v, i) => v - dry[1][i])]; parts = stemParts(c, drums, dry, wet); }
   sidechainMix(c);
-  const { left, right, lufs } = finalise(c);
+  const { left, right, lufs, stems } = finalise(c, parts);
   if (opts.onProgress) opts.onProgress(0.97);
   let pk = 0; for (let i = 0; i < left.length; i++) pk = Math.max(pk, Math.abs(left[i]), Math.abs(right[i]));
   const beats = new Float64Array(c.bars * 4); for (let i = 0; i < beats.length; i++) beats[i] = i * 60 / c.bpm;
   const key = { root: NOTE_NAMES[c.pc], pc: c.pc, mode: 'minor', name: `${NOTE_NAMES[c.pc]} minor`, camelot: camelotFor(c.pc) };
   return {
     genre, seed, name: trackName(genre, seed), bpm: c.bpm, key, sampleRate: c.sr, duration: left.length / c.sr,
-    left, right, lufs, peakDb: 20 * Math.log10(pk),
+    left, right, lufs, stems, peakDb: 20 * Math.log10(pk),
     beatgrid: { bpm: c.bpm, offset: 0, beatLength: 60 / c.bpm, barLength: 240 / c.bpm, beatsPerBar: 4, phraseBars: 8, bars: c.bars, beats, sections: c.secInfo },
     waveformPeaks: waveformPeaks(left, right, c.sr),
   };

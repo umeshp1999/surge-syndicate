@@ -119,6 +119,7 @@
   <button class="h" id="wav" hidden>SAVE WAV</button>
   <button class="h" id="libbtn" aria-expanded="false" aria-label="My music folder and crew crate">MUSIC</button>
   <button class="h" id="micbtn" aria-expanded="false" aria-label="Microphone and line input">MIC</button>
+  <button class="h" id="probtn" aria-expanded="false" aria-label="Mix tools: keys, stems, auto-mix and set recorder">TOOLS</button>
   <button class="h" id="mute" aria-pressed="false">MUTE</button>
   <button class="h" id="layout">FLAT</button>
   <button class="h" id="helpbtn" aria-expanded="false">?</button>
@@ -148,6 +149,7 @@
 <script type="module">
 import {createController} from './assets/dj/controller.js';
 import {createLessonsUi} from './assets/dj/lessons-ui.js';
+import {createProPanel} from './assets/dj/pro-panel.js';
 
 const $ = id => document.getElementById(id);
 const ctl = createController({fileInput: $('file'), xmlInput: $('rbxml'), folderInput: $('rbfolder')});
@@ -239,6 +241,9 @@ addEventListener('drop', e => {
   ctl.only(ctl.library); ctl.library.open(); entries.then(list => ctl.library.scan(list));
 });
 $('libbtn').addEventListener('click', () => { ctl.only(ctl.library); ctl.library.toggle(); $('libbtn').setAttribute('aria-expanded', String(!ctl.library.root.hidden)); });
+const pro = createProPanel({dj: ctl.dj, say: ctl.say});
+window.DJPRO = pro;
+$('probtn').addEventListener('click', () => { pro.toggle(); $('probtn').setAttribute('aria-expanded', String(!pro.root.hidden)); });
 $('micbtn').addEventListener('click', () => { ctl.only(ctl.mic); ctl.mic.toggle(); $('micbtn').setAttribute('aria-expanded', String(!ctl.mic.root.hidden)); });
 
 await setMode(params.get('view') === 'flat' || (phone.matches && params.get('view') !== '3d') ? 'flat' : '3d');

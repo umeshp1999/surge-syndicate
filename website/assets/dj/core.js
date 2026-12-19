@@ -59,10 +59,13 @@ for (const c of ['ch1', 'ch2']) {
 // keeping them at the end leaves every MIDI number of the controls above unchanged.
 [...['d1', 'd2'].flatMap((d) => [['grid_apply', 'B', 'SHIFT GRID', '3.3'], ['hotcue_autoload', 'B', 'HOT CUE AUTO LOAD', '3.6'], ['needle_lock', 'B', 'NEEDLE LOCK', '3.6'],
   ['cue_level', 'S', 'AUTO CUE LEVEL', '3.6'], ['vsa_mode', 'S', 'VINYL SPEED ADJUST TOUCH/RELEASE', '3.6']].map(([s, ...rest]) => [`${d}.${s}`, ...rest])),
+  ...['d1', 'd2'].flatMap((d) => [['stem_drums', 'B', 'STEM DRUMS mute (SHIFT solo)', 'Stems'], ['stem_bass', 'B', 'STEM BASS mute (SHIFT solo)', 'Stems'],
+    ['stem_melody', 'B', 'STEM MELODY mute (SHIFT solo)', 'Stems'], ['stem_fx', 'B', 'STEM FX mute (SHIFT solo)', 'Stems'], ['pm_stems', 'B', 'PAD MODE STEMS (pads 1-4 mute, 5-8 solo)', 'Stems']].map(([s, ...rest]) => [`${d}.${s}`, ...rest])),
   ['br.rating', 'S', 'track rating (INFO)', '3.5'], ['br.filter_bpm', 'B', 'TRACK FILTER: BPM', '3.2'], ['br.filter_key', 'B', 'TRACK FILTER: KEY', '3.2'], ['br.filter_rating', 'S', 'TRACK FILTER: RATING', '3.2'],
 ].forEach(([id, ty, lb, ref]) => { reg(id, ty, lb, /^d[12]/.test(id) ? 'deck' : 'br', ref); CONTROLS[CONTROLS.length - 1].local = true; });
 
 // ------------------------------------------------------------------ Deck
+export const STEM_KEYS = ['drums', 'bass', 'melody', 'fx'];
 const SLIP_ACTIONS = ['touch', 'loop', 'reverse', 'pause', 'pad', 'rfx'];
 // imported tracks carry an id (two can share a name); everything else is known by name
 const sameTrack = (a, b) => !!b && (a.id !== undefined || b.id !== undefined ? a.id === b.id : a.name === b.name);
@@ -79,6 +82,33 @@ class Deck {
     this.gateHold = -1; this.gateLatched = false; this.rfx = null; this.gain = 1; this.gainT = 1; this.autoCue = true; this.timeRemain = false; this.playMode = 'single'; this.loadLock = false;
     this.hotcueAutoload = true; this.needleLock = false; this.cueLevel = 0; this.vsaMode = 'touch_release'; this.lastJump = 0; this.jumpAt = -1e9;
     this.w = new Wsola(this.sr); this.inW = false; this.syncRatio = 1; this.syncCorr = 0; this.meter = 0; this.gridShiftSamples = 0; this.endFlag = false;
+    this.resetStems();
+  }
+  // ---- stems (drums / bass / melody / fx). Plain playback reads track.L/R untouched; a mute or solo rebuilds a mix buffer
+  // from the stems a chunk per block, starting at the playhead, so the change is heard at once and the whole track follows.
+  resetStems() { const z = () => ({ drums: false, bass: false, melody: false, fx: false }); this.stm = { mute: z(), solo: z() }; this.mixL = this.mixR = null; this.mixCursor = 0; this.mixLeft = 0; this.mixStart = -1; this.mixOn = false; }
+  stemsAvailable() { return !!(this.track && this.track.stems); }
+  stemGain(k) { const s = this.stm; return STEM_KEYS.some((x) => s.solo[x]) ? (s.solo[k] ? 1 : 0) : (s.mute[k] ? 0 : 1); }
+  stemsPlain() { return STEM_KEYS.every((k) => this.stemGain(k) === 1); }
+  stemState() { return { available: this.stemsAvailable(), mute: { ...this.stm.mute }, solo: { ...this.stm.solo }, building: this.mixLeft > 0 }; }
+  stemToggle(k, solo) {
+    if (!this.stemsAvailable()) return;
+    if (solo) this.stm.solo[k] = !this.stm.solo[k]; else this.stm.mute[k] = !this.stm.mute[k];
+    const t = this.track, len = t.L.length;
+    if (!this.mixL) { this.mixL = t.L.slice(); this.mixR = t.R.slice(); }
+    this.mixOn = true; this.mixLeft = len; this.mixCursor = Math.floor(clamp(this.pos, 0, len - 1)); this.mixStart = this.mixCursor;
+  }
+  stemPump() {
+    if (!this.mixOn || this.mixLeft <= 0) return;
+    const t = this.track, len = t.L.length, n = Math.min(65536, this.mixLeft), st = STEM_KEYS.map((k) => t.stems[k]), g = STEM_KEYS.map((k, q) => this.stemGain(k) * (st[q].L instanceof Int16Array ? 1 / 32768 : 1)); // 16-bit stems come from the genre engine
+    const mL = this.mixL, mR = this.mixR; let idx = this.mixCursor;
+    for (let j = 0; j < n; j++) {
+      let l = 0, r = 0; for (let q = 0; q < 4; q++) if (g[q]) { l += g[q] * st[q].L[idx]; r += g[q] * st[q].R[idx]; }
+      if (this.mixStart >= 0) { const rel = (idx - this.mixStart + len) % len; if (rel < 512) { const f = (rel + 1) / 512; l = mL[idx] * (1 - f) + l * f; r = mR[idx] * (1 - f) + r * f; } }
+      mL[idx] = l; mR[idx] = r; if (++idx >= len) idx = 0;
+    }
+    this.mixCursor = idx; this.mixLeft -= n;
+    if (this.mixLeft <= 0 && this.stemsPlain()) { this.mixOn = false; this.mixL = this.mixR = null; } // everything back on: exact original again
   }
   // ---- track / grid helpers
   // imported grids can change tempo: the segment under the playhead supplies BPM and downbeat
@@ -100,6 +130,7 @@ class Deck {
   bpmNow() { return this.bpm * (this.sync && this.core.syncSource(this) ? this.syncBase : this.ratio()); }
   seekTo(p, smooth = false) {
     this.pos = clamp(p, 0, this.track ? this.track.L.length - 1 : 0);
+    if (this.mixOn && this.mixLeft > 0) { this.mixCursor = Math.floor(this.pos); this.mixLeft = this.track.L.length; this.mixStart = -1; }
     if (this.inW) { if (smooth) this.w.jump(this.pos); else this.w.seek(this.pos); }
   }
   // ---- load
@@ -107,7 +138,7 @@ class Deck {
     const c = this.core;
     if (track.sr && track.sr !== this.sr) track = c.resample(track);
     if (!track.bpm) Object.assign(track, analyze(track.L, track.R, this.sr));
-    this.track = track; this.playing = false; this.sp = 0; this.spTarget = 0; this.loop = { on: false, in: 0, out: 0 }; this.loopDef = null; this.inAdjust = this.outAdjust = false;
+    this.track = track; this.resetStems(); this.playing = false; this.sp = 0; this.spTarget = 0; this.loop = { on: false, in: 0, out: 0 }; this.loopDef = null; this.inAdjust = this.outAdjust = false;
     this.hotcues = (track.hotcues || new Array(8).fill(null)).map((h) => (h ? { ...h } : null)); this.memory = (track.memory || []).map((m) => ({ ...m })); this.memIdx = -1;
     if (track.cues) { // imported cues are in seconds; the deck works in its own samples
       const at = (q) => { const pos = Math.round(q.t * this.sr); return q.end ? { pos, loop: { in: pos, out: Math.round(q.end * this.sr) } } : { pos }; };
@@ -184,6 +215,8 @@ class Deck {
       case 'pm_hotcue': this.hotBtn = true; return;
       case 'pm_beatloop': this.padMode = this.padMode === 'beatloop' ? 'beatloop2' : 'beatloop'; return;
       case 'pm_sliploop': this.padMode = this.padMode === 'sliploop' ? 'releasefx' : 'sliploop'; return;
+      case 'pm_stems': this.padMode = 'stems'; return;
+      case 'stem_drums': case 'stem_bass': case 'stem_melody': case 'stem_fx': this.stemToggle(n.slice(5), this.shift); return;
       case 'pm_beatjump': this.padMode = this.padMode === 'beatjump' ? 'beatjump2' : 'beatjump'; return;
       case 'quantize_beat': return;
       case 'auto_cue': this.autoCue = !this.autoCue; return;
@@ -263,6 +296,7 @@ class Deck {
         this.playing = true; this.sp = 1; this.spTarget = this.reverse ? -1 : 1; this.slipAdd('pad'); this.hcStart = c.t; c.autoMaster(this.n);
         if (hc.loop) this.setLoop(hc.loop.in, hc.loop.out); return;
       }
+      case 'stems': this.stemToggle(STEM_KEYS[i % 4], i >= 4 || this.shift); return;
       case 'beatloop': case 'beatloop2': {
         const beats = (this.padMode === 'beatloop' ? BEAT_LOOP_SIZES : BEAT_LOOP2_SIZES)[i];
         if (this.loop.on && Math.abs((this.loop.out - this.loop.in) - beats * this.beatLen()) < 4) { this.exitLoop(); return; }
@@ -369,7 +403,8 @@ class Deck {
   render(nb, outL, outR) {
     const t = this.track;
     if (!t) { outL.fill(0, 0, nb); outR.fill(0, 0, nb); return; }
-    const L = t.L, R = t.R, len = L.length, lp = this.loop, rate0 = this.base * (1 + this.bend);
+    this.stemPump();
+    const L = this.mixOn ? this.mixL : t.L, R = this.mixOn ? this.mixR : t.R, len = L.length, lp = this.loop, rate0 = this.base * (1 + this.bend);
     const kg = 1 / (0.01 * this.sr);
     if (this.inW) {
       const w = this.w; if (this.sp !== 1) this.sp = 1;
@@ -411,7 +446,7 @@ class Deck {
 
 // ------------------------------------------------------------------ Core (mixer, FX, library, events)
 const FADER_CURVES = [(f) => Math.pow(f, 2.6), (f) => Math.pow(f, 1.7), (f) => Math.min(1, Math.pow(f, 0.8) * 1.15) * (f < 0.03 ? f / 0.03 : 1)];
-function xfGains(x, curve) {
+export function xfGains(x, curve) {
   if (curve === 0) return [1, 1];
   if (curve === 1) return [Math.min(1, Math.SQRT2 * Math.cos(x * Math.PI / 2)), Math.min(1, Math.SQRT2 * Math.sin(x * Math.PI / 2))];
   return [x < 0.9 ? 1 : (1 - x) / 0.1, x > 0.1 ? 1 : x / 0.1];
@@ -428,7 +463,7 @@ export class Core {
     this.bfx = { fx: new BeatFx(sr), select: 0, channel: 2, frac: 5, timeMs: -1, level: 0.5, on: false, quant: false, bpmTap: 0, taps: [], pending: null, clock: 0 };
     this.micEq = new EQ3(sr, 100, 10000); this.tapOn = false; this.tmp = [0, 1].map(() => [new Float32Array(128), new Float32Array(128)]);
     this.kick = { env: 0, lp: 0, armed: true, last: -1e9, low: 0, mid: 0, high: 0, lp3: 0 }; this.lastBeat = -1; this.frameCount = 0; this.rec = { on: false, marks: 0, stopped: [false, false] };
-    this.preview = null; this.ext = {};
+    this.preview = null; this.ext = {}; this.quiet = false;
     this.updateFxParams();
   }
   on(ev, fn) { (this.listeners[ev] ||= []).push(fn); return () => { this.listeners[ev] = this.listeners[ev].filter((f) => f !== fn); }; }
@@ -438,7 +473,8 @@ export class Core {
   resample(tr) {
     const r = tr.sr / this.sr, n = Math.floor(tr.L.length / r), L = new Float32Array(n), R = new Float32Array(n);
     for (let i = 0; i < n; i++) { const p = i * r, a = Math.floor(p), f = p - a, b = Math.min(a + 1, tr.L.length - 1); L[i] = tr.L[a] * (1 - f) + tr.L[b] * f; R[i] = tr.R[a] * (1 - f) + tr.R[b] * f; }
-    return { ...tr, L, R, sr: this.sr };
+    let stems; if (tr.stems) { stems = {}; for (const k of STEM_KEYS) { const o = {}; for (const ch of ['L', 'R']) { const src = tr.stems[k][ch], dst = new Float32Array(n), sc = src instanceof Int16Array ? 1 / 32768 : 1; for (let i = 0; i < n; i++) { const p = i * r, a = Math.floor(p), f = p - a, b = Math.min(a + 1, src.length - 1); dst[i] = (src[a] * (1 - f) + src[b] * f) * sc; } o[ch] = dst; } stems[k] = o; } }
+    return { ...tr, L, R, stems, sr: this.sr };
   }
   // ---- library / loading
   addTrack(tr) { this.library.push(tr); return this.library.length - 1; }
@@ -488,6 +524,7 @@ export class Core {
   set(id, v) { this.dispatch(id, 'set', v); }
   turn(id, dv) { this.dispatch(id, 'turn', dv); }
   dispatch(id, kind, v) {
+    if (!this.quiet) this.emit('input', { id, kind }); // a person (or MIDI) touched a control; auto-mix sets `quiet` for its own moves
     const m = /^d([12])\.(.+)$/.exec(id);
     if (m) {
       const d = this.d(+m[1]), n = m[2];
@@ -681,7 +718,7 @@ export class Core {
         tempoPos: d.tempoPos, range: TEMPO_RANGES[d.range], ratio: d.track ? d.ratio() : 1, keylock: d.keylock, sync: d.sync, quantize: d.quantize, slip: d.slip, ghost: d.ghostOn ? d.ghost : null, reverse: d.reverse, vinyl: d.vinyl, padMode: d.padMode,
         touching: d.touching, phase: d.track ? d.phase() : 0, autoCue: d.autoCue, timeRemain: d.timeRemain, playMode: d.playMode,
         hotcueAutoload: d.hotcueAutoload, needleLock: d.needleLock, cueLevel: d.cueLevel, vsaMode: d.vsaMode, jumpBeats: this.t - d.jumpAt < 1.5 * this.sr ? d.lastJump : 0,
-        shift: d.shift, jogWeight: d.jogWeight, vinylAdj: d.vinylAdj, loadLock: d.loadLock, quantBeat: d.quantBeat, scan: d.scan, bend: d.bend,
+        stems: d.stemState(), shift: d.shift, jogWeight: d.jogWeight, vinylAdj: d.vinylAdj, loadLock: d.loadLock, quantBeat: d.quantBeat, scan: d.scan, bend: d.bend,
         gridShift: d.gridShiftSamples, padActive: d.activePad(), seconds: d.track ? d.track.L.length / this.sr : 0, time: d.pos / this.sr, trackNo: d.track ? this.library.findIndex((t) => sameTrack(t, d.track)) + 1 : 0, id: d.track ? d.track.id : undefined,
       })),
       mixer: { ch: mx.ch.map((c) => ({ input: c.input, trim: c.trim, eq: c.eq.slice(), kill: c.kill.slice(), color: c.color, cue: c.cue, fader: c.fader, meter: c.meter })), xf: mx.xf, xfCurve: mx.xfCurve, master: mx.master, scfx: mx.scfx, scParam: mx.scParam, hpMix: mx.hpMix, hpLevel: mx.hpLevel, hpCue: mx.hpCue, booth: mx.booth, clip: mx.clip > 0, mic: { ...mx.mic }, faderCurve: mx.faderCurve, eqMode: mx.eqMode, masterAtt: mx.masterAtt, boothAtt: mx.boothAtt, hpMono: mx.hpMono, auxSel: mx.auxSel, auxTrim: mx.auxTrim },
