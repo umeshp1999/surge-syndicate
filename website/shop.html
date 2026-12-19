@@ -341,6 +341,23 @@ body.member .card-spin .lock .unl{display:inline}body.member .card-spin .lock .l
 .qv-spin .views{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
 .qv-spin .views button{font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);padding:6px 10px;background:rgba(0,0,0,.6)}
 .qv-spin .views button[aria-pressed=true]{background:var(--bone);color:#000}
+/* drop room (task 26): the quick view's stage becomes a dark alcove with live 3D on wide screens */
+.qv-spin.room{--acc:#3a6bff;background:#020203}
+.qv-spin .room-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-3px}
+.qv-spin.room .views{z-index:3}
+.room-tag{z-index:3;pointer-events:none;position:absolute;left:14px;top:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:center}
+.room-tag i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.room-load{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+.concept-note{font-size:11px;color:var(--dim);margin:0 0 14px;max-width:62ch;line-height:1.6}
+.card:has(.tag-c){position:relative}
+.card.is-concept .card-spin{aspect-ratio:1/1;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 50%, rgba(120,140,170,.12), transparent 70%)}
+.card .tag-c{position:absolute;right:10px;top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line2);padding:3px 6px;background:rgba(0,0,0,.6);z-index:2}
+@media (min-width:1000px){
+  #qv.room-on{width:min(1120px,100vw)}
+  #qv.room-on .d-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);column-gap:26px;align-content:start}
+  #qv.room-on .d-body>*{grid-column:2}
+  #qv.room-on .d-body>.qv-spin{grid-column:1;grid-row:1 / span 12;position:sticky;top:-20px;margin:-20px 0 0 -20px;aspect-ratio:auto;height:calc(100vh - 57px);border-bottom:0;border-right:1px solid var(--line)}
+}
 .qv-title{display:flex;justify-content:space-between;align-items:start;gap:14px}
 .qv-title h3{font-family:var(--pixel);font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase}
 .qv-title .price{font-size:14px;font-weight:600}
@@ -592,6 +609,11 @@ html.intro-on .stage3d,html.intro-on .spin canvas,html.intro-on .hero-l,html.int
     <p class="body-copy">Every piece is a 360° render of the real print. Drag any of them to turn it.</p>
   </div>
   <div class="cards" id="cards"></div>
+  <div class="sec-head" style="margin-top:46px">
+    <h2 class="px h-xl" id="conceptTitle">Concepts.</h2>
+    <p class="concept-note">Cyber-surrealism pieces we are testing. Each has its own drop room, with live 3D on a laptop. These are concepts, not in production. Prices and stock are placeholders.</p>
+  </div>
+  <div class="cards" id="conceptCards" aria-labelledby="conceptTitle"></div>
   <div class="view-all" style="gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="fit.html">Build your techno fit <span class="arr">→</span></a><a class="btn" href="#code">Read the code before you buy <span class="arr">↓</span></a></div>
 </section>
 
@@ -739,14 +761,14 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad = (i) => String(i).padStart(3, '0');
 
 /* image-sequence turntable: each frame is a Cycles render of the real garment */
-function Turntable(el, { src, count, start = 0, auto = true, speed = 9, sway = 0, onLoad, onProgress, lazy = false }) {
+function Turntable(el, { src, count, start = 0, auto = true, speed = 9, sway = 0, onLoad, onProgress, lazy = false, zoom = 1 }) {
   const canvas = $('canvas', el), ctx = canvas.getContext('2d');
   const frames = new Array(count); let loaded = 0, pos = start, drag = false, x0 = 0, p0 = 0, idle = 99, swayT = 0, last = performance.now(), visible = true, started = false;
   function draw() {
     const img = frames[((Math.round(pos) % count) + count) % count];
     if (!img || !img.complete || !img.naturalWidth) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const s = Math.min(canvas.width / img.width, canvas.height / img.height), w = img.width * s, h = img.height * s;
+    const s = Math.min(canvas.width / img.width, canvas.height / img.height) * zoom, w = img.width * s, h = img.height * s;
     ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
   }
   const fit = () => { const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); canvas.width = r.width * d; canvas.height = r.height * d; draw(); };
@@ -803,7 +825,9 @@ const MKEY = 'surge-member';
 const validCode = (c) => /^[A-Za-z0-9]{6,}$/.test(String(c).trim());
 const readMember = () => { try { const m = JSON.parse(localStorage.getItem(MKEY)); return m && validCode(m.code) ? m : null; } catch (e) { return null; } };
 let member = readMember();
-const isLocked = (p) => !!p.locked && !member;
+const isLocked = (p) => !!(p && p.locked) && !member;
+/* a saved cart can hold concept lines before the concept module has joined PRODUCTS: show a stub, never crash */
+const prodOf = (id) => PRODUCTS.find((p) => p.id === id) || { id, name: 'Loading…', cap: '', price: 0, start: 0 };
 const frameSrc = (id) => (i) => `assets/r/card/${id}_${pad(i)}.webp`;
 
 /* hero */
@@ -816,10 +840,9 @@ window.startHeroFallback = () => { if (heroTT) return; document.body.classList.r
 setTimeout(() => { if (!window.UL3D) window.startHeroFallback(); }, 9000);
 
 /* cards */
-const cards = $('#cards');
-for (const p of PRODUCTS) {
-  const el = document.createElement('article'); el.className = 'card' + (p.locked ? ' was-locked' : ''); el.dataset.id = p.id;
-  el.innerHTML = `
+function addCard(p, host) {
+  const el = document.createElement('article'); el.className = 'card' + (p.locked ? ' was-locked' : '') + (p.concept ? ' is-concept' : ''); el.dataset.id = p.id;
+  el.innerHTML = `${p.concept ? '<span class="tag-c">Concept</span>' : ''}
     <div class="card-top"><span class="n">${p.n}</span><span class="plus" aria-hidden="true">+</span>
       <h3>${p.name}</h3><span class="price">${INR(p.price)}</span></div>
     <div class="card-spin" tabindex="0" role="img" aria-label="360° render of the ${p.name}. Drag to rotate."><canvas></canvas>
@@ -827,9 +850,12 @@ for (const p of PRODUCTS) {
     <div class="pills">${p.pills.map((x) => x === 'Locked' ? `<span class="pl-lock">Locked</span><span class="badge-m">Members</span>` : `<span>${x}</span>`).join('')}</div>
     <button class="btn" data-open="${p.id}"><span class="bt">${p.locked ? 'View details' : 'Choose size'}</span> <span class="arr">→</span></button>
     ${p.ar ? `<a class="btn try-on" href="${p.ar}">Try it on <span class="arr">↗</span></a>` : ''}`;
-  cards.append(el);
-  Turntable($('.card-spin', el), { src: frameSrc(p.id), count: p.frames, start: p.start, speed: 4, lazy: true });
+  host.append(el);
+  Turntable($('.card-spin', el), { src: frameSrc(p.id), count: p.frames, start: p.start, speed: 4, lazy: true, zoom: p.zoom || 1 });
 }
+for (const p of PRODUCTS) addCard(p, $('#cards'));
+/* concept products are defined once, in assets/room/room-core.js (module), then joined to the shop */
+window.addConcepts = (list) => { for (const c of list) { if (PRODUCTS.some((p) => p.id === c.id)) continue; PRODUCTS.push(c); addCard(c, $('#conceptCards')); } renderCart(); };
 
 /* hero front / back */
 document.querySelectorAll('[data-hf]').forEach((b) => b.addEventListener('click', () => {
@@ -963,21 +989,24 @@ $('#nav').addEventListener('click', (e) => { if (e.target.tagName === 'A') $('#n
 /* drawers */
 const scrim = $('#scrim'); let lastFocus;
 function openDrawer(d) { closeDrawers(false); lastFocus = document.activeElement; d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); scrim.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(() => $('[data-close]', d).focus(), 50); }
-function closeDrawers(restore = true) { document.querySelectorAll('.drawer.on').forEach((d) => { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }); scrim.classList.remove('on'); document.body.style.overflow = ''; if (restore && lastFocus) lastFocus.focus(); }
+function closeDrawers(restore = true) { if ($('#qv').classList.contains('on')) disposeRoom(); document.querySelectorAll('.drawer.on').forEach((d) => { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }); scrim.classList.remove('on'); document.body.style.overflow = ''; if (restore && lastFocus) lastFocus.focus(); }
 scrim.addEventListener('click', () => closeDrawers());
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDrawers(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawers(); });
 
 /* quick view */
-let pending = null;
+let pending = null, activeRoom = null, roomSeq = 0;
+window.__setActiveRoom = (r) => { activeRoom = r; };
+function disposeRoom() { roomSeq++; if (activeRoom) { activeRoom.dispose(); activeRoom = null; } $('#qv').classList.remove('room-on'); }
 function openProduct(id) {
+  disposeRoom();
   const p = PRODUCTS.find((x) => x.id === id); pending = null; window.__qvId = id;
   $('#qvCap').textContent = `${p.n} — ${p.cap}`;
   $('#qvBody').innerHTML = `
     <div class="qv-spin" tabindex="0" role="img" aria-label="360° render of the ${p.name}"><canvas></canvas>
       <div class="views"><button data-f="0" aria-pressed="${p.start === 0}">Front</button><button data-f="6" aria-pressed="false">Side</button><button data-f="12" aria-pressed="${p.start === 12}">Back</button></div></div>
     <div class="qv-title"><h3>${p.name}</h3><span class="price">${INR(p.price)}</span></div>
-    <p class="small" style="margin-top:6px">${isLocked(p) ? 'Locked · unlocks ' + p.locked : p.locked ? `Members only · ${p.left} of ${p.of} left` : `${p.left} of ${p.of} left · numbered`}</p>
+    <p class="small" style="margin-top:6px">${isLocked(p) ? 'Locked · unlocks ' + p.locked : p.concept ? 'Concept, not in production' : p.locked ? `Members only · ${p.left} of ${p.of} left` : `${p.left} of ${p.of} left · numbered`}</p>
     <p class="qv-desc">${p.desc}</p>
     ${isLocked(p) ? `<a class="btn btn-red wide" href="#nights" data-close>Request an invite to unlock</a>` : `
       <div class="size-row"><span>Size</span><button type="button" id="sgBtn" aria-expanded="false">Size guide</button></div>
@@ -988,9 +1017,22 @@ function openProduct(id) {
     ${p.ar ? `<a class="btn wide try-on" href="${p.ar}">Try it on (AR, placeholder ring) <span class="arr">↗</span></a>` : ''}
     <dl class="dl">${p.spec.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
   const spinEl = $('#qvBody .qv-spin');
-  const tt = Turntable(spinEl, { src: frameSrc(p.id), count: p.frames, start: p.start, auto: false }); tt.load();
   const views = $('.views', spinEl); views.addEventListener('pointerdown', (e) => e.stopPropagation());
-  views.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { tt.goTo(+b.dataset.f); views.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+  const go = (b) => views.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  // drop room: live 3D on a wide screen, else the Cycles turntable frames (phones, tablets, no WebGL, data saver)
+  const R = window.SURGE_ROOMS, roomMode = R ? R.mode(p.id) : 'frames';
+  const boot = () => {   // runs after the drawer is open (openDrawer closes drawers, which would cancel a room mounted before it)
+    if (roomMode === '3d') {
+      views.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { activeRoom && activeRoom.setView({ 0: 'front', 6: 'side', 12: 'back' }[b.dataset.f]); go(b); }));
+      const mine = ++roomSeq;
+      R.mount(p, spinEl, () => roomSeq === mine).catch((e) => { console.warn('room failed, using frames', e); if (roomSeq === mine) fallbackFrames(); });
+    } else fallbackFrames();
+  };
+  function fallbackFrames() {
+    spinEl.classList.remove('room'); $('#qv').classList.remove('room-on'); spinEl.querySelector('.room-load')?.remove();
+    const tt = Turntable(spinEl, { src: frameSrc(p.id), count: p.frames, start: p.start, auto: false }); tt.load();
+    views.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { tt.goTo(+b.dataset.f); go(b); }));
+  }
   if (!isLocked(p)) {
     $('#sgBtn').addEventListener('click', (e) => { const on = $('#sizeTable').classList.toggle('on'); e.currentTarget.setAttribute('aria-expanded', on); });
     $('#qvBody .sizes').addEventListener('click', (e) => { const b = e.target.closest('.size'); if (!b || b.disabled) return;
@@ -1003,6 +1045,7 @@ function openProduct(id) {
   const bar = $('#qvBar'); bar.hidden = isLocked(p);
   $('#qvBarPrice').textContent = INR(p.price); $('#qvBarSize').textContent = 'Pick a size'; $('#qvBarSize').classList.remove('on');
   openDrawer($('#qv'));
+  boot();
 }
 $('#qvBarAdd').addEventListener('click', () => { const a = $('#qvAdd'); if (!a) return; a.click();
   if (!pending) $('#qvBody .sizes').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
@@ -1020,9 +1063,9 @@ function renderCart() {
   $('#cartCount').textContent = cart.reduce((s, l) => s + l.qty, 0);
   const body = $('#cartBody'), foot = $('#cartFoot');
   if (!cart.length) { body.innerHTML = `<p class="body-copy" style="margin:30px 0 18px">Your cart is empty. Drop 01 is forty pieces, and the small sizes go first.</p><a class="btn btn-red" href="#collections" data-close>Shop drop 01</a>`; foot.innerHTML = ''; return; }
-  const sub = cart.reduce((s, l) => s + PRODUCTS.find((p) => p.id === l.id).price * l.qty, 0);
+  const sub = cart.reduce((s, l) => s + prodOf(l.id).price * l.qty, 0);
   const ship = delivery.mode === 'collect' || sub >= 5000 ? 0 : 150;
-  body.innerHTML = cart.map((l, i) => { const p = PRODUCTS.find((x) => x.id === l.id);
+  body.innerHTML = cart.map((l, i) => { const p = prodOf(l.id);
     return `<div class="line"><img src="assets/r/card/${p.id}_${pad(p.start)}.webp" alt=""><div><h4>${p.name}</h4><p class="small">Size ${l.size} · ${p.cap}${p.locked ? ' · Members' : ''}</p>
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Fewer">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="More">+</button><button class="rm" data-rm="${i}">Remove</button></div></div>
       <span>${INR(p.price * l.qty)}</span></div>`; }).join('') + `
@@ -1089,6 +1132,27 @@ applyMember();
 $('#inviteForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ig').value.trim().replace(/^@/, ''), n = $('#inviteNote');
   if (!/^[A-Za-z0-9._]{2,30}$/.test(v)) { n.className = 'note err'; n.textContent = 'Enter your Instagram handle: letters, numbers, dots or underscores.'; $('#ig').focus(); return; }
   n.className = 'note ok'; n.textContent = `Request sent for @${v}. Watch your Instagram DMs.`; e.target.reset(); });
+</script>
+<script type="module">
+/* drop rooms + concept shelf (task 26). room.js (three, GLB, HDR) is only imported when a room opens. */
+import { CONCEPTS, ROOMS, roomMode } from './assets/room/room-core.js';
+window.addConcepts(CONCEPTS);
+const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+window.SURGE_ROOMS = {
+  has: (id) => !!ROOMS[id],
+  mode: (id) => roomMode({ hasModel: !!ROOMS[id], width: innerWidth, coarse: matchMedia('(pointer:coarse)').matches, webgl: hasGL, saveData: !!(navigator.connection && navigator.connection.saveData) }),
+  async mount(p, host, alive) {
+    const t0 = performance.now(), cfg = ROOMS[p.id];
+    host.classList.add('room'); host.style.setProperty('--acc', cfg.accent); document.querySelector('#qv').classList.add('room-on');
+    host.insertAdjacentHTML('afterbegin', `<span class="room-tag"><i></i>Drop room · ${p.name}</span><div class="room-load" role="status">Opening the room</div>`);
+    const { createRoom, playAmbience } = await import('./assets/room/room.js');
+    const room = await createRoom(host, p.id, { reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, onStatus: (s) => { const l = host.querySelector('.room-load'); if (l) l.textContent = s; } });
+    if (!alive()) { room.dispose(); return; }
+    window.__setActiveRoom(room); host.querySelector('.room-load')?.remove();
+    window.__roomStats = { ...room.stats, openMs: Math.round(performance.now() - t0), id: p.id };
+    playAmbience(p.id);
+  },
+};
 </script>
 <script type="module" src="assets/3d/tank3d.js"></script>
 <script type="module">
