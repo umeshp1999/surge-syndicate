@@ -131,7 +131,7 @@ All 16 picked:
 - Teacher skills: talks while you play (device voice, mutable), report after each mix, shows techniques by moving the real controls, personal 5-minute practice plan.
 
 ## Owner direction, 19 Dec 2026 (MCQ round 14: chrome mannequin fit builder)
-- Order: right after the console's touch zoom (#118) and the cut-off buttons (#105), before the iPad console.
+- Order: right after the console's touch zoom (#118) and sharpness (#121), before the cut-off buttons (#105) and the iPad console (moved up 19 Dec after the owner asked why it wasn't updated).
 - Dressing: drag a piece from the rail onto the body (body part glows, piece settles), pull a worn piece off to remove it, and layering (tank under an open hoodie with the harness on top). Tap and keyboard do the same.
 - The mannequin turns a full 360 degrees so the whole outfit can be checked from every side, by mouse, touch and keyboard.
 - Poses, body types, finishes and size matching were offered and NOT picked: don't build them until asked.

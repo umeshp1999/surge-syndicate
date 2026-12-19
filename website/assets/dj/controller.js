@@ -22,6 +22,7 @@ export function createController({ fileInput, xmlInput, folderInput }) {
   const dj = new SurgeDJ();
   const screen = document.createElement('canvas');
   const paint = createPainter(screen);
+  screen.style.width = '1280px'; screen.style.height = '800px';   // CSS size stays 1280x800 when the 3D console raises the canvas resolution
   const values = {};           // what each continuous control shows (engine state once it arrives)
   const holding = new Map();   // id -> time the pointer/key went down
   const busy = new Set();      // ids being dragged: don't overwrite from engine state
@@ -291,6 +292,9 @@ export function createController({ fileInput, xmlInput, folderInput }) {
       return true;
     },
     regions: () => S.layout(model()),
+    /** Canvas px per LCD unit (1 = 1280x800). The 3D console raises it when zoomed in on the screen (task 121). */
+    get screenScale() { return paint.scale(); },
+    setScreenScale(k) { if (paint.setScale(k)) { dirty = true; painted = -1e9; return true; } return false; },
   };
   return api;
 }

@@ -50,11 +50,27 @@ export function createZoom({ min = 1, max = 3, rate = 14 } = {}) {
 }
 
 /**
- * Highest zoom at which printed legends stay sharp: the plate texture has texPxPerMm texels per mm, the screen shows
- * fitPxPerMm device pixels per mm at zoom 1. `tolerance` > 1 allows slight softness. Clamped to [2, 4].
+ * Highest zoom at which every surface stays sharp. The print (legends, marks, logos) is a distance field and has no limit; the
+ * weakest surface is the jog relief, a 3072 px height map over the 172 mm platter = ~17 px/mm (`sharpPxPerMm`). The screen shows
+ * fitPxPerMm device pixels per mm at zoom 1. `tolerance` > 1 allows slight softness. Clamped to [4, 5]: the owner's screen
+ * (1440 css at device scale 2, ~3.9 px/mm) gets about x4.4.
  */
-export function maxZoomFor({ texPxPerMm = 5.6, fitPxPerMm, tolerance = 1.3, floor = 2, cap = 4 }) {
-  return clamp((texPxPerMm * tolerance) / Math.max(fitPxPerMm, 1e-6), floor, cap);
+export function maxZoomFor({ sharpPxPerMm = 17, fitPxPerMm, tolerance = 1, floor = 4, cap = 5 }) {
+  return clamp((sharpPxPerMm * tolerance) / Math.max(fitPxPerMm, 1e-6), floor, cap);
+}
+
+/**
+ * Which canvas size to use for a live-drawn texture. `need` = device px the canvas is shown at (in the same unit as `steps`);
+ * `cur` = what it is now. Smallest step that covers `need`, capped at the last step. Hysteresis: a bigger canvas than needed is
+ * kept until it is more than 1.6 steps' worth too big (so a notch of the wheel never redraws), a too-small one always grows.
+ */
+export function pickRes(need, cur, steps) {
+  if (!Number.isFinite(need) || need <= 0) return cur;
+  const top = steps[steps.length - 1];
+  const want = steps.find((s) => s >= need * 0.98) ?? top;
+  if (want > cur) return want;
+  if (want < cur && cur <= need * 1.6 + 1e-9) return cur;     // within the dead band: keep
+  return want;
 }
 
 /** Two-finger gesture between two frames: zoom factor, the new midpoint and how far the midpoint travelled (px). */

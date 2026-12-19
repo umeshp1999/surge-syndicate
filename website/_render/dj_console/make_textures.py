@@ -35,6 +35,52 @@ def font(mm):
     return _fc[k]
 
 
+INK_CLASSES = {BONE: 'bone', RED: 'red', GREY: 'grey', DIM: 'dim'}
+CHANNELS = ('bone', 'red', 'grey', 'dim')       # print_sdf channel order (R, G, B, A)
+PLATE_IMG = None
+REC = []                                         # everything painted on the plate print, replayable at any scale (render_ink)
+
+
+class Rec:
+    """ImageDraw that remembers every call, so the same print can be painted again at 2.5x or 4x the detail."""
+    def __init__(self, d):
+        self._d = d
+
+    def __getattr__(self, name):
+        fn = getattr(self._d, name)
+
+        def call(*a, **kw):
+            REC.append((name, a, kw))
+            return fn(*a, **kw)
+        return call
+
+
+def _sc(v, k):
+    if isinstance(v, (list, tuple)):
+        return [_sc(x, k) for x in v]
+    return v * k
+
+
+def _replay(d, name, a, kw, k):
+    """one recorded ImageDraw call on a mask at k x the picture: coordinates, widths and radii scaled, colour -> 255."""
+    kw = dict(kw)
+    for key in ('fill', 'outline'):
+        if kw.get(key) is not None:
+            kw[key] = 255
+    if 'width' in kw:
+        kw['width'] = max(1, int(round(kw['width'] * k)))
+    if 'radius' in kw:
+        kw['radius'] *= k
+    getattr(d, name)(*[_sc(x, k) if i == 0 else x for i, x in enumerate(a)], **kw)
+
+
+def _ink_class(name, a, kw):
+    c = kw.get('fill') if kw.get('fill') is not None else kw.get('outline')
+    if c is None and name == 'line':
+        c = BONE
+    return INK_CLASSES.get(tuple(c)) if c is not None else None
+
+
 LAST = {}   # the final layout of the last plate(): placed labels, obstacles, stats (the tests read it)
 LABELS, MARKS = [], []   # legends wait for the growth pass; MARKS = what they must not run into (mm rects)
 
@@ -103,15 +149,28 @@ def ink_box(a, size, s):
     return (a['cx'] + l / PXMM, a['cy'] - b / PXMM, a['cx'] + r / PXMM, a['cy'] - t / PXMM)
 
 
-def draw_label(img, a):
-    """paint one legend: Michroma into a mask, squeezed to CONDENSE width, composited in the label colour."""
-    k, s = font(a['size']), a['s']
-    l, t, r, b = font(a['size']).getbbox(s, anchor=a['anchor'], stroke_width=STROKE)
+def draw_label(img, a, scale=1.0, record=False):
+    """paint one legend: Michroma into a mask, squeezed to CONDENSE width, composited in the label colour.
+    scale > 1 paints the same legend (same size, same place, same stroke weight) at `scale` x the picture's detail."""
+    if scale == 1.0:
+        k, st = font(a['size']), STROKE
+    else:
+        k, st = ImageFont.truetype(os.path.join(FONTS, MICH), max(8, int(round(a['size'] * PXMM * scale)))), STROKE * scale
+    s = a['s']
+    l, t, r, b = k.getbbox(s, anchor=a['anchor'], stroke_width=st)
+    l, t, r, b = int(math.floor(l)), int(math.floor(t)), int(math.ceil(r)), int(math.ceil(b))
     m = Image.new('L', (r - l + 2, b - t + 2), 0)
-    ImageDraw.Draw(m).text((-l + 1, -t + 1), s, font=k, fill=255, anchor=a['anchor'], stroke_width=STROKE, stroke_fill=255)
+    ImageDraw.Draw(m).text((-l + 1, -t + 1), s, font=k, fill=255, anchor=a['anchor'], stroke_width=st, stroke_fill=255)
     m = m.resize((max(1, int(round(m.width * CONDENSE))), m.height), Image.LANCZOS)
     px, py = P(a['cx'], a['cy'])
-    img.paste(Image.new('RGB', m.size, a['fill']), (int(round(px + (l - 1) * CONDENSE)), int(round(py + t - 1))), m)
+    px, py = px * scale, py * scale
+    pos = (int(round(px + (l - 1) * CONDENSE)), int(round(py + t - 1)))
+    if isinstance(img, dict):                         # a set of class masks (render_ink)
+        img[INK_CLASSES[tuple(a['fill'])]].paste(255, pos, m)
+    else:
+        img.paste(Image.new('RGB', m.size, a['fill']), pos, m)
+    if record:
+        REC.append(('label', dict(a), {}))
 
 
 def paint_labels(img, target=3.6):
@@ -124,7 +183,7 @@ def paint_labels(img, target=3.6):
     legend_core.fit(LABELS, obstacles, ink_box, max_size=target, pad=0.7, gap=1.0)
     for a in LABELS:
         if a['placed']:
-            draw_label(img, a)
+            draw_label(img, a, record=True)
     # independent check of the result: ink boxes of the placed legends vs every other legend and every control / rule / logo
     # (a legend inside its own button cap is allowed to overlap that cap, nothing else)
     live = [a for a in LABELS if a['placed']]
@@ -166,6 +225,8 @@ def paste_logo(img, mask, x, y, width_mm, fill=BONE, ppm=PXMM, center=None):
     m = mask.resize((w, h), Image.LANCZOS)
     cx, cy = center if center else P(x, y)
     img.paste(Image.new('RGB', m.size, fill), (int(cx - w / 2), int(cy - h / 2)), m)
+    if img is PLATE_IMG:
+        REC.append(('logo', dict(mask=mask, cx=cx, cy=cy, w=w, fill=fill), {}))
 
 
 def dots(d, x, y, r, n=11, a0=-135, a1=135, centre_red=False):
@@ -182,7 +243,10 @@ def plate(surge, synd):
     streak = rng.normal(0, 1, (TH, 1)).astype(np.float32).repeat(TW, 1) * 1.3 + rng.normal(0, 0.7, (TH, TW)).astype(np.float32)
     arr = np.clip(13 + streak, 0, 255).astype(np.uint8)
     img = Image.fromarray(np.dstack([arr, arr, np.clip(arr.astype(np.int16) + 1, 0, 255).astype(np.uint8)]))
-    d = ImageDraw.Draw(img)
+    global PLATE_IMG
+    PLATE_IMG = img
+    REC.clear()
+    d = Rec(ImageDraw.Draw(img))
     C = {c['id']: c for c in cc.build()}
 
     # section titles / frames
@@ -362,14 +426,89 @@ def plate(surge, synd):
     img.save(os.path.join(out, 'top_plate.png'), optimize=True)
 
 
-def jog_top(n=1024):
+def render_ink(k):
+    """the plate print painted again at k x the picture's detail, one 'L' mask per ink colour (255 = ink): {bone, red, grey, dim}."""
+    from PIL import ImageChops
+    size = (int(round(TW * k)), int(round(TH * k)))
+    masks = {n: Image.new('L', size, 0) for n in CHANNELS}
+    draws = {n: ImageDraw.Draw(m) for n, m in masks.items()}
+    for name, a, kw in REC:
+        if name == 'label':
+            draw_label(masks, a, scale=k)
+        elif name == 'logo':
+            w = max(1, int(round(a['w'] * k)))
+            h = max(1, int(round(a['mask'].height * w / a['mask'].width)))
+            m = a['mask'].resize((w, h), Image.LANCZOS)
+            masks[INK_CLASSES[tuple(a['fill'])]].paste(255, (int(a['cx'] * k - w / 2), int(a['cy'] * k - h / 2)), m)
+        else:
+            c = _ink_class(name, a, kw)
+            if c is not None:
+                _replay(draws[c], name, a, kw, k)
+    return {n: np.asarray(m) for n, m in masks.items()}
+
+
+SDF_RANGE_MM = 0.7        # distances are stored clamped to +-0.7 mm; 127/255 steps over that = 0.0055 mm per grey level
+
+
+def _signed_distance(mask, band=1024, margin=24):
+    """signed distance in px to the edge of a boolean mask (>0 outside), by horizontal bands with a margin (distances are clamped anyway)."""
+    import cv2
+    h = mask.shape[0]
+    out = np.empty(mask.shape, np.float32)
+    for y0 in range(0, h, band):
+        a, b = max(0, y0 - margin), min(h, y0 + band + margin)
+        m = mask[a:b]
+        if not m.any():
+            out[y0:min(h, y0 + band)] = 1e3
+            continue
+        mu = m.astype(np.uint8)
+        d_out = cv2.distanceTransform(1 - mu, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        d_in = cv2.distanceTransform(mu, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        sd = np.where(m, -(d_in - 0.5), d_out - 0.5).astype(np.float32)
+        out[y0:min(h, y0 + band)] = sd[y0 - a:y0 - a + min(band, h - y0)]
+    return out
+
+
+def print_sdf(k=2.5):
+    """The plate print as four signed-distance channels (bone, red, grey, dim = R, G, B, A), 'outside' bright, 128 = the edge.
+    Painted at k x the picture, distance-transformed there, then halved by 2x2 area: k/2 x the picture's px/mm."""
+    masks = render_ink(k)
+    hi_px_mm = PXMM * k
+    r_px = SDF_RANGE_MM * hi_px_mm
+    chans = []
+    for n in CHANNELS:
+        sd = _signed_distance(masks[n] > 127)
+        H, W = sd.shape[0] // 2 * 2, sd.shape[1] // 2 * 2
+        sd = sd[:H, :W].reshape(H // 2, 2, W // 2, 2).mean(axis=(1, 3))
+        chans.append(np.clip(np.rint(255 * (0.5 + sd / (2 * r_px))), 0, 255).astype(np.uint8))
+        masks[n] = None
+    return dict(rgba=np.dstack(chans), px_per_mm=hi_px_mm / 2, range_mm=SDF_RANGE_MM)
+
+
+def grain_tile(n=256, seed=11):
+    """seamless brushed-metal tile: horizontal streaks at three scales + fine noise, mean ~13/255 like the plate it replaces."""
+    rng = np.random.default_rng(seed)
+
+    def rows(scale, amp):
+        v = rng.normal(0, 1, n)
+        if scale > 1:
+            v = sum(np.roll(v, i) for i in range(scale)) / scale          # circular box blur: the tile still wraps
+            v /= max(v.std(), 1e-6)
+        return (v * amp)[:, None]
+    g = 13 + rows(1, 0.9) + rows(4, 0.8) + rows(16, 0.6) + rng.normal(0, 0.55, (n, n))
+    return np.clip(np.rint(g), 0, 255).astype(np.uint8)
+
+
+def jog_top(n=1024, height_only=False):
     """Thorn-engraved platter: two vines with thorns where the RX3 has its grip dimples."""
     rng = random.Random(59)
+    u = n / 1024.0                                   # every pixel measure below is for 1024; the same art at any n
+    W = lambda w: max(1, int(round(w * u)))
     hgt = Image.new('L', (n, n), 0)
     d = ImageDraw.Draw(hgt)
     c, R = n / 2, n / 2
     for r in np.linspace(0.36, 0.62, 9):
-        d.ellipse([c - r * R, c - r * R, c + r * R, c + r * R], outline=60, width=2)
+        d.ellipse([c - r * R, c - r * R, c + r * R, c + r * R], outline=60, width=W(2))
 
     def vine(r0, amp, waves, phase, width, nth, ln):
         pts = []
@@ -377,21 +516,23 @@ def jog_top(n=1024):
             a = math.radians(i / 2)
             r = (r0 + amp * math.sin(waves * a + phase)) * R
             pts.append((c + r * math.cos(a), c + r * math.sin(a)))
-        d.line(pts, fill=255, width=width, joint='curve')
+        d.line(pts, fill=255, width=W(width), joint='curve')
         for i in range(0, 720, nth):
             x, y = pts[i]
             dx, dy = pts[(i + 1) % 720][0] - x, pts[(i + 1) % 720][1] - y
             L = math.hypot(dx, dy) or 1
             tx, ty = dx / L, dy / L
             sg = 1 if (i // nth) % 2 else -1
-            l = rng.uniform(*ln)
-            d.polygon([(x - tx * 7, y - ty * 7), (x + tx * 7, y + ty * 7), (x - sg * ty * l + tx * 14, y + sg * tx * l + ty * 14)], fill=255)
+            l = rng.uniform(*ln) * u
+            d.polygon([(x - tx * 7 * u, y - ty * 7 * u), (x + tx * 7 * u, y + ty * 7 * u), (x - sg * ty * l + tx * 14 * u, y + sg * tx * l + ty * 14 * u)], fill=255)
 
     vine(0.79, 0.045, 16, 0.0, 8, 17, (24, 40))
     vine(0.79, -0.045, 16, 0.0, 5, 23, (18, 30))
     for r, w in ((0.93, 4), (0.66, 4)):
-        d.ellipse([c - r * R, c - r * R, c + r * R, c + r * R], outline=170, width=w)
-    hgt = hgt.filter(ImageFilter.GaussianBlur(1.1))
+        d.ellipse([c - r * R, c - r * R, c + r * R, c + r * R], outline=170, width=W(w))
+    hgt = hgt.filter(ImageFilter.GaussianBlur(1.1 * u))
+    if height_only:
+        return hgt
     h = np.asarray(hgt, dtype=np.float32) / 255
     gy, gx = np.gradient(h)
     k = 3.4
@@ -462,6 +603,14 @@ def jog_display(surge, n=512):
 if __name__ == '__main__':
     surge_, synd_ = logo_alpha()
     plate(surge_, synd_)
+    # task 121: the print as distance fields (resolution-independent), a tiling grain, the jog relief as a 3072 px height map
+    sdf = print_sdf()
+    Image.fromarray(sdf['rgba'], 'RGBA').save(os.path.join(out, 'print_sdf.webp'), lossless=True, quality=100, method=6, exact=True)
+    with open(os.path.join(out, 'print_sdf.json'), 'w') as f:
+        json.dump(dict(width=int(sdf['rgba'].shape[1]), height=int(sdf['rgba'].shape[0]), px_per_mm=sdf['px_per_mm'], range_mm=sdf['range_mm'],
+                       plate_mm=[cc.W, cc.D], channels=list(CHANNELS), colors={INK_CLASSES[c]: list(c) for c in INK_CLASSES}, grain_mm=32.0), f, indent=1)
+    Image.fromarray(grain_tile(), 'L').save(os.path.join(out, 'grain.png'), optimize=True)
+    jog_top(3072, height_only=True).save(os.path.join(out, 'jog_height.png'), optimize=True)
     jog_top()
     screen_ui(surge_)
     jog_display(surge_)

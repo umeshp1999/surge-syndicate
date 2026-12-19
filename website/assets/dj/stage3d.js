@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from '../3d/GLTFLoader.js';
 import {fitCamera, glowLevels, FOV} from './stage-view-core.js';
 import {createZoom, maxZoomFor, projectionShift} from './zoom-core.js';
+import {applyPrint} from './print-material.js';
 
 const BG = 0x07070a, RED = 0xe3141f, BLUE = 0x2458ff;
 const ASSET = f => new URL('../3d/' + f, import.meta.url).href;
@@ -60,6 +61,7 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
     loader.loadAsync(ASSET('dj_stage.glb')),
     loadConsole ? loader.loadAsync(ASSET('dj_console.glb')) : null,
   ]);
+  let printInfo = null;
   const meshNamed = name => {
     let mesh;
     stageGltf.scene.getObjectByName(name).traverse(o => { if (o.isMesh) mesh = o; });
@@ -73,14 +75,17 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
   scene.add(stageGltf.scene);
   if (consoleGltf) {
     scene.add(consoleGltf.scene);
-    // faint backlight on the printed legends so 2 mm text stays readable from straight above
+    // the print is a distance-field atlas + grain shader (print-material.js), not a picture: sharp at every zoom
+    try { printInfo = await applyPrint(consoleGltf.scene, renderer); }
+    catch (e) { console.error('print atlas unavailable, using the GLB pictures', e); }       // a GLB that still carries its pictures keeps working
+    // faint backlight on the printed legends so 2 mm text stays readable from straight above (the shader lights the print itself)
     consoleGltf.scene.traverse(o => {
       const m = o.material;
       if (!m || !['plate_anodised', 'cap_print', 'front_logo'].includes(m.name)) return;
       m.emissive.set(0xffffff);
-      m.emissiveMap = m.map;
+      if (m.name === 'front_logo' || !printInfo) m.emissiveMap = m.map;
       m.emissiveIntensity = 0.55;
-      m.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      if (m.map) m.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
     });
   }
 
@@ -176,7 +181,7 @@ export async function createDJStage(canvas, {loadConsole = true, maxDpr = 2} = {
     get tilt() { return tilt; }, get view() { return view; }, get moving() { return moving; },
     setTilt(on) { tilt = !!on; aim(false); },
     setView(name) { view = name; zoom.reset(); aim(false); },
-    zoom,
+    zoom, get print() { return printInfo; },
     get pxPerMm() { return pxPerMm; },
     setOrbit(y, p) { yaw = y; pitch = p; },
   };

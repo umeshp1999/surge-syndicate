@@ -31,6 +31,7 @@ export const clock = (s, cs = false) => {
 export function createPainter(canvas) {
   canvas.width = W; canvas.height = H;
   const g = canvas.getContext('2d');
+  let scale = 1;                                           // canvas px per LCD unit (task 121: follows the zoom on the 3D console)
   const text = (str, x, y, size, color = BONE, align = 'left', weight = 500, max) => {
     g.font = `${weight} ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle';
     g.fillText(str, x, y, max);
@@ -213,8 +214,9 @@ export function createPainter(canvas) {
 
   const TITLES = { source: 'SOURCE', browse: 'BROWSE', playlist: 'PLAYLIST', tag_list: 'TAG LIST', search: 'SEARCH', info: 'INFO', shortcut: 'SHORTCUT', utility: 'UTILITY', filter: 'TRACK FILTER', cues: 'CUE / LOOP LIST', waveform: '' };
 
-  return function paint(model, regions) {
+  function paint(model, regions) {
     const { ui, state } = model, s = ui.screen;
+    g.setTransform?.(scale, 0, 0, scale, 0, 0);
     g.fillStyle = INK; g.fillRect(0, 0, W, H);
     if (model.saver) { // screen saver: a dim wordmark, any touch wakes it
       text('SURGE DJ', W / 2, H / 2, 90, DIM_INK, 'center', 700, W - 80);
@@ -282,6 +284,10 @@ export function createPainter(canvas) {
       text(s === 'tag_list' ? 'TAG LIST IS EMPTY' : model.library.length ? 'NO MATCH' : 'NO TRACKS YET  -  OPEN SOURCE', 640, s === 'search' ? 250 : 320, 38, STEEL, 'center', 600);
     }
     // model.status is NOT painted here: it printed over tiles and waveforms. The page shows it in its own strip (dj.html #status).
-  };
+  }
+  /** Resize the canvas to k px per LCD unit (resizing clears it: the caller repaints). True when it changed. */
+  paint.setScale = (k) => { if (k === scale) return false; scale = k; canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); return true; };
+  paint.scale = () => scale;
+  return paint;
 }
 export { scrollFor, TEMPO_RANGES };

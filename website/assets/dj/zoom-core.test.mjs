@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createZoom, maxZoomFor, sectionAt, magnifierBox, pinchDelta, isDoubleTap, projectionShift, labelOf, valueText } from './zoom-core.js';
+import { pickRes, createZoom, maxZoomFor, sectionAt, magnifierBox, pinchDelta, isDoubleTap, projectionShift, labelOf, valueText } from './zoom-core.js';
 import { readFileSync } from 'node:fs';
 
 const RIG = JSON.parse(readFileSync(new URL('../3d/controls.json', import.meta.url))).controls;
@@ -121,14 +121,34 @@ test('lowering the max zoom pulls an over-zoomed goal back', () => {
   near(z.goal.z, 2);
 });
 
-test('max zoom keeps print sharp: texels per device px >= 1/tolerance, within [2, 4]', () => {
-  // 1440 css wide, dpr 1: ~1.8 px/mm at fit, plate 5.6 px/mm -> ~3.1x
-  const m = maxZoomFor({ texPxPerMm: 5.6, fitPxPerMm: 1.8, tolerance: 1 });
-  assert.ok(m > 3 && m < 3.2, m);
-  // dpr 2 doubles device density -> clamps at the floor, never below 2
-  assert.equal(maxZoomFor({ texPxPerMm: 5.6, fitPxPerMm: 3.6, tolerance: 1 }), 2);
-  // a tiny console on screen cannot zoom past the cap
-  assert.equal(maxZoomFor({ texPxPerMm: 5.6, fitPxPerMm: 0.5, tolerance: 1 }), 4);
+test('max zoom (task 121): the print is vector, the weakest surface is the jog relief at ~17 px/mm; within [4, 5]', () => {
+  // owner's screen: 1440 css at dpr 2 = ~3.9 device px/mm at fit -> x4.4 (was x2.35 with the 5.6 px/mm picture)
+  const m = maxZoomFor({ fitPxPerMm: 3.9 });
+  assert.ok(m > 4.3 && m < 4.5, m);
+  // never below x4 at device scale 2, even on a big screen
+  assert.equal(maxZoomFor({ fitPxPerMm: 3.6 }) >= 4, true);
+  assert.equal(maxZoomFor({ fitPxPerMm: 10 }), 4);
+  // iPad 1180 css at dpr 2 (~2.9 px/mm) and a tiny console cannot zoom past the cap
+  assert.equal(maxZoomFor({ fitPxPerMm: 2.9 }), 5);
+  assert.equal(maxZoomFor({ fitPxPerMm: 0.5 }), 5);
+  // a surface that is less sharp pulls the limit down (but never below the floor)
+  assert.equal(maxZoomFor({ fitPxPerMm: 3.9, sharpPxPerMm: 5.6, tolerance: 1.3 }), 4);
+});
+
+test('pickRes: canvas resolution follows what is shown, in steps, with hysteresis (task 121)', () => {
+  const steps = [1, 1.5, 2, 3];
+  assert.equal(pickRes(0.8, 1, steps), 1);                 // a canvas at 1x is enough for a window that shows it smaller
+  assert.equal(pickRes(1.3, 1, steps), 1.5);               // zoomed in: step up to the next size that covers it
+  assert.equal(pickRes(2.7, 1, steps), 3);
+  assert.equal(pickRes(9, 1, steps), 3);                   // never past the cap
+  assert.equal(pickRes(1.45, 1.5, steps), 1.5);            // still covered: keep (no redraw)
+  assert.equal(pickRes(1.1, 1.5, steps), 1.5);             // small dip: keep, so a wheel notch back does not redraw
+  assert.equal(pickRes(0.9, 3, steps), 1);                 // far smaller: drop back and give the memory back
+  assert.equal(pickRes(1.9, 3, steps), 3);                 // 2 would cover it, but 3 is within the dead band: keep
+  assert.equal(pickRes(NaN, 2, steps), 2);                 // nothing measurable (hidden canvas): keep
+  const jog = [320, 512, 768, 1024, 1536];
+  assert.equal(pickRes(980, 320, jog), 1024);              // the jog display shown ~980 device px wide
+  assert.equal(pickRes(300, 1024, jog), 320);
 });
 
 test('pinchDelta: spread = zoom in about the midpoint, midpoint travel = pan', () => {

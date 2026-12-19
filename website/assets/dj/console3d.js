@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createDJStage } from './stage3d.js';
 import * as B from './bind-core.js';
 import { drawJog } from './jog-draw.js';
-import { classifyPair, pinchDelta, sectionAt, isDoubleTap, magnifierBox, labelOf, valueText } from './zoom-core.js';
+import { classifyPair, pinchDelta, sectionAt, isDoubleTap, magnifierBox, labelOf, valueText, pickRes } from './zoom-core.js';
 
 const RIG_URL = new URL('../3d/controls.json', import.meta.url);
 const PAD_COLORS = { red: 0xe3141f, green: 0x22e070, orange: 0xff7a10, blue: 0x2458ff, white: 0xebe8e1, pink: 0xff4fa0, yellow: 0xffd400, cyan: 0x22d3ee };
@@ -46,22 +46,38 @@ export async function createConsole3D({ canvas, ctl }) {
   logo.src = new URL('../brand/surge-wordmark.svg', import.meta.url).href;
   const jogs = [1, 2].map((n) => {
     const c = document.createElement('canvas'); c.width = c.height = 320;
-    return { n, canvas: c, tex: texture(c, `d${n}_jog_display`), key: '' };
+    return { n, canvas: c, tex: texture(c, `d${n}_jog_display`), key: '', px: 320 };
   });
+  // ---- live-drawn textures follow the zoom (task 121): the LCD canvas (1x..3x of 1280x800) and each jog display (320..1536 px) are
+  // redrawn at the size they are SHOWN at, only when that size steps (pickRes has a dead band), and shrink back when zoomed out.
+  const LCD_STEPS = [1, 1.5, 2, 3], JOG_STEPS = [320, 512, 768, 1024, 1536];
+  let resTick = 0;
+  function resize(tex, w, h, canvasEl) { canvasEl.width = w; canvasEl.height = h; tex.dispose(); tex.needsUpdate = true; }
+  function followZoom() {
+    if (resTick++ % 6) return;
+    const dpr = stage.renderer.getPixelRatio();
+    const lcd = pickRes(rectOf('screen').w * dpr / 1280, ctl.screenScale, LCD_STEPS);
+    if (lcd !== ctl.screenScale && ctl.setScreenScale(lcd)) { screenTex.dispose(); screenTex.needsUpdate = true; }
+    for (const j of jogs) {
+      const px = pickRes(rectOf(`d${j.n}_jog_display`).w * dpr, j.px, JOG_STEPS);
+      if (px !== j.px) { j.px = px; resize(j.tex, px, px, j.canvas); j.key = ''; }
+    }
+  }
 
   function paintJog(j, s) {
     const d = s.decks[j.n - 1];
     const ang = (d.time / 1.8) * 2 * Math.PI;
-    const key = [d.name, Math.round(ang * 30), d.sync, s.master, d.slip, d.vinyl, d.loop.on, d.loop.out - d.loop.in, d.jumpBeats, d.hotcues.filter(Boolean).length, d.bpmNow.toFixed(1), d.timeRemain, logo.complete, !!s.ext].join();
+    const key = [d.name, Math.round(ang * 30), d.sync, s.master, d.slip, d.vinyl, d.loop.on, d.loop.out - d.loop.in, d.jumpBeats, d.hotcues.filter(Boolean).length, d.bpmNow.toFixed(1), d.timeRemain, logo.complete, !!s.ext, j.px].join();
     if (key === j.key) return;
     j.key = key;
-    drawJog(j.canvas.getContext('2d'), s, j.n, logo.complete && logo.naturalWidth ? logo : null);
+    drawJog(j.canvas.getContext('2d'), s, j.n, logo.complete && logo.naturalWidth ? logo : null, j.px);
     j.tex.needsUpdate = true;
   }
 
   // ---- visuals from engine state
   const tmp = new THREE.Vector3(), q = new THREE.Quaternion();
   function visuals(now, dt) {
+    followZoom();
     const s = ctl.model().state, t = now / 1000;
     const lv = B.leds(s, t, still.matches, ctl.ui);
     for (const it of items.values()) {

@@ -2,8 +2,10 @@
 const C = 160;
 const FONT = 'Tektur,Michroma,sans-serif';
 
-export function drawJog(g, s, n, logo) {
+/** `px` = canvas size: the 320-unit drawing is scaled to it (task 121), so the display stays sharp at any zoom. */
+export function drawJog(g, s, n, logo, px = 320) {
   const d = s.decks[n - 1];
+  g.setTransform?.(px / 320, 0, 0, px / 320, 0, 0);
   const text = (str, y, size, color, x = C) => { g.font = `700 ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(str, x, y); };
   const wordmark = (y) => { if (logo) { const w = 170, h = w * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, C - w / 2, y - h / 2, w, h); } };
   const arc = (a, half, color) => { g.strokeStyle = color; g.beginPath(); g.arc(C, C, 148, a - half, a + half); g.stroke(); };
